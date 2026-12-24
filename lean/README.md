@@ -6,8 +6,8 @@ statement `cnf_shifted` for the explicit instance `shInst`/`shShift` built from 
 analysis are Poliakova's (arXiv 2609.23952); the formalisation is ours. Nothing here concerns the unshifted Lonely Runner
 Conjecture.
 
-**Status: Lean check pending.** A continuous-integration build of the Lean files is being run; the result will be recorded in a
-follow-up version. Until then the build claim rests on single-module builds in the author's development tree. In those builds
+**Status: Lean check passed (GitHub Actions run 51660475137, 2026-12-24, standard axioms only).** Version 1.0.0 was released while it was pending; the result is recorded here.
+Earlier, the build claim rested on single-module builds in the author's development tree. In those builds
 all seven modules built, the key theorems depend only on the standard axioms `propext`, `Classical.choice`, `Quot.sound`, and the
 sources contain no `sorry`, no `native_decide` and no added axiom (text search; `#print axioms` was run on 16 key theorems).
 The headers of the seven files were edited after those builds (comments only; the code, after removing comments, is identical

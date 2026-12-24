@@ -11,14 +11,15 @@ abstract: >-
   speeds carry a common factor D. The same method gives hardness at the thresholds c/(n+1) for every rational c in (255/256, 1]. We also
   prove that approximating the covering radius of lonely-runner zonotopes and approximating the l_infinity covering radius of lattices
   are equivalent up to a factor 1+epsilon. Nothing is claimed about the unshifted conjecture. The reduction-correctness part of the main
-  theorem has been formalised in Lean 4; a continuous-integration build of the Lean files is pending and its result will be recorded
-  in a follow-up version. Not peer reviewed; no human expert has read the paper.
+  theorem has been formalised in Lean 4; a clean continuous-integration build of the Lean files passed (GitHub Actions run 51660475137,
+  2026-12-24; standard axioms only). Not peer reviewed; no human expert has read the paper.
 authors:
   - family-names: Bonfioli
     given-names: Vico
     alias: ElVec1o
 license: CC-BY-4.0
 version: 1.0.0
+doi: 10.5281/zenodo.25613690
 date-released: 2026-12-24
 repository-code: "https://github.com/ElVec1o/lonely-runner-shifted-threshold"
 references:

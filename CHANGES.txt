@@ -11,3 +11,5 @@ Version 1.0.0: first assembly.
 - .github/workflows/ci.yml and scripts/ci/: clean build of the twelve modules one lake target at a time, source scan, axiom audit.
   Started by hand. NOT RUN before this version: the Lean check is pending and its result will be recorded in a follow-up version.
 - Metadata: README.md, CITATION.cff, .zenodo.json, LICENSE.md. The version DOI is added after the release.
+
+After the release of 1.0.0 (2026-12-24): the manual Lean build (GitHub Actions run 51660475137) finished with success: BUILD PASS (12 modules) and standard axioms only for the twelve key theorems. Recorded in README.md, CITATION.cff and lean/README.md (not in the archived 1.0.0 files). Version DOI 10.5281/zenodo.25613690, concept DOI 10.5281/zenodo.25613689.

@@ -3,7 +3,7 @@
 Author: Vico Bonfioli (GitHub: ElVec1o). Version 1.0.0 (2026-12-24). Not peer reviewed; no human expert has read this paper.
 Licence: code Apache-2.0, paper and text CC-BY-4.0 (see `LICENSE.md`).
 
-**Lean check pending: a continuous-integration build of the Lean files is being run; the result will be recorded in a follow-up version.**
+**Lean check: passed.** A clean build of the Lean files on GitHub Actions (run 51660475137, https://github.com/ElVec1o/lonely-runner-shifted-threshold/actions/runs/51660475137, 2026-12-24, about 8 minutes) built the twelve modules (five copied archive modules and the seven modules of the paper), one target at a time, with no error, and printed `#print axioms` for the twelve key theorems: each depends only on `propext`, `Classical.choice` and `Quot.sound`. This version 1.0.0 was released while the check was pending; its archived files are unchanged. What is and is not formalised is unchanged (see `lean/README.md`).
 
 ## What this is
 
@@ -99,9 +99,9 @@ review. The Lean files were written and checked with AI assistance and are not h
 ## Limitations
 
 Hard instances only for n >= 2^40; weak hardness; several parts are outlines or sketches (listed above and in the paper's Section 11);
-the paper is not peer reviewed; the Lean check is pending; the numerical programs are not formally verified and test specific sizes
+the paper is not peer reviewed; the Lean check passed on GitHub Actions for the files shipped here (see the top of this file); the numerical programs are not formally verified and test specific sizes
 only (none reaches n >= 2^40), so the proofs, not the tests, carry the claims.
 
 ## Citation
 
-See `CITATION.cff` (GitHub's "Cite this repository"). The version DOI is added after the release.
+See `CITATION.cff` (GitHub's "Cite this repository"). Version 1.0.0: DOI 10.5281/zenodo.25613690 (concept DOI 10.5281/zenodo.25613689).
