@@ -1,0 +1,49 @@
+# SPDX-License-Identifier: Apache-2.0
+# Clean build of the Lean files of this repository: the five modules copied from the archive and the seven modules of the
+# paper are compiled from the shipped sources, one lake target at a time. Only Mathlib and its dependencies come from
+# `lake exe cache get`. No actions cache is used. Triggered ONLY by hand (workflow_dispatch); never on push or pull request.
+# Steps: SHA-256 check of every file; source scan (no sorry / native_decide / added axiom); toolchain and Mathlib cache;
+# the twelve builds; `#print axioms` of the twelve key theorems (the job FAILS on sorryAx or any axiom other than
+# propext, Classical.choice, Quot.sound).
+name: lean-build
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - name: files are the files of the release; sources are clean
+        run: |
+          sha256sum -c --quiet SHA256SUMS
+          (cd lean && sha256sum -c --quiet VENDORED.sha256)
+          python3 scripts/ci/scan.py
+      - run: scripts/ci/setup.sh
+      - name: build the twelve modules, one target at a time
+        run: scripts/ci/build.sh
+      - name: axioms of the key theorems
+        run: |
+          export PATH="$HOME/.elan/bin:$PATH"
+          {
+            echo "import LRSpectrumFull.ShiftedHardness.ShiftCNFParams"
+            for t in pol_wit pol_cover pol_isML pol_robust_8 poliakova_counterexample shS_yes shS_no shS_exact cnf_sat_iff cnf_shifted cnf_shifted_card cnf_shifted_exists; do
+              echo "#print axioms ShiftedHardness.$t"
+            done
+          } > out/Axioms.lean
+          cd lean
+          set -o pipefail
+          LEAN_PATH="$PWD/.lake/build/lib/lean:$(lake env printenv LEAN_PATH)" "$(lake env which lean)" ../out/Axioms.lean | tee ../out/axioms.txt
+          python3 ../scripts/ci/axioms.py ../out/axioms.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: result
+          path: |
+            out/axioms.txt
+            out/Axioms.lean
+            out/logs
+          overwrite: true

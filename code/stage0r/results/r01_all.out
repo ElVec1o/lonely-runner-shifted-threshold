@@ -1,0 +1,48 @@
+M=99 1 |U|=97 : (a) t=1/(2M) lonely at 1/M: true (min dist 396/W vs 4M=396, argmin speed 2)
+   (b) A_eta within eta of grid: true [220 gaps, 173 windows nonempty, widest gap 0.500 units of 1/W (eta=1)] ; (c) base speeds >= 1/M-2eta on A_eta: true ; A_0 only grid points: true (window-left points 110) ; cover (max f_U <= 1/M): true  [0.0s]
+M=99 all |U|=97 : (a) t=1/(2M) lonely at 1/M: true (min dist 396/W vs 4M=396, argmin speed 2)
+   (b) A_eta within eta of grid: true [220 gaps, 173 windows nonempty, widest gap 0.500 units of 1/W (eta=1)] ; (c) base speeds >= 1/M-2eta on A_eta: true ; A_0 only grid points: true (window-left points 110) ; cover (max f_U <= 1/M): true  [0.0s]
+M=100 1 |U|=98 : (a) t=1/(2M) lonely at 1/M: true (min dist 400/W vs 4M=400, argmin speed 2)
+   (b) A_eta within eta of grid: true [152 gaps, 152 windows nonempty, widest gap 0.500 units of 1/W (eta=1)] ; (c) base speeds >= 1/M-2eta on A_eta: true ; A_0 only grid points: true (window-left points 76) ; cover (max f_U <= 1/M): true  [0.0s]
+M=100 all |U|=98 : (a) t=1/(2M) lonely at 1/M: true (min dist 400/W vs 4M=400, argmin speed 2)
+   (b) A_eta within eta of grid: true [152 gaps, 152 windows nonempty, widest gap 0.500 units of 1/W (eta=1)] ; (c) base speeds >= 1/M-2eta on A_eta: true ; A_0 only grid points: true (window-left points 76) ; cover (max f_U <= 1/M): true  [0.0s]
+M=101 1 |U|=99 : (a) t=1/(2M) lonely at 1/M: true (min dist 404/W vs 4M=404, argmin speed 2)
+   (b) A_eta within eta of grid: true [360 gaps, 199 windows nonempty, widest gap 0.500 units of 1/W (eta=1)] ; (c) base speeds >= 1/M-2eta on A_eta: true ; A_0 only grid points: true (window-left points 180) ; cover (max f_U <= 1/M): true  [0.0s]
+M=101 all |U|=99 : (a) t=1/(2M) lonely at 1/M: true (min dist 404/W vs 4M=404, argmin speed 2)
+   (b) A_eta within eta of grid: true [360 gaps, 199 windows nonempty, widest gap 0.500 units of 1/W (eta=1)] ; (c) base speeds >= 1/M-2eta on A_eta: true ; A_0 only grid points: true (window-left points 180) ; cover (max f_U <= 1/M): true  [0.0s]
+M=128 1 |U|=126 : (a) t=1/(2M) lonely at 1/M: true (min dist 512/W vs 4M=512, argmin speed 2)
+   (b) A_eta within eta of grid: true [248 gaps, 248 windows nonempty, widest gap 0.500 units of 1/W (eta=1)] ; (c) base speeds >= 1/M-2eta on A_eta: true ; A_0 only grid points: true (window-left points 124) ; cover (max f_U <= 1/M): true  [0.0s]
+M=128 all |U|=126 : (a) t=1/(2M) lonely at 1/M: true (min dist 512/W vs 4M=512, argmin speed 2)
+   (b) A_eta within eta of grid: true [248 gaps, 248 windows nonempty, widest gap 0.500 units of 1/W (eta=1)] ; (c) base speeds >= 1/M-2eta on A_eta: true ; A_0 only grid points: true (window-left points 124) ; cover (max f_U <= 1/M): true  [0.0s]
+M=131 1 |U|=129 : (a) t=1/(2M) lonely at 1/M: true (min dist 524/W vs 4M=524, argmin speed 2)
+   (b) A_eta within eta of grid: true [480 gaps, 261 windows nonempty, widest gap 0.500 units of 1/W (eta=1)] ; (c) base speeds >= 1/M-2eta on A_eta: true ; A_0 only grid points: true (window-left points 240) ; cover (max f_U <= 1/M): true  [0.0s]
+M=131 all |U|=129 : (a) t=1/(2M) lonely at 1/M: true (min dist 524/W vs 4M=524, argmin speed 2)
+   (b) A_eta within eta of grid: true [480 gaps, 261 windows nonempty, widest gap 0.500 units of 1/W (eta=1)] ; (c) base speeds >= 1/M-2eta on A_eta: true ; A_0 only grid points: true (window-left points 240) ; cover (max f_U <= 1/M): true  [0.0s]
+M=201 1 |U|=199 : (a) t=1/(2M) lonely at 1/M: true (min dist 804/W vs 4M=804, argmin speed 2)
+   (b) A_eta within eta of grid: true [504 gaps, 385 windows nonempty, widest gap 0.500 units of 1/W (eta=1)] ; (c) base speeds >= 1/M-2eta on A_eta: true ; A_0 only grid points: true (window-left points 252) ; cover (max f_U <= 1/M): true  [0.0s]
+M=201 all |U|=199 : (a) t=1/(2M) lonely at 1/M: true (min dist 804/W vs 4M=804, argmin speed 2)
+   (b) A_eta within eta of grid: true [504 gaps, 385 windows nonempty, widest gap 0.500 units of 1/W (eta=1)] ; (c) base speeds >= 1/M-2eta on A_eta: true ; A_0 only grid points: true (window-left points 252) ; cover (max f_U <= 1/M): true  [0.0s]
+M=211 1 |U|=209 : (a) t=1/(2M) lonely at 1/M: true (min dist 844/W vs 4M=844, argmin speed 2)
+   (b) A_eta within eta of grid: true [800 gaps, 421 windows nonempty, widest gap 0.500 units of 1/W (eta=1)] ; (c) base speeds >= 1/M-2eta on A_eta: true ; A_0 only grid points: true (window-left points 400) ; cover (max f_U <= 1/M): true  [0.0s]
+M=211 all |U|=209 : (a) t=1/(2M) lonely at 1/M: true (min dist 844/W vs 4M=844, argmin speed 2)
+   (b) A_eta within eta of grid: true [800 gaps, 421 windows nonempty, widest gap 0.500 units of 1/W (eta=1)] ; (c) base speeds >= 1/M-2eta on A_eta: true ; A_0 only grid points: true (window-left points 400) ; cover (max f_U <= 1/M): true  [0.0s]
+M=1000 1 |U|=998 : (a) t=1/(2M) lonely at 1/M: true (min dist 4000/W vs 4M=4000, argmin speed 2)
+   (b) A_eta within eta of grid: true [1592 gaps, 1592 windows nonempty, widest gap 0.500 units of 1/W (eta=1)] ; (c) base speeds >= 1/M-2eta on A_eta: true ; A_0 only grid points: true (window-left points 796) ; cover (max f_U <= 1/M): true  [0.2s]
+M=1000 all |U|=996 : (a) t=1/(2M) lonely at 1/M: true (min dist 4000/W vs 4M=4000, argmin speed 2)
+   (b) A_eta within eta of grid: true [1584 gaps, 1584 windows nonempty, widest gap 0.500 units of 1/W (eta=1)] ; (c) base speeds >= 1/M-2eta on A_eta: true ; A_0 only grid points: true (window-left points 792) ; cover (max f_U <= 1/M): true  [0.2s]
+M=1009 1 |U|=1007 : (a) t=1/(2M) lonely at 1/M: true (min dist 4036/W vs 4M=4036, argmin speed 2)
+   (b) A_eta within eta of grid: true [3992 gaps, 2017 windows nonempty, widest gap 0.500 units of 1/W (eta=1)] ; (c) base speeds >= 1/M-2eta on A_eta: true ; A_0 only grid points: true (window-left points 1996) ; cover (max f_U <= 1/M): true  [0.2s]
+M=1009 all |U|=1005 : (a) t=1/(2M) lonely at 1/M: true (min dist 4036/W vs 4M=4036, argmin speed 2)
+   (b) A_eta within eta of grid: true [3912 gaps, 2016 windows nonempty, widest gap 0.500 units of 1/W (eta=1)] ; (c) base speeds >= 1/M-2eta on A_eta: true ; A_0 only grid points: true (window-left points 1956) ; cover (max f_U <= 1/M): true  [0.2s]
+M=1024 1 |U|=1022 : (a) t=1/(2M) lonely at 1/M: true (min dist 4096/W vs 4M=4096, argmin speed 2)
+   (b) A_eta within eta of grid: true [2040 gaps, 2040 windows nonempty, widest gap 0.500 units of 1/W (eta=1)] ; (c) base speeds >= 1/M-2eta on A_eta: true ; A_0 only grid points: true (window-left points 1020) ; cover (max f_U <= 1/M): true  [0.2s]
+M=1024 all |U|=1020 : (a) t=1/(2M) lonely at 1/M: true (min dist 4096/W vs 4M=4096, argmin speed 2)
+   (b) A_eta within eta of grid: true [2024 gaps, 2024 windows nonempty, widest gap 0.500 units of 1/W (eta=1)] ; (c) base speeds >= 1/M-2eta on A_eta: true ; A_0 only grid points: true (window-left points 1012) ; cover (max f_U <= 1/M): true  [0.2s]
+M=2048 1 |U|=2046 : (a) t=1/(2M) lonely at 1/M: true (min dist 8192/W vs 4M=8192, argmin speed 2)
+   (b) A_eta within eta of grid: true [4088 gaps, 4088 windows nonempty, widest gap 0.500 units of 1/W (eta=1)] ; (c) base speeds >= 1/M-2eta on A_eta: true ; A_0 only grid points: true (window-left points 2044) ; cover (max f_U <= 1/M): true  [0.7s]
+M=2048 all |U|=2040 : (a) t=1/(2M) lonely at 1/M: true (min dist 8192/W vs 4M=8192, argmin speed 2)
+   (b) A_eta within eta of grid: true [4040 gaps, 4040 windows nonempty, widest gap 0.500 units of 1/W (eta=1)] ; (c) base speeds >= 1/M-2eta on A_eta: true ; A_0 only grid points: true (window-left points 2020) ; cover (max f_U <= 1/M): true  [0.7s]
+M=3001 1 |U|=2999 : (a) t=1/(2M) lonely at 1/M: true (min dist 12004/W vs 4M=12004, argmin speed 2)
+   (b) A_eta within eta of grid: true [11960 gaps, 6001 windows nonempty, widest gap 0.500 units of 1/W (eta=1)] ; (c) base speeds >= 1/M-2eta on A_eta: true ; A_0 only grid points: true (window-left points 5980) ; cover (max f_U <= 1/M): true  [1.9s]
+M=3001 all |U|=2989 : (a) t=1/(2M) lonely at 1/M: true (min dist 12004/W vs 4M=12004, argmin speed 2)
+   (b) A_eta within eta of grid: true [11560 gaps, 5992 windows nonempty, widest gap 0.500 units of 1/W (eta=1)] ; (c) base speeds >= 1/M-2eta on A_eta: true ; A_0 only grid points: true (window-left points 5780) ; cover (max f_U <= 1/M): true  [2.1s]

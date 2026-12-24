@@ -1,0 +1,17 @@
+progress M=20000 elapsed 4.0s ; no-survivor 0 ; table mismatches 0 ; K0 nonzero 0 ; min surv ratio 0.8750 at 105
+progress M=40000 elapsed 5.8s ; no-survivor 0 ; table mismatches 0 ; K0 nonzero 0 ; min surv ratio 0.8750 at 105
+progress M=60000 elapsed 9.3s ; no-survivor 0 ; table mismatches 0 ; K0 nonzero 0 ; min surv ratio 0.8750 at 105
+progress M=80000 elapsed 14.1s ; no-survivor 0 ; table mismatches 0 ; K0 nonzero 0 ; min surv ratio 0.8750 at 105
+progress M=100000 elapsed 19.1s ; no-survivor 0 ; table mismatches 0 ; K0 nonzero 0 ; min surv ratio 0.8750 at 105
+progress M=120000 elapsed 25.8s ; no-survivor 0 ; table mismatches 0 ; K0 nonzero 0 ; min surv ratio 0.8750 at 105
+progress M=140000 elapsed 33.6s ; no-survivor 0 ; table mismatches 0 ; K0 nonzero 0 ; min surv ratio 0.8750 at 105
+progress M=160000 elapsed 42.0s ; no-survivor 0 ; table mismatches 0 ; K0 nonzero 0 ; min surv ratio 0.8750 at 105
+progress M=180000 elapsed 51.6s ; no-survivor 0 ; table mismatches 0 ; K0 nonzero 0 ; min surv ratio 0.8750 at 105
+progress M=200000 elapsed 62.5s ; no-survivor 0 ; table mismatches 0 ; K0 nonzero 0 ; min surv ratio 0.8750 at 105
+== check N1-3A: 97 <= M <= 200000 (direct full-grid cross-check for M <= 3000) ==
+(1) M with |G| - |kill set| <= 0: 0
+(2) (M,b) with raw kill count != table (gcd(b,M)=1): 0 ; nonzero with gcd(b,M)>1 (K0 violations): 0 ; applications whose runners overlap (raw != union): 0 of 69444448
+(3) min over M of (|G|-kills)/|G| = 0.875000 at M = 105
+(4) crude check 20*#{b: gcd(b,M)=1} < 2 phi(M) fails for 0 values of M ; tightest 2phi/(20 cnt) = 3.2000 at M = 102
+(5) direct full-grid kill-set union != congruence-route union: 0 values of M (M <= 3000)
+time 62.5s

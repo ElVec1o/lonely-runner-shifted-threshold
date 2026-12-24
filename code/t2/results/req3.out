@@ -1,0 +1,14 @@
+== CHECK_3 ==
+random codes: 2000 instances (c=3..9, dim k uniform in 0..=c): (a) true in 940 / false in 1060; mismatches among (a),(b),(c),(c'),(d): 0
+   c=3: (a) false 183 / true 120
+   c=4: (a) false 134 / true 136
+   c=5: (a) false 156 / true 134
+   c=6: (a) false 152 / true 149
+   c=7: (a) false 143 / true 137
+   c=8: (a) false 128 / true 125
+   c=9: (a) false 164 / true 139
+quarter-grid refinement of (d) for c<=4: 573 instances, 0 disagree with half-grid
+CONTROL (c) replaced by generator-matrix column subset sums: disagrees with (a) on 1754 / 2000 instances
+connected simple graphs with 1..7 edges (up to iso): 131 (expected 1+1+3+5+12+30+79 = 131)
+graphs: 131 ; (a) true (Z3-group colourable) for 129 ; mismatches among (a),(b),(c),(c'),(d): 0 ; mismatches of (a) vs direct labelling/colouring brute force: 0
+== time 82.8s ==

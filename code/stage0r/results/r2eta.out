@@ -1,0 +1,14 @@
+R2 test M=1024 B=[1, 5, 7] eta=1 units (eta/delta = 0.0002) : gaps 2024 ; gaps violating 'all base speeds >= 1/M-2eta on whole gap': 0 ; worst margin (units 1/(W v)) 2
+R2 test M=1024 B=[1, 5, 7] eta=100 units (eta/delta = 0.0244) : gaps 32646 ; gaps violating 'all base speeds >= 1/M-2eta on whole gap': 0 ; worst margin (units 1/(W v)) 0
+R2 test M=1024 B=[1, 5, 7] eta=256 units (eta/delta = 0.0625) : gaps 82050 ; gaps violating 'all base speeds >= 1/M-2eta on whole gap': 0 ; worst margin (units 1/(W v)) 0
+R2 test M=1024 B=[1, 5, 7] eta=512 units (eta/delta = 0.1250) : gaps 167692 ; gaps violating 'all base speeds >= 1/M-2eta on whole gap': 0 ; worst margin (units 1/(W v)) 0
+R2 test M=1024 B=[1, 5, 7] eta=600 units (eta/delta = 0.1465) : gaps 198240 ; gaps violating 'all base speeds >= 1/M-2eta on whole gap': 0 ; worst margin (units 1/(W v)) 0
+R2 test M=1024 B=[1, 5, 7] eta=800 units (eta/delta = 0.1953) : gaps 268880 ; gaps violating 'all base speeds >= 1/M-2eta on whole gap': 0 ; worst margin (units 1/(W v)) 0
+R2 test M=1024 B=[1, 5, 7] eta=1024 units (eta/delta = 0.2500) : gaps 350170 ; gaps violating 'all base speeds >= 1/M-2eta on whole gap': 0 ; worst margin (units 1/(W v)) 0
+R2 test M=200 B=[1] eta=1 units (eta/delta = 0.0013) : gaps 312 ; gaps violating 'all base speeds >= 1/M-2eta on whole gap': 0 ; worst margin (units 1/(W v)) 2
+R2 test M=200 B=[1] eta=10 units (eta/delta = 0.0125) : gaps 752 ; gaps violating 'all base speeds >= 1/M-2eta on whole gap': 0 ; worst margin (units 1/(W v)) 0
+R2 test M=200 B=[1] eta=25 units (eta/delta = 0.0312) : gaps 1650 ; gaps violating 'all base speeds >= 1/M-2eta on whole gap': 0 ; worst margin (units 1/(W v)) 0
+R2 test M=1000 B=[1, 5, 7] eta=1 units (eta/delta = 0.0003) : gaps 1584 ; gaps violating 'all base speeds >= 1/M-2eta on whole gap': 0 ; worst margin (units 1/(W v)) 2
+R2 test M=1000 B=[1, 5, 7] eta=50 units (eta/delta = 0.0125) : gaps 15552 ; gaps violating 'all base speeds >= 1/M-2eta on whole gap': 0 ; worst margin (units 1/(W v)) 0
+R2 test M=1000 B=[1, 5, 7] eta=125 units (eta/delta = 0.0312) : gaps 38946 ; gaps violating 'all base speeds >= 1/M-2eta on whole gap': 0 ; worst margin (units 1/(W v)) 0
+R2 test M=1000 B=[1, 5, 7] eta=160 units (eta/delta = 0.0400) : gaps 49626 ; gaps violating 'all base speeds >= 1/M-2eta on whole gap': 0 ; worst margin (units 1/(W v)) 0

@@ -1,0 +1,12 @@
+M=1000 B=[1, 5, 7] with_D=true : |A_U(1/M)|=792 grid points ; A_U(1/M-eta) windows=1584 [0.1s]
+   classes in pool 17 ; distinct kill masks at points 12 ; windows 23760 (with some partially hit class: 0) [0.2s]
+   systems 55295 : covering 685 (alive point at 1/M: 0 ; alive window at 1/M-eta: 0)  non-covering 54610 (NO alive point at 1/M: 4011)  [0.2s]  => dichotomy FAILS
+M=1023 B=[1, 5, 7] with_D=true : |A_U(1/M)|=1164 grid points ; A_U(1/M-eta) windows=2328 [0.1s]
+   classes in pool 17 ; distinct kill masks at points 10 ; windows 34920 (with some partially hit class: 0) [0.1s]
+   systems 55295 : covering 685 (alive point at 1/M: 0 ; alive window at 1/M-eta: 0)  non-covering 54610 (NO alive point at 1/M: 10293)  [0.2s]  => dichotomy FAILS
+M=1022 B=[1, 5, 7] with_D=true : |A_U(1/M)|=848 grid points ; A_U(1/M-eta) windows=1696 [0.1s]
+   classes in pool 17 ; distinct kill masks at points 15 ; windows 25440 (with some partially hit class: 0) [0.1s]
+   systems 55295 : covering 685 (alive point at 1/M: 0 ; alive window at 1/M-eta: 0)  non-covering 54610 (NO alive point at 1/M: 0)  [0.2s]  => dichotomy HOLDS
+M=2048 B=[1, 5, 7] with_D=true : |A_U(1/M)|=2036 grid points ; A_U(1/M-eta) windows=4072 [0.6s]
+   classes in pool 17 ; distinct kill masks at points 15 ; windows 61080 (with some partially hit class: 0) [0.6s]
+   systems 55295 : covering 685 (alive point at 1/M: 0 ; alive window at 1/M-eta: 0)  non-covering 54610 (NO alive point at 1/M: 0)  [0.7s]  => dichotomy HOLDS

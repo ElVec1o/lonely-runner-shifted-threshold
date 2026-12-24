@@ -1,0 +1,82 @@
+
+=== Instance A  (M=101,h=105,Z={11,13}, unary only; SAT) ===
+anchor |U|=99 (rule runners 8), L=15015 T=3033030 Pz=143
+non-anchor runners 46  (VZ 2, VX 18), all speeds distinct: true (dups 0)
+ml_core ML(U) = 1/101 (1/M = 1/101) -> EXACT 1/M
+anchor S(1/M+g): 0 gaps (empty => ML(U) < 1/M+g)
+anchor S(1/M): 180 gaps = 180 points + 0 intervals; off-grid 0 ; non-unit a 0 ; predicted 2phi(M)-20 = 180
+DECIDE delta=1/M: feasible=true survivors=1440 (windows over 180 anchor gaps x L=15015) [0.1s]
+DECIDE delta=1/M-g (g=1/(32M^3)): feasible=true survivors=1440 (anchor gaps 180, widest gap 1.532e-8) [0.1s]
+   sample maximiser N=1 t=N/T=1/3033030  N mod h=1 (eps=1), residues ["p=11:x=1", "p=13:x=1"], satisfies all classes: true
+   sample maximiser N=143219 t=N/T=143219/3033030  N mod h=104 (eps=-1), residues ["p=11:x=1", "p=13:x=2"], satisfies all classes: true
+   sample maximiser N=593881 t=N/T=593881/3033030  N mod h=1 (eps=1), residues ["p=11:x=2", "p=13:x=2"], satisfies all classes: true
+   sample maximiser N=827191 t=N/T=827191/3033030  N mod h=1 (eps=1), residues ["p=11:x=2", "p=13:x=1"], satisfies all classes: true
+LATTICE scan t=N/T, N in [0,T): max f_V = 1/101 = 9.900990099e-3 (1/M = 9.900990099e-3); attained at 1440 lattice points (first N=1) [0.1s]
+PREDICTION SAT: ML = 1/M. decider(1/M)=true lattice max==1/M: true anchor above-empty: true => PASS (decider survivors == lattice count)
+instance time 0.4s
+
+=== Instance A' (A + classes (1,11),(2,11); UNSAT) ===
+anchor |U|=99 (rule runners 8), L=15015 T=3033030 Pz=143
+non-anchor runners 48  (VZ 2, VX 20), all speeds distinct: true (dups 0)
+anchor S(1/M+g): 0 gaps (empty => ML(U) < 1/M+g)
+anchor S(1/M): 180 gaps = 180 points + 0 intervals; off-grid 0 ; non-unit a 0 ; predicted 2phi(M)-20 = 180
+DECIDE delta=1/M: feasible=false survivors=0 (windows over 180 anchor gaps x L=15015) [0.1s]
+DECIDE delta=1/M-g (g=1/(32M^3)): feasible=false survivors=0 (anchor gaps 180, widest gap 1.532e-8) [0.1s]
+DECIDE delta=1/M-8g: feasible=false survivors=0 (anchor gaps 180, widest 1.225e-7) [0.1s]
+DECIDE delta=1/M-64g: feasible=false survivors=0 (anchor gaps 180, widest 9.803e-7) [0.1s]
+DECIDE delta=1/M-512g: skipped (window assertion)
+LATTICE scan t=N/T, N in [0,T): max f_V = 1/105 = 9.523809524e-3 (1/M = 9.900990099e-3); attained at 828000 lattice points (first N=16) [0.6s]
+PREDICTION UNSAT: ML < 1/M - g. decider(1/M)=false decider(1/M-g)=false lattice max 9.523810e-3 < 1/M-g true => PASS
+decider at the lattice-max level: window assertion (anchor gaps too wide), skipped
+instance time 1.0s
+
+=== Instance B  (M=211,h=225,Z={7,11,13}; (x1|x2)(-x1|x3)(-x2|-x3); SAT) ===
+anchor |U|=209 (rule runners 8), L=225225 T=95044950 Pz=1001
+non-anchor runners 89  (VZ 3, VX 25), all speeds distinct: true (dups 0)
+ml_core ML(U) = 1/211 (1/M = 1/211) -> EXACT 1/M
+anchor S(1/M+g): 0 gaps (empty => ML(U) < 1/M+g)
+anchor S(1/M): 400 gaps = 400 points + 0 intervals; off-grid 0 ; non-unit a 0 ; predicted 2phi(M)-20 = 400
+DECIDE delta=1/M: feasible=true survivors=1600 (windows over 400 anchor gaps x L=225225) [4.5s]
+DECIDE delta=1/M-g (g=1/(32M^3)): feasible=true survivors=1600 (anchor gaps 400, widest gap 1.671e-9) [4.1s]
+   sample maximiser N=22686299 t=N/T=22686299/95044950  N mod h=224 (eps=-1), residues ["p=7:x=1", "p=11:x=2", "p=13:x=1"], satisfies all classes: true
+   sample maximiser N=37600201 t=N/T=37600201/95044950  N mod h=1 (eps=1), residues ["p=7:x=2", "p=11:x=1", "p=13:x=2"], satisfies all classes: true
+   sample maximiser N=62850149 t=N/T=62850149/95044950  N mod h=224 (eps=-1), residues ["p=7:x=2", "p=11:x=1", "p=13:x=2"], satisfies all classes: true
+   sample maximiser N=77764051 t=N/T=77764051/95044950  N mod h=1 (eps=1), residues ["p=7:x=1", "p=11:x=2", "p=13:x=1"], satisfies all classes: true
+LATTICE scan t=N/T, N in [0,T): max f_V = 1/211 = 4.739336493e-3 (1/M = 4.739336493e-3); attained at 1600 lattice points (first N=12374) [4.8s]
+PREDICTION SAT: ML = 1/M. decider(1/M)=true lattice max==1/M: true anchor above-empty: true => PASS (decider survivors == lattice count)
+instance time 14.8s
+
+=== Instance B' (M=211,h=225,Z={7,11,13}; four clauses on x1,x2; UNSAT) ===
+anchor |U|=209 (rule runners 8), L=225225 T=95044950 Pz=1001
+non-anchor runners 90  (VZ 3, VX 26), all speeds distinct: true (dups 0)
+anchor S(1/M+g): 0 gaps (empty => ML(U) < 1/M+g)
+anchor S(1/M): 400 gaps = 400 points + 0 intervals; off-grid 0 ; non-unit a 0 ; predicted 2phi(M)-20 = 400
+DECIDE delta=1/M: feasible=false survivors=0 (windows over 400 anchor gaps x L=225225) [4.9s]
+DECIDE delta=1/M-g (g=1/(32M^3)): feasible=false survivors=0 (anchor gaps 400, widest gap 1.671e-9) [4.0s]
+DECIDE delta=1/M-8g: feasible=false survivors=0 (anchor gaps 400, widest 1.337e-8) [4.6s]
+DECIDE delta=1/M-64g: feasible=false survivors=0 (anchor gaps 400, widest 1.070e-7) [4.7s]
+DECIDE delta=1/M-512g: feasible=false survivors=0 (anchor gaps 400, widest 8.557e-7) [4.1s]
+LATTICE scan t=N/T, N in [0,T): max f_V = 1/225 = 4.444444444e-3 (1/M = 4.739336493e-3); attained at 30118400 lattice points (first N=79) [22.8s]
+PREDICTION UNSAT: ML < 1/M - g. decider(1/M)=false decider(1/M-g)=false lattice max 4.444444e-3 < 1/M-g true => PASS
+decider at the lattice-max level: window assertion (anchor gaps too wide), skipped
+instance time 45.1s
+
+=== Instance C  (control: B' with the reference block removed) ===
+anchor |U|=209 (rule runners 8), L=225225 T=95044950 Pz=1001
+non-anchor runners 29  (VZ 3, VX 26), all speeds distinct: true (dups 0)
+anchor S(1/M+g): 0 gaps (empty => ML(U) < 1/M+g)
+anchor S(1/M): 400 gaps = 400 points + 0 intervals; off-grid 0 ; non-unit a 0 ; predicted 2phi(M)-20 = 400
+DECIDE delta=1/M: feasible=true survivors=56019200 (windows over 400 anchor gaps x L=225225) [4.3s]
+DECIDE delta=1/M-g (g=1/(32M^3)): feasible=true survivors=56019200 (anchor gaps 400, widest gap 1.671e-9) [4.1s]
+DECIDE delta=1/M-8g: feasible=true survivors=56019200 (anchor gaps 400, widest 1.337e-8) [4.6s]
+DECIDE delta=1/M-64g: feasible=true survivors=56019704 (anchor gaps 400, widest 1.070e-7) [6.6s]
+DECIDE delta=1/M-512g: feasible=true survivors=56027480 (anchor gaps 400, widest 8.557e-7) [4.3s]
+   sample maximiser N=423 t=N/T=423/95044950  N mod h=198 (eps=0), residues ["p=7:x=3", "p=11:x=5", "p=13:x=7"], satisfies all classes: false
+   sample maximiser N=1689 t=N/T=1689/95044950  N mod h=114 (eps=0), residues ["p=7:x=2", "p=11:x=6", "p=13:x=12"], satisfies all classes: false
+   sample maximiser N=2111 t=N/T=2111/95044950  N mod h=86 (eps=0), residues ["p=7:x=4", "p=11:x=10", "p=13:x=5"], satisfies all classes: false
+   sample maximiser N=2533 t=N/T=2533/95044950  N mod h=58 (eps=0), residues ["p=7:x=6", "p=11:x=3", "p=13:x=11"], satisfies all classes: false
+LATTICE scan t=N/T, N in [0,T): max f_V = 1/211 = 4.739336493e-3 (1/M = 4.739336493e-3); attained at 56019200 lattice points (first N=83) [35.0s]
+CONTROL (no prediction): decider(1/M)=true decider(1/M-g)=true lattice max/ (1/M) = 1.000000
+instance time 58.9s
+
+== total 120.2s ==

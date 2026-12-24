@@ -1,0 +1,331 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.15in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\dist}[1]{\lVert #1\rVert}
+\newcommand{\ML}{\operatorname{ML}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\SL}{\textup{\textsc{SLonely}}}
+\newcommand{\GCRP}{\textup{\textsc{Gap-CRP}}}
+\newcommand{\GLR}{\textup{\textsc{Gap-LR}}}
+
+\title[Shifted lonely runners at the threshold]{NP-hardness of the shifted lonely runner problem at the threshold $1/(n+1)$ of the conjecture}
+\author{Vico Bonfioli}
+\date{25 December 2026 (draft, version 2)}
+
+\begin{document}
+\begin{abstract}
+For positive integers $v_1,\dots,v_n$ and rational starting positions $s_1,\dots,s_n$ put $\ML(V;s)=\max_t\min_i\dist{v_it+s_i}$, where $\dist{\cdot}$ is the distance to the nearest integer. The shifted Lonely Runner Conjecture asserts $\ML(V;s)\ge1/(n+1)$; it is false in general. We show that, with $v_i$ and $s_i$ given in binary, deciding whether $\ML(V;s)\ge1/(n+1)$ is NP-complete, and that it is already NP-hard to distinguish the value exactly $1/(n+1)$ from values below $1/(n+1)-1/(4(n+1)^2)$; hard instances exist for every $n$ beyond a polynomial in the size of the formula, while for each fixed $n$ the problem is polynomial. The hardness is weak (the speeds are of size $\exp(O(n^{1/3}))$, not polynomial in $n$, with polynomial bit length). The proof combines an anchor configuration of Poliakova, whose loneliness function we show to attain its maximum on an explicit grid of points, with residue-class gadgets whose speeds carry a common factor $D$, so that no selector speeds are needed. The same method gives hardness at the thresholds $c/(n+1)$ for every rational $c\in(255/256,1]$. We also prove that approximating the covering radius of lonely-runner zonotopes and approximating the $\ell_\infty$ covering radius of lattices are equivalent up to a factor $1+\varepsilon$. Nothing is claimed about the unshifted conjecture. The reduction-correctness part of the main theorem has been formalised in Lean 4 (Section~\ref{sec:lim} states what is and is not covered); the proofs were produced with AI assistance and have not been read by a human expert.
+\end{abstract}
+\maketitle
+
+\section{Statement}\label{sec:intro}
+For distinct positive integers $V=\{v_1,\dots,v_n\}$ and $s\in\Q^n$ let
+\[
+f_{V,s}(t)=\min_{1\le i\le n}\dist{v_it+s_i},\qquad \ML(V;s)=\max_{t\in\R}f_{V,s}(t).
+\]
+The Lonely Runner Conjecture is the case $s=0$ of the assertion $\ML(V;s)\ge1/(n+1)$. The assertion for all $s$ is the \emph{shifted} conjecture; it is true for $n\le4$ (as recalled in \cite{BCS}) and false for $5\le n\le17$ \cite{BCS} (range of the arXiv version~v4) and for every $n\ge95$ \cite{Poliakova}. We write \SL{} for the following decision problem: the input is $V$ and $s$ in binary, the question is whether $\ML(V;s)\ge1/(n+1)$.
+
+A $3$-CNF formula is \emph{reduced} if each clause has three distinct variables and no clause occurs twice. Satisfiability stays NP-complete for reduced formulas (pad a clause with fewer than three distinct variables by fresh variables occurring in both signs, for instance $(\ell_1\vee\ell_2)$ by $(\ell_1\vee\ell_2\vee z),(\ell_1\vee\ell_2\vee\neg z)$, and a unit clause by four clauses on two fresh variables; delete repeated and tautological clauses). For a reduced formula $\Phi$ with $\nu$ variables and $\mu$ clauses put $s(\Phi)=\nu+\mu$ and
+\[
+n_0(s)=\max\{2^{40},\ 7200\,s^4\ln^2(2s)\}.
+\]
+
+\begin{theorem}[Main result]\label{thm:main}
+\textup{(a)} $\SL$ lies in NP.
+
+\textup{(b)} There is a polynomial-time algorithm which, given a reduced formula $\Phi$ and an integer $n\ge n_0(s(\Phi))$ in unary, outputs distinct positive integers $v_1,\dots,v_n$ and rationals $s_1,\dots,s_n$ such that: if $\Phi$ is satisfiable then $\ML(V;s)=\frac1{n+1}$, and if $\Phi$ is unsatisfiable then $\ML(V;s)<\frac1{n+1}-\frac1{4(n+1)^2}$. The speeds are at most $\exp(O(n^{1/3}))$ and all numbers have polynomial bit length.
+
+Consequently $\SL$ is NP-complete. The promise problem with yes-instances $\ML(V;s)=\frac1{n+1}$ and no-instances $\ML(V;s)<\frac1{n+1}-\frac1{4(n+1)^2}$ is NP-hard under polynomial-time many-one reductions.
+\end{theorem}
+
+\noindent\textbf{What is not claimed.}
+(i) Nothing about the unshifted Lonely Runner Conjecture ($s=0$). The shifts are essential: the gadgets are rephased runners, and for $s=0$ the threshold answer is conjecturally always yes. (ii) The conjecture with threshold $1/(n+1)$ here is the shifted one, which is false in general (above, and Section~\ref{sec:num}). The theorem says that deciding it is NP-hard when the starting positions are given: satisfiable formulas give exactly $\frac1{n+1}$-lonely instances, unsatisfiable ones explicit counterexamples to the shifted conjecture. It says nothing on how hard it is to prove the shifted conjecture or to decide it for a particular $n$. (iii) Nothing about $\min_s\ML(V;s)$; the shifts are part of the input. (iv) The hardness is weak: the speeds have size $\exp(O(n^{1/3}))$ with polynomial bit length, and for speeds in unary the problem is in P, since the proof of Proposition~\ref{prop:NP} leaves at most $n^2\cdot 2\max V$ candidate times to test. (v) Hard instances are produced only for $n\ge n_0(s(\Phi))$, which is $O(s^4\ln^2s)$ and at least $2^{40}$; for each fixed $n$ the problem is polynomial (mixed-integer feasibility with $n$ integer variables, Lenstra \cite{Lenstra83}; cited, not used below). Smaller $n$ are not covered by our reductions. (vi) Only the reduction-correctness part is machine-checked (Lean~4, Section~\ref{sec:lim}); the size bounds, polynomial-time computability, thresholds $c<1$, Theorem~\ref{thm:HU} and the numerical checks are not. The statements were re-derived by hostile AI referee passes and tested by exact computation (Sections~\ref{sec:num}, \ref{sec:lim}); no human expert has read them.
+
+\medskip\noindent\textbf{Related work.}
+The anchor of the proof is the construction of Poliakova \cite{Poliakova}: her local replacement rule, her case analysis (Theorems~6 and~7) and her cover bound $E_n\ge\lfloor n/287\rfloor$, where $1/(n+1+E_n)$ is the infimum of $\ML(V;s)$ over all sets of $n$ speeds and all shifts. Our Theorem~\ref{thm:G} is her cover statement together with a strict form (with a margin) of its case analysis. The steps that differ from \cite{Poliakova} and from the technical report \cite{NPLonely} of the same author on the unshifted problem are the factor $D$ in the gadgets (Theorem~\ref{thm:S}), which removes the need for one selector speed per maximiser, the explicit lonely time and the pinning with a margin (Lemma~\ref{lem:wit}, Corollary~\ref{cor:pin}), and the kill count (Lemma~\ref{lem:K}). The encoding of satisfiability by a covering system of residue classes follows \cite{NPLonely}. Blanco, Criado and Santos \cite{BCS} give counterexamples to the shifted conjecture for $5\le n\le17$; Alc\'antara, Criado and Santos \cite{ACS25} and Cslovjecsek, Malikiosis, Nasz\'odi and Schymura \cite{CMNS} study covering radii of zonotopes and their computation for lonely runners (not read for this note). Giri and Kravitz \cite{GiriKravitz} prove the co-rank lemma used in Section~\ref{sec:unshifted}. For covering radii of lattices see \cite{GMR} (introduction only), \cite{HavivRegev}, \cite{BennettLy} and \cite{Vallentin}. A complexity statement for the shifted problem with given starting positions was not found in the sources seen.
+
+\section{Contact points, membership and the clock}\label{sec:prelim}
+Throughout, $f=f_{U,s}$ is $1$-periodic, so we work on $\R/\Z$.
+\begin{lemma}[Contact]\label{lem:U}
+Let $U$ be a finite set of positive integers, $s\in\R^{U}$. If $t_0$ is a local maximum of $f_{U,s}$ with value $\pi\in(0,\frac12)$, there are $i\ne j$ with $u_it_0+s_i\equiv\pi$ and $u_jt_0+s_j\equiv-\pi\pmod 1$. Hence $(u_i+u_j)t_0+s_i+s_j\in\Z$, and if $s\in(\frac1E\Z)^U$ then $t_0\in\frac1{E(u_i+u_j)}\Z$.
+\end{lemma}
+\begin{proof}
+Each $g_i=\dist{u_it+s_i}$ is piecewise linear with slopes $\pm u_i$ and kinks only where $g_i=0$ or $g_i=\frac12$. At $t_0$ the active runners ($g_i(t_0)=\pi$) therefore have no kink, so each is strictly monotone near $t_0$; the other runners stay above $\pi$ nearby. If all active runners were increasing (position $\equiv\pi$), $f$ would increase to the right of $t_0$, and if all were decreasing it would increase to the left. So an increasing runner $i$ (position $\equiv\pi$) and a decreasing runner $j$ (position $\equiv-\pi$) exist, and $i\ne j$ as $\pi\not\equiv-\pi$. Adding the congruences gives the rest.
+\end{proof}
+
+\begin{proposition}[Membership]\label{prop:NP}
+$\SL$ lies in NP.
+\end{proposition}
+\begin{proof}
+$f_{V,s}$ is continuous with finitely many zeros, so its maximum is positive and is a local maximum. By Lemma~\ref{lem:U} (and, for value $\frac12$, a single runner with $2v_it+2s_i$ odd, the case $i=j$) it is attained at $t=(k-s_i-s_j)/(v_i+v_j)$ for some $i\le j$ and $k\in\{0,\dots,v_i+v_j-1\}$. A witness is $(i,j,k)$, of polynomial bit length, and $f_{V,s}(t)\ge\frac1{n+1}$ is checked with exact rational arithmetic.
+\end{proof}
+
+\begin{lemma}[Clock]\label{lem:clock}
+Let $M\ge4$, $\delta=1/M$ and $f_{\mathrm{base}}(t)=\min_{1\le j\le M-1}\dist{2jt}$.
+\begin{enumerate}
+\item[\textup{(a)}] $f_{\mathrm{base}}\le\delta$ everywhere.
+\item[\textup{(b)}] If $0<\varepsilon<\frac1{M(M+1)}$ and $x\in\R$ satisfies $\dist{jx}\ge\frac1M-\varepsilon$ for $1\le j\le M-1$, then $x=\frac sM+\theta$ with $s\in\Z$, $\gcd(s,M)=1$, $|\theta|\le\varepsilon$.
+\item[\textup{(c)}] $f_{\mathrm{base}}(t)\ge\delta$ iff $t=a/(2M)$ with $a\in\Z$, $\gcd(a,M)=1$. There are $2\varphi(M)$ such $t$ in $[0,1)$ (the \emph{grid}).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) The $M$ points $0,y,\dots,(M-1)y$ ($y=2t$) of the circle $\R/\Z$ have a gap of length at most $1/M$, so $\dist{jy}\le1/M$ for some $1\le j\le M-1$. (b) Among the $M+1$ points $0,x,\dots,Mx$ two are at distance at most $\frac1{M+1}$, so $\dist{jx}\le\frac1{M+1}$ for some $1\le j\le M$; as $\frac1M-\varepsilon>\frac1{M+1}$, $j=M$. So $x=s/M+\theta$ with $s\in\Z$, $|\theta|\le\frac1{M(M+1)}$. If $d=\gcd(s,M)>1$, then $j=M/d\le M-1$ and $\dist{jx}=\dist{j\theta}\le\frac M2|\theta|<\frac1{M}-\varepsilon$, a contradiction. Let $j_1\in[1,M-1]$ with $j_1s\equiv1\pmod M$ and $j_2=M-j_1$. Then $j_1x\equiv\frac1M+j_1\theta$ with $|j_1\theta|<\frac1M$, so $\dist{j_1x}=\frac1M+j_1\theta\ge\frac1M-\varepsilon$, giving $\theta\ge-\varepsilon/j_1\ge-\varepsilon$; likewise $j_2x\equiv-\frac1M+j_2\theta$ and $\dist{j_2x}=\frac1M-j_2\theta\ge\frac1M-\varepsilon$ gives $\theta\le\varepsilon$. (c) If $f_{\mathrm{base}}(t)\ge\delta$, apply (b) to $x=2t$ for all small $\varepsilon$: $\theta=0$, $2t=s/M$ with $\gcd(s,M)=1$, hence $t=a/(2M)$ with $a\equiv s\pmod M$, $\gcd(a,M)=1$. Conversely $\dist{ja/M}\ge1/M$ as $M\nmid ja$ for $1\le j\le M-1$.
+\end{proof}
+
+\section{Residue classes and the anchor theorem}\label{sec:S}
+A \emph{system} $\mathcal S$ is a finite set of triples $(\rho,Q,c)$ with integers $Q\ge2$, $1\le c<Q$, $\gcd(c,Q)=1$, such that distinct triples have distinct pairs $(Q,c)$. It \emph{covers} $\Z$ if every integer $y$ lies in some class, $y\equiv\rho\pmod Q$.
+
+\begin{lemma}[Covering systems encode satisfiability]\label{lem:C}
+Let $\Phi$ be a reduced formula, $p_1<\dots<p_\nu$ distinct odd primes and $L=p_1\cdots p_\nu$. Let $\mathcal S(\Phi)$ consist of the classes $(0,p_i)$ and $(r,p_i)$ for $3\le r\le p_i-1$, and for each clause $C$ on variables $i_1,i_2,i_3$ one class $(r_C,Q_C)$ with $Q_C=p_{i_1}p_{i_2}p_{i_3}$, $r_C\equiv1\pmod{p_{i_k}}$ if the literal on $x_{i_k}$ is positive and $r_C\equiv2$ if negative. Then $R:=|\mathcal S|=\sum_i(p_i-2)+\mu$, every modulus divides $L$ and is at most $p_\nu^3$, and $\mathcal S$ covers $\Z$ if and only if $\Phi$ is unsatisfiable. Multipliers $c$ can be attached so that $\mathcal S(\Phi)$ is a system: the $j$-th class with modulus $Q$ receives the $j$-th integer in $[1,Q)$ coprime to $Q$.
+\end{lemma}
+\begin{proof}
+An integer $y$ avoids the classes $(r,p_i)$, $r\notin\{1,2\}$, iff $y\bmod p_i\in\{1,2\}$ for all $i$; put $x_i$ true iff $y\equiv2\pmod{p_i}$. A clause class contains $y$ iff all three literals of the clause are false. By the Chinese remainder theorem every assignment arises from some $y$. So an uncovered $y$ exists iff $\Phi$ is satisfiable. Multipliers: a prime modulus $p_i$ carries $p_i-2<\varphi(p_i)$ classes, and a clause modulus carries at most $8$ classes (sign patterns on the same three variables, clauses being distinct) while $\varphi(Q_C)\ge2\cdot4\cdot6=48$.
+\end{proof}
+
+\begin{theorem}[Anchor theorem]\label{thm:S}
+Let $(U,s)$ be a finite set of positive integers with rational shifts, $N\ge2$ and $D\ge1$ integers, $\eta>0$ real with $(D+1)\eta\le\frac1N$, and $L$ a positive integer with $\gcd(D,L)=1$. Let $\mathcal S$ be a system whose moduli satisfy $Q\mid L$ and $Q\le N$, and put $R=|\mathcal S|$. Assume:
+\begin{enumerate}
+\item[\textup{(W)}] \emph{(witness)} there is $a_0\in\Z$ with $\dist{ua_0/D+s_u}\ge\frac1N$ for all $u\in U$;
+\item[\textup{(P)}] \emph{(pinning)} if $x\in\R$ and $\dist{ux+s_u}\ge\frac1N-\eta$ for all $u\in U$, then $|x-a/D|\le\eta$ for some $a\in\Z$;
+\item[\textup{(E)}] \emph{(exactness)} $\ML(U;s)\le\frac1N$.
+\end{enumerate}
+Let $n\ge|U|+R$ and let $V$ consist of the $n$ speeds
+\begin{itemize}
+\item[] \emph{anchor block:} $Lu$ with shift $s_u$, for $u\in U$;
+\item[] \emph{gadgets:} $cDL/Q$ with shift $-c\rho/Q$, for each $(\rho,Q,c)\in\mathcal S$;
+\item[] \emph{pads:} $DLu'$ with shift $\frac12$, for $u'=\max U+1,\dots,\max U+(n-|U|-R)$.
+\end{itemize}
+Then the $n$ speeds are distinct positive integers, and: if $\mathcal S$ does not cover $\Z$ then $\ML(V)=\frac1N$; if $\mathcal S$ covers $\Z$ then $\ML(V)<\frac1N-\eta$.
+\end{theorem}
+\begin{proof}
+\emph{Distinctness.} $cDL/Q$ is an integer as $Q\mid L$. If it equalled $Lu$ then $Q\mid cD$, impossible as $\gcd(c,Q)=\gcd(D,Q)=1$ and $Q>1$; if it equalled $DLu'$ then $Q\mid c$, impossible as $c<Q$. Two gadgets coincide iff $c/Q=c'/Q'$; both fractions are in lowest terms, so $(Q,c)=(Q',c')$, the same triple. Pads exceed all anchor speeds and are distinct.
+
+\emph{Not covering.} Let $y$ lie in no class. As $\gcd(D,L)=1$ choose $m\in\Z$ with $a_0+Dm\equiv y\pmod L$, hence modulo every $Q$, and put $t=(a_0/D+m)/L$. Then $Lut+s_u=ua_0/D+um+s_u$, so each anchor runner has value $\dist{ua_0/D+s_u}\ge\frac1N$ by (W). A gadget has value $\dist{c(a_0+Dm-\rho)/Q}\ge\frac1Q\ge\frac1N$, since $y\not\equiv\rho\pmod Q$ and $c$ is a unit modulo $Q$. A pad has $DLu't=u'(a_0+Dm)\in\Z$ and value $\frac12\ge\frac1N$. So $\ML(V)\ge\frac1N$. Conversely $f_V(t)\le f_{LU}(t)=f_{U,s}(Lt)$ and $t\mapsto Lt$ is onto $\R/\Z$, so $\ML(V)\le\ML(U;s)\le\frac1N$ by (E).
+
+\emph{Covering.} Suppose $f_V(t)\ge\frac1N-\eta$. The anchor block gives $\dist{u(Lt)+s_u}\ge\frac1N-\eta$ for all $u$, so by (P) $Lt=a/D+\theta$ with $a\in\Z$, $|\theta|\le\eta$. Since $\mathcal S$ covers, $a\equiv\rho\pmod Q$ for some class. Its gadget has value
+\[
+\Bigl\lVert\frac{c(D\cdot Lt-\rho)}Q\Bigr\rVert=\Bigl\lVert\frac{c(a-\rho)}Q+\frac{cD\theta}Q\Bigr\rVert=\Bigl\lVert\frac{cD\theta}Q\Bigr\rVert\le\frac cQD\eta<D\eta\le\frac1N-\eta,
+\]
+using $c<Q$ and $(D+1)\eta\le\frac1N$. This contradicts $f_V(t)\ge\frac1N-\eta$. So $f_V<\frac1N-\eta$ everywhere and, by compactness, $\ML(V)<\frac1N-\eta$.
+\end{proof}
+\begin{remark}\label{rem:S}
+The proof does not use $|V|=N-1$; only $|V|=n\ge|U|+R$ and the threshold $1/N$ enter, so the theorem also serves thresholds $c/(n+1)$ (Section~\ref{sec:below}). Pads are inert: they change $n$ but not the yes-value $1/N$, so in this design they move the constant $c=(n+1)/N$ and never the threshold itself. The system of Lemma~\ref{lem:C} has $c<Q$ by construction; the test of Section~\ref{sec:num} uses three classes modulo $3$, which needs $c=4>Q$ and lies outside the theorem.
+\end{remark}
+
+\section{Poliakova's configuration}\label{sec:pol}
+Let $M\ge97$, $K=M-1$, $\delta=1/M$. The \emph{base} configuration consists of the speeds $2,4,\dots,2K$ with shift $0$. Let $B$ be a set of odd positive integers (``scales'') with $96b\le M-1$ for $b\in B$ and no two elements in ratio $3$ (in particular any set of integers coprime to $6$). The configuration $P_{M,B}$ is obtained from the base by the following, for every $b\in B$: \emph{remove} $8b,32b,192b$; \emph{rephase} $12b,24b,48b,96b$ to shift $(1+\delta)/2$ and $16b,64b$ to shift $-\delta$; \emph{add} the speeds $3b$ and $9b$ with shift $\frac14$. This is the rule of \cite[Section~3, Theorem~7]{Poliakova}. Put $C=\{3,8,9,12,16,24,32,48,64,96,192\}$.
+
+\begin{lemma}[Compatible scales]\label{lem:disj}
+If $b\ne b'$ are odd and $Cb\cap Cb'\ne\emptyset$ then $b'/b\in\{3,\frac13\}$. Hence for scales as above the sets $Cb$ are pairwise disjoint, all $\le2K$ speeds touched exist in the base, and $|P_{M,B}|=K-|B|$ with distinct speeds.
+\end{lemma}
+\begin{proof}
+If $rb=r'b'$ with $r,r'\in C$ and $b,b'$ odd, then $r,r'$ have the same $2$-adic valuation. Grouped by valuation, $C$ is $\{3,9\},\{12\},\{8,24\},\{16,48\},\{32,96\},\{64,192\}$, and two elements of one group differ by a factor $1$ or $3$. The touched speeds are $\le192b\le2K$; the added speeds $3b,9b$ are odd, hence not base speeds.
+\end{proof}
+
+\begin{theorem}[Locality]\label{thm:G}
+Let $P=P_{M,B}$, $\delta=1/M$.
+\begin{enumerate}
+\item[\textup{(a)}] \textup{(cover; Poliakova)} $f_P\le\delta$ everywhere.
+\item[\textup{(b)}] \textup{(strict locality with a margin)} Let $0\le\eta\le\delta/8$. If $f_P(x)\ge\delta-\eta$, then $\dist{2jx}\ge\delta-2\eta$ for all $1\le j\le M-1$.
+\item[\textup{(c)}] Hence every $t$ with $f_P(t)\ge\delta$ is a point of the grid of Lemma~\ref{lem:clock}(c), and the set $\{f_P\ge\delta\}$ is the set of grid points at which every rephased and added runner has distance at least $\delta$ (``surviving'' points); it is non-empty iff $\ML(P)=\delta$, and then it is the set of global maximisers.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(a) is \cite[Theorem~7]{Poliakova} for one scale, together with the simultaneity argument of the proof of her Theorem~6 for several scales (Lemma~\ref{lem:disj}); it also follows from the closed form of the case analysis below, which we record. (c) follows from (a), (b) with $\eta=0$ and Lemma~\ref{lem:clock}(c): if $f_P(t)\ge\delta$ then every base speed has $\dist{vt}\ge\delta$, so $t$ is on the grid, and at a grid point the unmodified base speeds are at distance $\ge\delta$.
+
+(b) Suppose some base speed $2j$ has $\dist{2jx}<\delta-2\eta$ and let $v^*$ be the least one. If $v^*$ is not touched by the rule, it is present with shift $0$ and $f_P(x)<\delta-2\eta$. Otherwise $v^*=cb$ with $c\in\{8,12,16,24,32,48,64,96,192\}$, $b\in B$ (exactly one scale, Lemma~\ref{lem:disj}); in particular $4\mid v^*$. Write $v^*x=k+\delta z$, $k\in\Z$, $|z|<1-2\eta'$ with $\eta'=\eta/\delta\le\frac18$. Then $k$ is odd: if $k$ were even, the base speed $v^*/2$ would have $\dist{(v^*/2)x}=\delta|z|/2<\delta-2\eta$, contradicting minimality. All displacements below are at most $3\delta<\frac12$ (as $M\ge97$), so distances are read off without reduction. We exhibit a present runner at distance $<\delta-\eta=\delta(1-\eta')$, contradicting $f_P(x)\ge\delta-\eta$.
+
+\emph{Case 1, $c\in\{8,16,32,64\}$.} The rephased runner $3v^*/2\in\{12b,24b,48b,96b\}$ is at $\frac{3k+1}2+\frac{\delta(3z+1)}2$, $3k+1$ even, at distance $\delta|3z+1|/2$. The rephased runner $rv^*\in\{16b,64b\}$ (shift $-\delta$; $r=2$ for $c\in\{8,32\}$, $r=1$ for $c\in\{16,64\}$) is at distance $\delta|rz-1|$. For $z\le\frac16$: $|3z+1|/2$ is at most $\frac34$ or less than $1-3\eta'$ (as $z>-1+2\eta'$), hence $<1-\eta'$ since $\eta'\le\frac18$. For $z\ge\frac16$: $|z-1|\le\frac56<1-\eta'$, and $|2z-1|$ is at most $\frac23$ or less than $1-4\eta'$ (as $z<1-2\eta'$), hence $<1-\eta'$.
+
+\emph{Case 2, $c\in\{24,48,96,192\}$.} The rephased runner $v^*/2\in\{12b,\dots,96b\}$ is at $\frac{k+1}2+\frac{\delta(1+z)}2$, at distance $\delta(1+z)/2<\delta(1-\eta')$.
+
+\emph{Case 3, $c=12$.} The added runners $3b$ and $9b$ (shift $\frac14$) are at $\frac{k+1}4+\frac{\delta z}4$ and $\frac{3k+1}4+\frac{3\delta z}4$. As $k$ is odd, one of $(k+1)/4$, $(3k+1)/4$ is an integer, so one distance is at most $\frac34\delta|z|<\delta(1-\eta')$.
+
+The closed form for (a): let $v^*$ be the least base speed with $\dist{v^*x}\le\delta$ (it exists by Lemma~\ref{lem:clock}(a)); write $v^*x=k+\delta z$, $|z|\le1$; $k$ is odd as before; in Case 1 the ranges $z\in[-1,\frac13]$ (runner $3v^*/2$) and $z\in[0,1]$ (runner $rv^*$) cover $[-1,1]$, Case 2 gives distance $\delta(1+z)/2\le\delta$, Case 3 gives $\le\frac34\delta$. So some runner is at distance $\le\delta$.
+\end{proof}
+
+\begin{lemma}[Explicit lonely time]\label{lem:wit}
+If $B$ is as above and moreover $96b+3\le M$ for all $b\in B$, every runner of $P_{M,B}$ is at distance at least $1/M$ from $0$ at the time $t=\frac1{2M}$.
+\end{lemma}
+\begin{proof}
+A base speed $2j$ is at $j/M$, distance $\min(j,M-j)/M\ge\frac1M$. A rephased runner $2s$ with shift $(M+1)/(2M)$, $s\in\{6b,12b,24b,48b\}$, is at $\frac12+\frac{2s+1}{2M}$ with $0<\frac{2s+1}{2M}<\frac12$, at distance $\frac{M-2s-1}{2M}\ge\frac1M$ iff $2s\le M-3$, true as $2s\le96b\le M-3$. A rephased runner $2s$ with shift $-\frac1M$, $s\in\{8b,32b\}$, is at $(s-1)/M\in[\frac7M,\frac12)$. The added runners $3b$, $9b$ with shift $\frac14$ are at $\frac14+\frac{3b}{2M}$ and $\frac14+\frac{9b}{2M}$, both in $(\frac14,\frac12)$ as $18b<M$.
+\end{proof}
+
+\begin{corollary}[Pinning]\label{cor:pin}
+Let $0<\eta\le\frac1{4M^2}$. If $f_{P_{M,B}}(x)\ge\frac1M-\eta$, then $|x-\frac a{2M}|\le\eta$ for some $a\in\Z$. 
+\end{corollary}
+\begin{proof}
+Since $\eta\le\delta/8$, Theorem~\ref{thm:G}(b) gives $\dist{j(2x)}\ge\frac1M-2\eta$ for $1\le j\le M-1$, and $2\eta\le\frac1{2M^2}<\frac1{M(M+1)}$. Lemma~\ref{lem:clock}(b) gives $2x=s/M+\theta_0$ with $|\theta_0|\le2\eta$, so $x=\frac s{2M}+\frac{\theta_0}2$. If moreover $96b+3\le M$ for all $b\in B$, then $\ML(P_{M,B})=\frac1M$, attained at $t=\frac1{2M}$ (Lemma~\ref{lem:wit} and Theorem~\ref{thm:G}(a)).
+\end{proof}
+
+\section{\texorpdfstring{Proof of Theorem~\ref{thm:main}}{Proof of the main theorem}}\label{sec:proof}
+(a) is Proposition~\ref{prop:NP}. For (b) let $\Phi$ and $n\ge n_0(s)$ be given, $M=n+1$. Let $p_1<\dots<p_\nu$ be the $\nu$ smallest odd primes not dividing $M$, $\mathcal S=\mathcal S(\Phi)$ from Lemma~\ref{lem:C} on these primes with multipliers, $R=|\mathcal S|$, $L=p_1\cdots p_\nu$. Let $B$ be the first $R$ positive integers coprime to $6$; its $j$-th element is at most $3j$. The construction is correct once
+
+(C1) $p_\nu^3\le M$ and (C2) $288R+3\le M$.
+
+\begin{lemma}\label{lem:n0}
+(C1) and (C2) hold for every $M>n_0(s)$.
+\end{lemma}
+\begin{proof}
+As $\omega(M)\le\log_2M$, the $\nu$ smallest odd primes not dividing $M$ lie among the first $J:=\nu+\lfloor\log_2M\rfloor+1\ (\ge4)$ primes, and $q_j\le2j\ln j$ for the $j$-th prime $q_j$, $j\ge3$ (by hand for $j\le5$, by Rosser--Schoenfeld \cite{RS} for $j\ge6$). So $p_\nu\le2J\ln J$ and $R\le\nu p_\nu+\mu\le2sJ\ln J$; (C1) and (C2) follow from $M>8J^3\ln^3J$ and $M>576sJ\ln J+3$. Put $\ell=\log_2M+1$. If $s\ge\ell$ then $J\le2s$ and both hold for $M>7200s^4\ln^2(2s)$. If $s<\ell$ then $J\le2\ell$ and both follow from $M>7200\ell^4\ln^2(2\ell)$, which holds for all $M\ge2^{40}$ (at $M=2^{40}$ the right side is $3.95\cdot10^{11}<2^{40}$, and the right side grows more slowly than $M^{1/4}$: its elasticity $d\ln(\cdot)/d\ln M$ is $0.157$ at $M=2^{40}$ and decreasing).
+\end{proof}
+
+By (C2), $96b+3\le288R+3\le M$ for $b\in B$, so $B$ is admissible. Let $(U,s)=P_{M,B}$; by Lemma~\ref{lem:disj}, $|U|=M-1-R$, so $n=M-1=|U|+R$ and there are no pads. Apply Theorem~\ref{thm:S} with $N=M$, $D=2M$, $\eta=\frac1{4M^2}$ (so $(D+1)\eta=\frac{2M+1}{4M^2}\le\frac1M$): the moduli satisfy $Q\le p_\nu^3\le M$ by (C1); $\gcd(2M,L)=1$ as $L$ is odd and the $p_i$ do not divide $M$; (W) holds with $a_0=1$ (Lemma~\ref{lem:wit}); (P) is Corollary~\ref{cor:pin}; (E) is Theorem~\ref{thm:G}(a). So, by Lemma~\ref{lem:C}: if $\Phi$ is satisfiable, $\mathcal S$ does not cover and $\ML(V;s)=\frac1{n+1}$; if not, $\ML(V;s)<\frac1{n+1}-\frac1{4(n+1)^2}$.
+
+\emph{Size.} Anchor speeds are at most $2(M-1)L$, gadget speeds less than $DL=2ML$. The shifts are $0,\frac14,-\frac1M,\frac{M+1}{2M}$, $-c\rho/Q$; their denominators divide $4ML$. Since $n+1\ge7200s^4\ln^2(2s)$ we have $s\le n^{1/4}$, $\log L\le\nu\ln p_\nu\le n^{1/4}\ln(2J\ln J)$ with $J\le s+\log_2(n+1)+1$, so $L\le\exp(O(n^{1/4}\log n))$ and all speeds, being at most $2ML$, are $\exp(O(n^{1/4}\log n))$, in particular $\exp(O(n^{1/3}))$. Everything is computable in time polynomial in $s$ and $n$ (the multipliers by testing the integers below each modulus $Q\le p_\nu^3\le M$). Taking $n=\lceil n_0(s)\rceil$ (computed with rational bounds for $\ln$; any integer $n\ge n_0(s)$ works) gives a many-one reduction from satisfiability of reduced formulas; with Proposition~\ref{prop:NP}, $\SL$ is NP-complete. \qed
+
+\section{The grid of maximisers: kill count and exactness}\label{sec:max}
+Section~\ref{sec:proof} did not need to know which grid points survive. For the maximiser set itself we count the grid points killed by one application of the rule. Fix $M\ge97$ and a scale $b$ coprime to $6$ with $96b\le M-1$. A grid point $y/(2M)$, $\gcd(y,M)=1$, is \emph{killed} by a rephased or added runner of scale $b$ if that runner is at distance $<1/M$ from $0$ there.
+
+\begin{lemma}[Kill count]\label{lem:K}
+One application at scale $b$ kills at most $20,12,10$ grid points if $M$ is odd with $3\nmid M$, $3\,\|\,M$, $9\mid M$ respectively; at most $8$ if $M\equiv2\pmod4$ and $3\nmid M$; at most $4$ if $4\mid M$ and $3\nmid M$; none if $6\mid M$; and none at all if $\gcd(b,M)>1$.
+\end{lemma}
+\begin{proof}
+Since $y$ is a unit mod $M$: $(*)$ if $xy\equiv z\pmod M$ then $\gcd(x,M)=\gcd(z,M)$; and $vy\equiv r\pmod{2M}$ has $\gcd(v,2M)$ solutions $y\bmod2M$ if $\gcd(v,2M)\mid r$, none otherwise. Units of even $M$ are odd. A runner $(v,\sigma)$ is at $vy/(2M)+\sigma$.
+
+\emph{Shift $-\frac1M$} ($v=2s$, $s\in\{8b,32b\}$): the position is $(sy-1)/M$, killed iff $sy\equiv1\pmod M$; by $(*)$ this needs $\gcd(s,M)=1$ (impossible for even $M$) and then gives two values mod $2M$. Total $\le4$ ($0$ for even $M$).
+
+\emph{Shift $\frac{M+1}{2M}$} ($v=2s$, $s\in\{6b,\dots,48b\}$): killed iff $2sy+M+1\equiv e\pmod{2M}$ with $|e|\le1$, $e\equiv M+1\pmod2$. For odd $M$, $e=0$ and $sy\equiv-\frac{M+1}2\pmod M$; as $\gcd(\frac{M+1}2,M)=1$ this needs $\gcd(s,M)=1$, so $3\nmid M$; two values mod $2M$ each, total $\le8$. For even $M$: $e=1$ gives $sy\equiv-\frac M2$, so $\gcd(s,M)=\frac M2>s$ (as $s\le48b<\frac M2$), impossible; $e=-1$ gives $sy\equiv-(\frac M2+1)\pmod M$, so $\gcd(s,M)=\gcd(\frac M2+1,M)\in\{1,2\}$ equals $2$ ($s$ is even), hence $M\equiv2\pmod4$ and $3\nmid M$; $y$ is then unique mod $\frac M2$, and only one of its two lifts mod $M$ is odd; two values mod $2M$ each, total $\le8$.
+
+\emph{Shift $\frac14$} ($v=w\in\{3b,9b\}$ odd): the position is $(2wy+M)/(4M)$, killed iff $wy\equiv\frac{e-M}2\pmod{2M}$ with $|e|\le3$, $e\equiv M\pmod2$; by $(*)$, $\gcd(w,M)=\gcd(\frac{e-M}2,M)$, which divides $\gcd(e,M)$. For odd $M$: $e\in\{\pm1,\pm3\}$, so $g=\gcd(w,M)\in\{1,3\}$ and $g=3$ only for $e=\pm3$. If $3\nmid M$, each $e$ gives one solution: $4$ per runner. If $3\,\|\,M$, both $w$ have $g=3$, and for $e=\pm3$ the three solutions $y_0+k\frac{2M}3$ run through all residues mod $3$ (as $\frac{2M}3\not\equiv0\pmod3$), one of which is not a unit: $4$ per runner. If $9\mid M$: $w=9b$ has $g\ge9$, no kill; $w=3b$ has $g=3$, and $3by_0\equiv\pm6\pmod9$ forces $3\nmid y_0$, all three solutions $y_0+k\frac{2M}3$ being units: $6$. For even $M$: $e\in\{0,\pm2\}$; $e=0$ needs $\gcd(w,M)=\frac M2>w$, impossible; for $e=\pm2$, $y$ odd forces $\frac{e-M}2$ odd, so $4\mid M$, and then $\gcd(w,2M)=1$ (else $\gcd(w,M)\ge3$, which divides $\gcd(e,M)=2$, impossible), one solution per $e$: $2$ per runner, $4$ in total.
+
+Adding: odd $M$: $4+8+8=20$ ($3\nmid M$), $4+0+8=12$ ($3\,\|\,M$), $4+0+6=10$ ($9\mid M$); even $M$: $0+8+0=8$ ($M\equiv2\pmod4$, $3\nmid M$), $0+0+4=4$ ($4\mid M$, $3\nmid M$), $0$ if $3\mid M$. Finally let a prime $q\ge5$ divide $\gcd(b,M)$ (possible as $b$ is coprime to $6$); then $q\nmid y$ and, modulo $q$, the three conditions read $0\equiv1$, $1\equiv e$ with $|e|\le1$ (so $e=1$, excluded above), and $0\equiv e$ with $|e|\le3$ (so $e=0$, excluded above): nothing is killed.
+\end{proof}
+
+\begin{corollary}[Exactness of the full family]\label{cor:F}
+Let $M\ge97$ and let $B$ be a set of integers coprime to $6$ with $96b\le M-1$ (for instance all of them). Then $\ML(P_{M,B})=\frac1M$, and the global maximisers are the points $a/(2M)$, $\gcd(a,M)=1$, not killed by any application, at least $2\varphi(M)-20\,\#\{b\in B:\gcd(b,M)=1\}$ of them.
+\end{corollary}
+\begin{proof}
+By Theorem~\ref{thm:G}(c) and Lemma~\ref{lem:K}, it suffices that $20\,C(M)<2\varphi(M)$, $C(M)=\#\{b\le X:\gcd(b,6M)=1\}$, $X=\lfloor(M-1)/96\rfloor$. Let $\rho=\prod_{p\mid M,\,p\ge5}(1-\frac1p)$. Inclusion--exclusion gives $C(M)\le X\rho/3+2^{\omega(6M)}\le M\rho/288+4\cdot2^{\omega(M)}$, and $\varphi(M)\ge M\rho/3$, so $10C(M)\le\frac5{48}\varphi(M)+40\cdot2^{\omega(M)}$ and it suffices that $\varphi(M)>45\cdot2^{\omega(M)}$. If $\omega(M)\ge7$, $\varphi(M)\ge\prod_{p\mid M}(p-1)\ge720\cdot2^{\omega(M)}$ (the first seven primes give $92160=720\cdot2^7$, and each further prime factor $p\ge19$ multiplies the ratio by $\frac{p-1}2>1$). If $\omega(M)\le6$, $\varphi(M)\ge0.1918\,M>45\cdot64$ for $M\ge15{,}100$. For $97\le M\le15{,}100$ the inequality $20C(M)<2\varphi(M)$ was verified by computation (Section~\ref{sec:num}, up to $M=2\cdot10^5$).
+\end{proof}
+
+\section{\texorpdfstring{Thresholds $c/(n+1)$ and wider windows}{Thresholds c/(n+1) and wider windows}}\label{sec:below}
+Let $\SL^{(c)}$ ask whether $\ML(V;s)\ge c/(n+1)$. Let $B_*$ be the set of odd positive integers whose $3$-adic valuation is even: no two elements are in ratio $3$ (Lemma~\ref{lem:disj} applies) and $B_*$ contains the integers coprime to $6$; its elements are $\le3j$ at the $j$-th place. Counting the odd $u\le X/9^j$ with $3\nmid u$ for $j=0,1,\dots,\lfloor\log_9X\rfloor$ (each is $\ge\frac13\lfloor X/9^j\rfloor-\frac13$) gives $\#(B_*\cap[1,X])\ge\frac38X-\log_9X-2$.
+
+\begin{theorem}[Thresholds]\label{thm:below}
+Let $c=\alpha/\beta\in(\frac{255}{256},1]$ in lowest terms ($\beta$ of either parity). There is a polynomial-time algorithm which, given a reduced formula $\Phi$ and $n$ with $\alpha\mid n+1$, outputs $n$ distinct positive integers with rational shifts such that, if $\Phi$ is satisfiable, $\ML=\frac c{n+1}$, and if not, $\ML<\frac c{n+1}-\frac{c^2}{4(n+1)^2}$, provided, with $M=\beta(n+1)/\alpha$, $p_1<\dots<p_\nu$ the $\nu$ smallest odd primes not dividing $M$ and $R=\sum_i(p_i-2)+\mu$:
+\[
+\text{(T1)}\ \ p_\nu^3\le M,\qquad\text{(T2)}\ \ n+1\ge256\,\alpha\,(R+\log_9M+3).
+\]
+For fixed $c=\alpha/\beta$, (T1) and (T2) hold whenever $M\ge\max\{7200\,\beta\,s^4\ln^2(2s),\,M_\beta\}$, where $s=s(\Phi)$ and $M_\beta\ge2^{40}$ is the least integer such that $M\ge7200\,\beta\,\ell^4\ln^2(2\ell)$, $\ell=\log_2M+1$, for all $M\ge M_\beta$ (a constant depending only on $\beta$). Indeed, with $m=\max(s,\ell)$ one has $p_\nu\le4m\ln(2m)$ and $R+\log_9M+3\le8m^2\ln(2m)$ as in Lemma~\ref{lem:n0}, so (T1) and (T2) follow from $M\ge7200\beta m^4\ln^2(2m)$. So for fixed $c$ the reduction runs in time polynomial in $s$ (take the least admissible $n$ with $\alpha\mid n+1$). With membership in NP as in Proposition~\ref{prop:NP}, $\SL^{(c)}$ is NP-complete, and NP-hard to distinguish $\frac c{n+1}$ from values below $\frac c{n+1}-\frac{c^2}{4(n+1)^2}$.
+\end{theorem}
+\begin{proof}
+Put $|B|=(1-c)M+R=\frac{(\beta-\alpha)(n+1)}{\alpha}+R\in\Z$, and let $X=\lfloor(M-3)/96\rfloor$. By the count above, $\#(B_*\cap[1,X])\ge\frac{M-3}{256}-\log_9M-\frac52$. Put $\varepsilon'=\frac1{256}-(1-c)=\frac{\beta-256(\beta-\alpha)}{256\beta}\ge\frac1{256\beta}$ (the numerator is a positive integer). Then (T2), i.e.\ $M\ge256\beta(R+\log_9M+3)$, gives $\varepsilon'M\ge R+\log_9M+3>R+\log_9M+\frac52+\frac3{256}$, hence $\#(B_*\cap[1,X])\ge|B|$. Let $B$ be the $|B|$ smallest elements of $B_*$; all are $\le X$, so $96b+3\le M$. Let $(U,s)=P_{M,B}$ ($|U|=M-1-|B|$), so that $|U|+R=cM-1=n$ and the threshold is $\frac1M=\frac c{n+1}$. As in Section~\ref{sec:proof} (with $L=p_1\cdots p_\nu$, $D=2M$, $N=M$, $\eta=\frac1{4M^2}=\frac{c^2}{4(n+1)^2}$, no pads) Theorem~\ref{thm:S} applies; (T1) gives $Q\le M$, and $\gcd(2M,L)=1$ by the choice of primes.
+\end{proof}
+
+\begin{proposition}[The window]\label{prop:W}
+\textup{(a)} If $c\le\frac{n+1}{2n}$, every instance with $n$ runners of $\SL^{(c)}$ is a yes-instance. \textup{(b)} Suppose $V$ consists of a dilated anchor $LU$, $R\ge1$ gadgets and pads, and $\ML(V)=\ML(U)=\frac c{n+1}$. Then $(|U|+1)\ML(U)<c$: the anchor is itself a shifted counterexample.
+\end{proposition}
+\begin{proof}
+(a) The $n$ sets $\{t:\dist{v_it+s_i}<\theta\}$ have measure $2\theta$ each, so for $\theta=\frac1{2n}$ they do not cover the circle ($n$ open arcs of total length $1$ cannot), so some $t$ has all distances $\ge\frac1{2n}$, and $\ML\ge\frac1{2n}\ge\frac c{n+1}$. (b) $|U|\le n-R$, so $(|U|+1)\ML(U)\le\frac{c(n+1-R)}{n+1}<c$.
+\end{proof}
+So the window $(1-\kappa,1]$ of this method is governed by the excess density $\kappa$ of an explicit anchor: $\kappa=\frac1{288}$ for Poliakova's scales, $\frac1{256}$ with the scale set $B_*$ (Lemma~\ref{lem:disj}).
+
+\begin{remark}[Wider windows; sketch, not claimed]\label{rem:wide}
+Poliakova's Table~1 lists a further local rule (``19$\to$17''; gain $2$, touched speeds up to $240b$) without proof. For it we verified strict locality (the analogue of Theorem~\ref{thm:G}(b) with $\eta=0$) by a case table over its $19$ touched speeds and, independently, exhaustively by exact computation (Section~\ref{sec:num}); the margin version and an explicit lonely time are not written. An earlier form of our argument (second-peak pinning and the kill count) would give hardness for $c\in(\frac{224}{225},1]$ \emph{for odd $M$}; for even $M$ its kill count is false for the 19$\to$17 rule: at $M=270b$ ($b$ the scale) the single runner $135b=M/2$ kills half of the grid ($72$ of $144$ points at $M=270$, $b=1$), so that route needs a repair that we do not write. Threshold functions $c(n)\to c$ and the excess problem ``is $1/\ML-1-n\le k$?'' for $k\le(\frac1{255}-\varepsilon)n$ should follow from Theorem~\ref{thm:below} (we have not checked the dependence of the primes on $M(n)$). These statements are sketches and are not used elsewhere.
+\end{remark}
+
+\section{Exact tests}\label{sec:num}
+The programs are in the \texttt{code/} folder of the draft archive (Rust, exact integer and \texttt{i128} arithmetic; see its \texttt{README}). They check the lemmas on instances; they do not prove them. Controls that must fail are part of every test.
+
+\smallskip\noindent\textbf{Grid and kill count (Theorem~\ref{thm:G}, Lemma~\ref{lem:K}).} For $P_{M,B}$ the exact set $\{t:f(t)\ge1/M\}$ is computed by sweeping the union of the open forbidden arcs of all runners. In each of $18$ cases it consists of isolated points, all of the form $a/(2M)$ with $\gcd(a,M)=1$, $f=1/M$ there, and equals the grid minus the points killed by the formula of Lemma~\ref{lem:K}:
+\begin{center}
+\begin{tabular}{rlrrr}
+\toprule
+$M$ & scales $B$ & $2\varphi(M)$ & kills & points found\\
+\midrule
+$101$ & $\{1\}$ & $200$ & $20$ & $180$\\
+$201=3\cdot67$ & $\{1\}$ & $264$ & $12$ & $252$\\
+$1009$ & $\{1,5,7\}$ (all admissible) & $2016$ & $60$ & $1956$\\
+$3001$ & all $11$ admissible & $6000$ & $220$ & $5780$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Negative controls (swapping the two rephase shifts, dropping the added runner $9b$) produce intervals of positive length on which $f>1/M$ (at $M=1009$, $B=\{1,5,7\}$: $2608$ resp.\ $44$ intervals). The kill table was re-tested on even and composite $M$: $227$ exact checks, three independent routes per case, no failure (hand predictions written before the run were met, e.g.\ $B=\{1\}$, $M=98$: $8$ kills, $76$ points). The kill count of Lemma~\ref{lem:K} was recomputed by a generic congruence solver for every $M$ with $97\le M\le2\cdot10^5$ and every admissible scale ($69{,}444{,}448$ applications): no table mismatch, no kill when $\gcd(b,M)>1$, no $M$ without a survivor, and $20\,C(M)<2\varphi(M)$ everywhere. The grid property holds for every one of the $2404$ values $97\le M\le2500$ with all scales.
+
+\smallskip\noindent\textbf{Route of Section~\ref{sec:proof} (Lemma~\ref{lem:wit}, Corollary~\ref{cor:pin}).} The time $t=1/(2M)$ is lonely at $1/M$ iff $96b+3\le M$ (exact scan: for $b\in\{1,5,7,11,13,25\}$ on $399$ consecutive $M$ each, no mismatch with the inequality; at $M=97$, $B=\{1\}$ the runner $96$ is at distance $0$, the negative control). For $M\in\{99,100,101,128,131,201,211,1000,1009,1024,2048,3001\}$ with $B=\{1\}$ and with all admissible scales, the set $\{f\ge\frac1M-\eta\}$, $\eta=\frac1{4M^2}$, lies within $\eta$ of the grid (widest gap $\eta/2$), at level $\frac1M$ it consists of isolated grid points, and $f\le\frac1M$ everywhere; the mutants (dropping $9b$, using $+\delta$ for $-\delta$) fail at $M=101$. Strict locality with margin was tested for $\eta/\delta$ up to $\frac14$ at $M=1024$ (the proof covers $\eta/\delta\le\frac18$): no violation.
+
+\smallskip\noindent\textbf{End to end (Theorems~\ref{thm:S}, \ref{thm:main}).} On the anchors $M=1009$ and $M=1024$ (also $1022$, $2048$), $B=\{1\}$ and $\{1,5,7\}$, with $L=15$, $D=2M$, all $55{,}295$ admissible systems of classes modulo $3$, $5$, $15$ (multipliers $c=\rho\bmod Q$, and $c=1$ for $\rho=0$, which satisfy the hypotheses of Theorem~\ref{thm:S}) were tested on each anchor: the $685$ covering systems have no alive point at level $\frac1M$ and no alive window at level $\frac1M-\eta$, and the $54{,}610$ non-covering ones all have alive points, equal to the lifted grid minus the classes. Controls: dropping the factor $D$ keeps all covering systems alive; $M=1000$ and $M=1023$, which share a prime with $L=15$, fail for $4011$ and $10{,}293$ non-covering systems (the slot needs $\gcd(M,L)=1$). An earlier test with margin $1/(32M^3)$ and the pads of Theorem~\ref{thm:S} (anchor $M=1009$, $B=\{1,5,7\}$, the $2047$ systems of one to three classes among the moduli $3,5,15$) gave the same dichotomy, with further controls (shifting each gadget by $1/(3Q)$; multiplier $5c$ at $Q=15$); multiplier $3c$ did \emph{not} break the dichotomy ($975$ systems then repeat a speed), so we have no numerical evidence that the unit condition on $c$ is necessary, only that it is what the proof uses. The same dichotomy holds on the even and composite anchors $M=1000$, $1006$, $999$ and, for Theorem~\ref{thm:below}, at $M=1004$ ($c=\frac{1003}{1004}$) and $M=1006$ ($c=\frac{1005}{1006}$) with $B=\{1,5,7,9\}$ (all non-covering systems alive, all covering ones dead).
+
+\smallskip\noindent\textbf{Genuine formulas.} The test of the whole reduction on formulas (the system of Lemma~\ref{lem:C}, not a test system) was run for $\nu=3$ (primes $3,5,7$), $M$ the least prime $\ge\max(344,288R+1)$, $B$ the first $R$ integers coprime to $6$, and $f_V$ evaluated exactly at all slots $t=(a/(2M)+m)/L$: for all $8$ sign patterns ($\mu=8$, $R=17$, $M=4903$, $n=4902$) the system covers $\Z$ and $f_V=0$ at all $1{,}029{,}420$ slots; for seven of them ($R=16$, $M=4621$, $n=4620$) the maximum over slots is exactly $1/M$, attained at $8920$ slots; for one clause ($R=10$, $M=2887$, $n=2886$) exactly $1/M$ at $39{,}004$ slots. This tests the slot times, not the bound below $1/M-\eta$, which is the theorem.
+
+\smallskip\noindent\textbf{Compatible scales and the 19$\to$17 rule.} Lemma~\ref{lem:disj} was checked on all $1{,}124{,}250$ pairs of odd $\beta<\beta'\le3000$ (velocity sets meet iff the ratio is $3$). For the 19$\to$17 rule of Remark~\ref{rem:wide}: exact rational coverage of $(-1,1)$ for every touched speed and residue of $k$ at $8$ configurations and scales $1,\dots,15$; at every $M\in[121,2500]$ with all scales, $\{f\ge\frac1M\}$ is a non-empty set of grid points (smallest ratio to $2\varphi(M)$: $\frac12$ at $M=270$).
+
+\smallskip\noindent\textbf{Section~\ref{sec:unshifted}.} For the anchor $B=\{1\}$ at $M=101$ and $M=211$ the reduction of Theorem~\ref{thm:HU} (budget ignored) was evaluated exactly: satisfiable instances have $\ML=\frac1M$ ($1440$ resp.\ $1600$ maximisers), unsatisfiable ones are infeasible at $\frac1M$ and at levels $64g$ resp.\ $512g$ below it ($g=\frac1{32M^3}$); without the reference block an unsatisfiable formula keeps $\ML=\frac1M$ (control). For the five-speed example of \cite{BCS} (shifts $(0,46,38,47,72)/94$) the loneliness is $\frac{15}{94}$ and the shift-line value $\Lambda$ of Section~\ref{sec:unshifted} is $\frac{38}{87}$.
+
+\smallskip\noindent\textbf{An exact counterexample to the shifted conjecture at $n=8$.} The speeds $2$, $4$, $6$, $8$, $10$, $12$, $14$, $20$ with the respective shifts $\frac8{20}$, $\frac7{20}$, $\frac{14}{20}$, $0$, $\frac4{20}$, $\frac{14}{20}$, $\frac{13}{20}$, $\frac{14}{20}$ have $\ML=1/10<1/9$, that is, excess $1/\ML-1-n=1$. The maximum over the $684$ candidate times of Proposition~\ref{prop:NP} is $\frac1{10}$, attained at twelve times modulo $1$, and the $77$ closed forbidden arcs $\{t:\dist{vt+s}\le\frac1{10}\}$ cover the circle (exact sweep), which proves $\ML\le\frac1{10}$ independently. It lies in the range $5\le n\le17$ of \cite{BCS}; it is data, not a claim.
+
+\section{The shifted runners in one block, and the unshifted problem}\label{sec:unshifted}
+The gadgets of Section~\ref{sec:S} are shifted. The unshifted machinery of \cite{NPLonely} (a reference block forcing the slot residue to $\pm1$ modulo $h$, unshifted class gadgets $cT/(hq)$, and the vanishing speeds $T/p$) can replace them, so that every runner depending on the formula starts at $0$.
+
+\begin{theorem}[Shifted runners confined to one block; proof outline only]\label{thm:HU}
+There is a polynomial-time map from reduced formulas $\Phi$ to sets $V$ of $n=M-1$ distinct positive integers, $M$ prime, with rational shifts, such that $\ML(V;s)=\frac1{n+1}$ if $\Phi$ is satisfiable and $\ML(V;s)<\frac1{n+1}-\frac1{32(n+1)^3}$ otherwise, and such that the runners with $s_i\ne0$ form a dilated copy of $P_{M,B}$ ($B$ all scales coprime to $6$ with $96b+3\le M$) whose speeds and shifts depend only on $(\nu,\mu)$, while every runner whose speed depends on the clauses starts at $0$.
+\end{theorem}
+\emph{Outline of the proof; the polynomial bound has a constant that cannot be written down (see the remark below).} Fix odd primes $\ell_1<\dots<\ell_J$ with $\prod(1-\frac1{\ell_i})<\frac1{600}$, $\varpi=\prod\ell_i$; take the system primes $p_i$ outside the $\ell_i$, $h$ the least power of $\varpi$ with $h\ge\max(2p_\nu^3+2,\,1200(E_0+J+3),\,10^4)$, $E_0=\sum(p_i-2)+\mu$, a prime $M\in(h/2,h)$, $L=hp_1\cdots p_\nu$, $T=2ML$. The speeds are $Lu$ ($u\in P_{M,B}$, with their shifts), the reference block $bT/h$ ($2\le b<h/2$, $\gcd(b,h)=1$) and $T/\ell$ ($\ell\mid h$), the vanishing speeds $T/p_i$, the class gadgets $c\,T/(hq)$ with $c\equiv1\pmod h$, $cr\equiv1\pmod q$, and unshifted pads $2jL$ for $j\in\{4b,16b,96b:b\in B\}$ as needed (the speeds $8b,32b,192b$ removed from the base; for $1\le j<M$ the pad reads $\dist{j/M}\ge\frac1M$ at the lonely time, and it differs from every other speed because $M$ is a prime exceeding $j$ and $\ell$); all with shift $0$. The count of the non-anchor speeds ($<M/600+J+E_0$) fits in $|B|\ge M/288-O(1)$. \emph{Yes:} by Lemma~\ref{lem:wit} the grid point $a_0=1$ is a lonely time of the anchor, and the Chinese remainder theorem gives $N\equiv1\pmod{2M}$, $N\equiv1\pmod h$, $N\equiv x\pmod{p_1\cdots p_\nu}$ for a satisfying residue vector $x$; at $t=N/T$ every runner is at distance $\ge1/M$. \emph{No:} if $f_V(t)\ge\frac1M-g$, $g=\frac1{32M^3}\le\frac1{4M^2}$, Corollary~\ref{cor:pin} with $\eta=g$ gives $Lt=\frac a{2M}+\theta$, $a\in\Z$, $|\theta|\le g$, so $Tt=N+\sigma$ with $N=a\in\Z$, $|\sigma|=2M|\theta|\le\frac1{16M^2}$; the reference block forces $N\equiv\pm1\pmod h$ (otherwise some $bT/h$ reads at distance $\le\frac1h+\frac{|\sigma|}2<\frac1M-g$, using $h-M\ge1$, which holds as $M<h$), and then a class with $\pm N\equiv r\pmod q$ would give its gadget a reading $\le\frac1{hq}+|\sigma|<\frac1M-g$; so $\pm N\bmod p_i\in\{1,2\}$ avoids every class and encodes a satisfying assignment. This is the proof of the dictionary of \cite{NPLonely} with Corollary~\ref{cor:pin} in place of the clock lemma. The first form of this note, with second-peak pinning, was checked by an AI referee pass and numerically (Section~\ref{sec:num}); the form with Corollary~\ref{cor:pin} used here was read by one later pass only.
+
+\begin{remark}[Constants; mandatory]\label{rem:consts}
+Theorem~\ref{thm:HU} is a statement about languages. The sieve $\prod(1-\frac1{\ell_i})<\frac1{600}$ needs odd primes up to about $e^{674}\approx10^{293}$ (about $e^{337}\approx10^{146}$ if the prime $2$ were allowed among the $\ell_i$), so $\varpi\approx\exp(10^{293})$, $h\ge\varpi$ and $n>\varpi/2$: the map is polynomial in $|\Phi|$ with a constant factor that cannot be written down, and no instance can be built even for one variable. The need is structural for this design: $\varphi(h)/h<\frac1{144}$ is forced.
+\end{remark}
+
+\begin{proposition}[No transfer at $c\le1$]\label{prop:nogo}
+Let $c\le1$ and let $\Psi$ be any map, computable or not, from shifted instances to unshifted sets such that on the instances of Theorem~\ref{thm:main}, $\ML(V;s)<\frac1{n+1}$ implies $\ML(\Psi(V,s))<\frac c{|\Psi(V,s)|+1}$. Then for every unsatisfiable reduced formula the image of its instance violates the unshifted conjecture. For $c>1$ a polynomial-time transfer exists, because the unshifted problem at thresholds $c/(n+1)$, $c>1$, is already NP-complete (as we recall it from \cite{NPLonely}; not re-checked here).
+\end{proposition}
+\begin{proof}
+An unsatisfiable formula is mapped to an instance with $\ML<\frac1{n+1}$, hence to a set with $\ML<\frac c{|\Psi|+1}\le\frac1{|\Psi|+1}$, which violates the unshifted conjecture.
+\end{proof}
+\noindent\textbf{Discussion.} (1) Theorem~\ref{thm:HU} says that the shifts serve only to supply \emph{excess} (Proposition~\ref{prop:W}(b)): the same design with an unshifted anchor $A_M$ of ``excess density'' $\kappa>0$ ($\ML(A_M)=\frac1M$, maximisers in $\frac1{2M}\Z$, $|A_M|\le(1-\kappa)M$, polynomial speeds, computable in polynomial time) would make the unshifted problem at $1/(n+1)$ NP-complete; such a family would be a family of counterexamples to the Lonely Runner Conjecture of linear excess. (2) \emph{Shift lines.} By the co-rank lemma of Giri and Kravitz \cite{GiriKravitz} (the conjecture for at most $e+1$ speeds implies $\ge\frac1{e+2}$ for proper rational subtori of codimension $e$): if the unshifted conjecture holds for at most $n-1$ speeds, then for every set $V$ of $n$ speeds and $k\in\Z^n\setminus\Q V$ there are $y,t$ with $\dist{yk_i+tv_i}\ge\frac1n$ for all $i$ (the image of $(y,t)\mapsto yk+tv$ is a proper rational $2$-dimensional subtorus of codimension $n-2$). This only restates their lemma: it holds on the line through $0$ and $s$ whatever the loneliness of the point $s$ itself, so excess at one shifted point is invisible to every unshifted quantity built this way, cf.\ Section~\ref{sec:num}.
+
+\section{Covering radii of lonely-runner zonotopes}\label{sec:E}
+This section concerns the minimum over shifts and is independent of Sections~\ref{sec:S}--\ref{sec:unshifted}. Put $\ML_\forall(V)=\min_s\ML(V;s)$ and, for a lattice $\Lambda\subset\R^n$, $\mu_\infty(\Lambda)=\max_{p}\operatorname{dist}_\infty(p,\Lambda)$. For $\gamma\ge1$ (possibly a function of the input size) let $\GCRP_\infty(\gamma)$ be: input a rational basis of a full-rank lattice $\Lambda$ and $r>0$; yes iff $\mu_\infty(\Lambda)\le r$, no iff $\mu_\infty(\Lambda)>\gamma r$. Let $\GLR(\gamma)$ be: input $V$ (distinct positive integers) and rational $\sigma>0$; yes iff $\frac12-\ML_\forall(V)\le\sigma$, no iff $\frac12-\ML_\forall(V)>\gamma\sigma$. By the proposition ``Geometric form'' of \cite{ZonoHard}, $\frac12-\ML_\forall(V)=\max_p\operatorname{dist}_\infty(p,X_V)$ with $X_V=\R v+\Z^n$ ($v$ the vector of speeds), which is the covering radius $\mu(Z_V)/2$ of the lonely-runner zonotope.
+
+\begin{theorem}\label{thm:E}
+For rationals $1\le\gamma<\gamma'$: $\GCRP_\infty(\gamma')\le_p\GLR(\gamma)$ and $\GLR(\gamma')\le_p\GCRP_\infty(\gamma)$ (polynomial-time many-one reductions of promise problems; for factors $\gamma(n)$ with $\gamma/(\gamma'-\gamma)$ polynomially bounded the proof gives the same).
+\end{theorem}
+\begin{proof}
+($\Rightarrow$) Scale the basis to an integral nonsingular $G$ (scaling $r$ accordingly), $\Lambda=G\Z^c$, and $e=|\det G|$; then $e\Z^c\subseteq\Lambda$ by the adjugate formula. The proposition ``From integral lattices to $\ML_\forall$'' of \cite{ZonoHard}, which is stated for any $e$ with $e\Z^c\subseteq\Lambda$, produces in polynomial time (with $T$ a multiple of $e$, $T\ge M\rho$, $M=\max(2,\lfloor3\gamma/(\gamma'-\gamma)\rfloor+1)$) speeds $V$ and $\sigma$ with: $\mu_\infty(\Lambda)\le r\Rightarrow\frac12-\ML_\forall(V)\le\sigma$ and $\mu_\infty(\Lambda)>\gamma'r\Rightarrow\frac12-\ML_\forall(V)>\gamma\sigma$.
+
+($\Leftarrow$) Given $(V,\sigma)$ with $\mu_X:=\frac12-\ML_\forall(V)$, put $m=\max V$ and take an integer $N\ge\gamma m/(2(\gamma'-\gamma)\sigma)$. The lattice $\Lambda_N=\Z^n+\Z\,v/N$ is contained in $X_V$. Every point $tv+z$ of $X_V$ is within sup-distance $m/(2N)$ of the point $(k/N)v+z$ of $\Lambda_N$, $k$ the nearest integer to $tN$. Hence $\mu_X\le\mu_\infty(\Lambda_N)\le\mu_X+m/(2N)$. Put $r=\sigma+m/(2N)$. If $\mu_X\le\sigma$ then $\mu_\infty(\Lambda_N)\le r$; if $\mu_X>\gamma'\sigma$ then $\mu_\infty(\Lambda_N)>\gamma'\sigma\ge\gamma r$ by the choice of $N$. A basis of $N\Lambda_N=N\Z^n+\Z v$ (radius $Nr$) is obtained by Hermite normal form and has polynomial bit length although $N$ is exponential.
+\end{proof}
+\begin{remark}[Consequences]
+So the approximability threshold of the covering radius of lonely-runner zonotopes equals that of the $\ell_\infty$ lattice covering radius up to $1+\varepsilon$; the factor $3/2$ of \cite{ZonoHard} (from \cite{HavivRegev}) moves only if the latter moves. \emph{Conditional remark.} If, as stated in the introduction of \cite{GMR} (we did not check the proof), the Euclidean covering radius problem is in AM for factor $2$, then, since $\mu_2\le\sqrt n\mu_\infty$, $\GCRP_\infty(\gamma)$ with $\gamma>2\sqrt n$ is in promise-AM, and by the theorem so is $\GLR(\gamma)$ for $\gamma>2\sqrt n(1+\varepsilon)$; $\Pi_2$-hardness of either for such factors under many-one reductions would then put $\Pi_2$ in AM. Not used elsewhere.
+\end{remark}
+
+\section{Limitations and disclosure}\label{sec:lim}
+\textbf{Limitations.} (1) Weak hardness; $n\ge n_0\ge2^{40}$, $n_0=O(s^4\ln^2s)$ (Section~\ref{sec:intro}, (iv), (v)). (2) The window of Section~\ref{sec:below} is the excess density of Poliakova's anchor, $\frac1{256}$ with our scale set; it is not shown to be a limit of the problem (for $c<c^*=\liminf(n+1)/(n+1+E_n)$ every instance is a yes-instance for all large $n$, and $c^*\ge\frac12$). The wider windows of Remark~\ref{rem:wide} are sketches, and the kill count we had written for the 19$\to$17 rule is false for even $M=270b$ (Remark~\ref{rem:wide}). (3) Theorem~\ref{thm:HU} is a proof outline (pads, counts and distinctness of speeds are indicated, not written out) with an unwritable constant (Remark~\ref{rem:consts}). (4) Lemma~\ref{lem:n0}, Theorem~\ref{thm:below} (scale set $B_*$ and its count) and the outline of Theorem~\ref{thm:HU} were adapted after the referee passes of the earlier drafts. (5) Part (a) of Theorem~\ref{thm:G} rests on Poliakova's Theorems~7 and~6; the closed case analysis recorded here was re-checked. Corollary~\ref{cor:F} is elementary only for $M\ge15{,}100$; below that it rests on computation. (6) The tests are on specific sizes; none reaches $n\ge n_0\ge2^{40}$, and the proofs, not the tests, carry the claims.
+
+\medskip\noindent\textbf{Lean.} The reduction-correctness part (Route~R, our name for Sections~\ref{sec:S}--\ref{sec:proof}: explicit good time, strict locality with margin, pinning, Theorem~\ref{thm:S}, and the headline statement \texttt{cnf\_shifted} for the explicit instance built from a 3-CNF formula) has been formalised in Lean~4 with Mathlib, standard axioms only (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}), no \texttt{sorry}; the configuration and its case analysis are Poliakova's, the formalisation is ours. NOT formalised: polynomial-time computability of the map, NP membership of the shifted problem, NP-hardness of 3-SAT, thresholds $c<1$, Theorem~\ref{thm:HU}, the numerical checks. Nothing in the Lean concerns the unshifted conjecture. The seven files (folder \texttt{lean/} of the draft archive, with a \texttt{README}) import modules of the archive \cite{NPLonely}; they were built in a development tree by single-module builds, checked by AI seats, not human-reviewed; a clean-copy rebuild is owed.
+
+\medskip\noindent\textbf{Disclosure.} The statements, proofs, programs and text were produced by Anthropic's Claude models under the direction of the author, Vico Bonfioli, who takes responsibility for the paper. It has not been peer reviewed and no human expert has read it. The arguments were derived by AI authoring seats and checked by hostile AI referee passes, all by seats of the same model family as the authors' assistants: seven on earlier forms (three on the first form of the argument, one on the core of Theorem~\ref{thm:main}, Sections~\ref{sec:S}--\ref{sec:proof}, and three on the extensions of the earlier drafts, Sections~\ref{sec:max}, \ref{sec:below}, \ref{sec:unshifted}; the later passes also ran exact numerical tests) and an eighth on the proofs of Lemma~\ref{lem:n0}, Theorem~\ref{thm:below} and Theorem~\ref{thm:HU} as written here, which are adaptations of the refereed arguments and were read by that pass only. These passes are not independent of the authors' models and are not a substitute for human review.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{ACS25} D.~Alc\'antara, F.~Criado, F.~Santos, \emph{Covering radii of 3-zonotopes and the shifted Lonely Runner Conjecture}, Experimental Mathematics (online 2026); arXiv:2506.13379 (not read for this note).
+\bibitem{BennettLy} H.~Bennett, P.~Ly, \emph{Hardness of the binary covering radius problem in large $\ell_p$ norms}, arXiv:2603.03219 (v2, 9 March 2026).
+\bibitem{BCS} M.~Blanco, F.~Criado, F.~Santos, \emph{Coloopless zonotopes and counterexamples to the Shifted Lonely Runner Conjecture}, arXiv:2603.24784 (v4, 24 October 2026).
+\bibitem{CMNS} J.~Cslovjecsek, R.~D.~Malikiosis, M.~Nasz\'odi, M.~Schymura, \emph{Computing the covering radius of a polytope with an application to lonely runners}, Combinatorica 42 (2022), 463--490 (not read for this note).
+\bibitem{GiriKravitz} V.~Giri, N.~Kravitz, \emph{The structure of Lonely Runner spectra}, Math.\ Proc.\ Cambridge Philos.\ Soc.\ 180 (2026), 343--361; arXiv:2304.01462 (Lemma~3.3, Theorem~1.4).
+\bibitem{GMR} V.~Guruswami, D.~Micciancio, O.~Regev, \emph{The complexity of the covering radius problem}, Comput.\ Complexity 14 (2005), 90--121 (introduction only).
+\bibitem{HavivRegev} I.~Haviv, O.~Regev, \emph{Hardness of the covering radius problem on lattices}, Chicago J.\ Theoret.\ Comput.\ Sci.\ 2012, Article~4.
+\bibitem{Lenstra83} H.~W.~Lenstra Jr., \emph{Integer programming with a fixed number of variables}, Math.\ Oper.\ Res.\ 8 (1983), 538--548.
+\bibitem{NPLonely} V.~Bonfioli, \emph{Deciding loneliness is NP-complete: papers, Lean~4 sources and exact checks}, archive version 1.2.1, doi:10.5281/zenodo.25549988.
+\bibitem{Poliakova} D.~Poliakova, \emph{More (shifted) runners, less loneliness}, arXiv:2609.23952 (v1, 20 September 2026).
+\bibitem{RS} J.~B.~Rosser, L.~Schoenfeld, \emph{Approximate formulas for some functions of prime numbers}, Illinois J.\ Math.\ 6 (1962), 64--94.
+\bibitem{Vallentin} F.~Vallentin, \emph{The complexity of computing the covering radius of a Euclidean lattice}, arXiv:2609.35027 (v1, 28 September 2026).
+\bibitem{ZonoHard} V.~Bonfioli, \emph{Approximating the covering radius of lonely-runner zonotopes is $\Pi_2$-complete in the weak sense}, archive version 1.1.0, doi:10.5281/zenodo.25604679.
+\end{thebibliography}
+\end{document}

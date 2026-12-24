@@ -1,0 +1,2 @@
+M=101 1 |U|=98 : (a) t=1/(2M) lonely at 1/M: true (min dist 404/W vs 4M=404, argmin speed 2)
+   (b) A_eta within eta of grid: false [370 gaps, 199 windows nonempty, widest gap 22.472 units of 1/W (eta=1)] ; (c) base speeds >= 1/M-2eta on A_eta: false ; A_0 only grid points: false (window-left points 183) ; cover (max f_U <= 1/M): false  [0.0s]

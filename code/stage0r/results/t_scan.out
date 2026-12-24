@@ -1,0 +1,11 @@
+R1 scan b=1: M tested 399 ; mismatches with (96b+3<=M) 0 ; last failing M 98 ; first passing M 99
+R1 scan b=5: M tested 399 ; mismatches with (96b+3<=M) 0 ; last failing M 482 ; first passing M 483
+R1 scan b=7: M tested 399 ; mismatches with (96b+3<=M) 0 ; last failing M 674 ; first passing M 675
+R1 scan b=11: M tested 399 ; mismatches with (96b+3<=M) 0 ; last failing M 1058 ; first passing M 1059
+R1 scan b=13: M tested 399 ; mismatches with (96b+3<=M) 0 ; last failing M 1250 ; first passing M 1251
+R1 scan b=25: M tested 399 ; mismatches with (96b+3<=M) 0 ; last failing M 2402 ; first passing M 2403
+R1 all-admissible B at M=128 (|B|=1, max b 1): lonely at 1/(2M): true 
+R1 all-admissible B at M=201 (|B|=1, max b 1): lonely at 1/(2M): true 
+R1 all-admissible B at M=1024 (|B|=3, max b 7): lonely at 1/(2M): true 
+R1 all-admissible B at M=1200 (|B|=4, max b 11): lonely at 1/(2M): true 
+R1 all-admissible B at M=3000 (|B|=11, max b 31): lonely at 1/(2M): true 

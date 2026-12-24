@@ -1,0 +1,4 @@
+M=101 |U|=99 pi_2 = 1/102 = 9.803921569e-3; 1/M - pi_2 = 9.7069e-5; HU bound 1/(16M^3) = 6.0662e-8 -> bound holds ; sharper 1/(16M(M-1)) = 6.1881e-6 -> holds ; (top-value candidates seen 180; pair speeds 10+194) [0.0s]
+M=131 |U|=129 pi_2 = 1/132 = 7.575757576e-3; 1/M - pi_2 = 5.7830e-5; HU bound 1/(16M^3) = 2.7801e-8 -> bound holds ; sharper 1/(16M(M-1)) = 3.6700e-6 -> holds ; (top-value candidates seen 240; pair speeds 10+254) [0.0s]
+M=211 |U|=209 pi_2 = 1/212 = 4.716981132e-3; 1/M - pi_2 = 2.2355e-5; HU bound 1/(16M^3) = 6.6532e-9 -> bound holds ; sharper 1/(16M(M-1)) = 1.4105e-6 -> holds ; (top-value candidates seen 400; pair speeds 6+418) [0.1s]
+M=487 |U|=485 pi_2 = 1/488 = 2.049180328e-3; 1/M - pi_2 = 4.2078e-6; HU bound 1/(16M^3) = 5.4112e-10 -> bound holds ; sharper 1/(16M(M-1)) = 2.6407e-7 -> holds ; (top-value candidates seen 952; pair speeds 6+970) [1.0s]

@@ -1,0 +1,42 @@
+# Exact checks for "NP-hardness of the shifted lonely runner problem at the threshold 1/(n+1)" (version 1.0.0)
+
+Plain Rust, standard library only, exact integer / `i128` arithmetic in every decision (floating point appears only in printed ratios).
+Each folder is self-contained; programs that need `common.rs` declare it as a module. Build each program on its own, for example
+
+    cd t2 && rustc -O --edition 2021 req1.rs -o req1 && ./req1
+
+These programs check the lemmas and theorems on instances; they do not prove them. The files in `results/` are the outputs of the
+programs as run (printed timings are those of the logged run). No absolute paths occur in any source or output.
+Memory: every program was run with a ceiling between 300 MB and 1.5 GB; observed peaks were between 4 MB and about 0.6 GB.
+
+| folder | program | what it checks | paper section |
+|---|---|---|---|
+| `t2/` | `req1.rs` (+ `common.rs`) | Poliakova's configuration `P_{M-1,B}`: the exact set `A = {t : f(t) >= 1/M}` by an exact sweep of the union of open forbidden arcs; compared with the grid `{a/(2M) : gcd(a,M)=1}` minus the kill formula; positive control (base only), negative controls (swapped rephase shifts, dropped added runner 9b); M up to 3001 | Sec. 8 |
+| `t2/` | `req2.rs` (+ `common.rs`) | end-to-end test of the anchor theorem on the anchor M = 1009, B = {1,5,7}: all 2047 systems of at most three classes among the moduli 3, 5, 15 (gadget margin 1/(32 M^3)); controls C1 (no factor D), C2 (shifted gadget), C3 (multiplier 3c), C3b (multiplier 5c); independent exact evaluation of all 1008 runners for 25 systems | Sec. 8 |
+| `t2/` | `req3.rs` | brute-force check of a coset form of the ternary-code covering statement; not used by any theorem of the paper | none |
+| `refw/` | `req4.rs` | end-to-end slot test of the whole reduction on three genuine formula instances (nu = 3: one unsatisfiable formula with 8 clauses, two satisfiable ones): system of Lemma 5, multipliers, M, B, anchor, gadgets, n = M-1 speeds, `f_V` evaluated exactly at every slot | Sec. 8 |
+| `refw/` | `n8.rs` | the eight-speed example with excess 1: the maximum over all $684$ candidate times of Prop. 3 is exactly 1/10 (twelve maximisers), and the $77$ closed forbidden arcs cover the circle (exact sweep) | Sec. 8 |
+| `stage0r/` | `stage0r.rs` | Route R: `r01 M B` (the time 1/(2M) is lonely at 1/M; pinning of the set `{f >= 1/M - eta}`, eta = 1/(4M^2), to the grid; exact cover), `r1scan` (the condition 96b+3 <= M is exactly the witness condition), `r2eta M B eta_units` (margin version of strict locality), `e2e M B D|N` (end-to-end dichotomy on 55,295 systems; `N` = control without the factor D); mutants via the environment variable `MUT=1|2` | Sec. 4, 5, 8 |
+| `n1/` | `req1.rs` (+ `common.rs`) | Lemma 13 (kill table) and its zero-clause on even and composite M: 227 exact checks, three independent routes per case, controls | Sec. 6, 8 |
+| `n1/` | `req2.rs` (+ `common.rs`) | end-to-end anchor theorem on the even/composite anchors M = 1000, 1006, 999 (gadget margin 1/(32 M^3)); controls C1-C3 | Sec. 8 |
+| `n1/` | `req3a.rs` (+ `common.rs`), `req3b.rs`, `range.rs` | `req3a [maxM [directMax]]`: kill table and survivors for every M in [97, maxM] (69,444,448 applications for maxM = 200000); `req3b`: the 19-to-17 rule of Poliakova's Table 1; `range 98 lo hi` and `range 1917 lo hi`: exhaustive grid test for every M in a range (9-to-8 rule resp. 19-to-17 rule) | Sec. 6, 8 |
+| `n3/` | `req2n3.rs` (+ `common.rs`) | exact value check of the one-dilated-block reduction of Sec. 9 on the real anchor at M = 101 and M = 211 (budget ignored), controls | Sec. 9 |
+| `n3/` | `req1n3.rs`, `pi2n3.rs` (+ `common.rs`) | two-scale lift and shift-line values on the Blanco-Criado-Santos five-speed example; exact second-peak value `pi_2` of the anchor | Sec. 9 |
+
+Commands behind the shipped outputs (all arguments as listed in the output headers):
+
+* `stage0r r01 M 1` and `stage0r r01 M all` for M in 99, 100, 101, 128, 131, 201, 211, 1000, 1009, 1024, 2048, 3001 -> `stage0r/results/r01_all.out`;
+  `stage0r r1scan` -> `t_scan.out`; `stage0r e2e M B D` for (1024; 1), (1024; 1,5,7), (1009; 1,5,7), (1009; 1) -> `e2e_all.out`
+  (the last two lines with `N` instead of `D` are the controls without the factor D); `stage0r e2e M 1,5,7 D` for M = 1000, 1023, 1022, 2048
+  -> `e2e_ctrl.out` (M = 1000 and 1023 share a prime with L = 15 and are expected to FAIL: the Chinese remainder slot needs gcd(M, L) = 1);
+  `stage0r r2eta 1024 1,5,7 eta_units` and the same for M = 200, 1000 -> `r2eta.out`; `MUT=1` / `MUT=2` -> `t_mut1.out`, `t_mut2.out`.
+* `n1/req1` -> `n1/results/req1.out`; `n1/req2` -> `req2_run1_E1E2.out` (instances E1, E2) and `req2b.out` (O9 and control C2);
+  `n1/req3a 200000` -> `req3a.out`; `n1/req3b` -> `req3b.out`; `n1/range 98 97 2500` -> `range98.out`; `n1/range 1917 121 2500` -> `range1917.out`.
+* `n3/req2n3`, `n3/req1n3`, `n3/pi2n3` -> `n3/results/req2.out`, `req1.out`, `pi2.out`.
+
+Notes.
+* Multipliers in `t2/req2.rs` and in `n1/req2.rs`: the multiplier of the j-th class with modulus Q is the j-th positive integer coprime to Q (so 1, 2, 4 for Q = 3).
+  The covering system (0,3),(1,3),(2,3) therefore needs c = 4 > Q; it is a test system only and does not arise from the reduction (see Remark 7 in Sec. 3).
+* `stage0r/stage0r.rs` uses the multipliers of the Route R hypotheses (c = rho mod Q for rho != 0, c = 1 for rho = 0) and enforces "equal (Q,c) implies equal rho".
+* Negative controls are part of every folder: a test that cannot fail is not a test.
+* The sweep in `common.rs` stores arcs as 32-bit numerators over 32-bit denominators; the sizes used (M <= 3001, speeds <= 6000, and the lifted instances of `refw/`) stay far from overflow, and cross-multiplications are done in `i128`.

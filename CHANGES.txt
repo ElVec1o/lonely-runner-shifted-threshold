@@ -1,0 +1,13 @@
+Version 1.0.0: first assembly.
+- paper/paper.tex, paper/paper.pdf: the paper (13 pages), recompiled with latexmk from the shipped source: no warnings, no overfull or
+  underfull boxes, no undefined references, no "??".
+- code/: Rust programs and outputs of the exact tests, README with the commands. Only comments, header texts and the header strings of
+  printed output were changed relative to the working files (internal run labels replaced by neutral wording); the printed headers of
+  the shipped outputs were changed to match; every program was recompiled with rustc 1.96.0 and two outputs (code/refw/results/n8.out,
+  code/stage0r/results/t_scan.out) were reproduced byte for byte.
+- lean/: seven modules of the paper (lean/LRSpectrumFull/ShiftedHardness/) and five modules copied unchanged from the archive
+  repository lonely-runner-np-complete, tag v1.4.3 (lean/VENDORED.md); lakefile.toml, lean-toolchain and lake-manifest.json copied from
+  the same tag (Lean v4.30.0, Mathlib v4.30.0). The seven files differ from the built versions in header comments only.
+- .github/workflows/ci.yml and scripts/ci/: clean build of the twelve modules one lake target at a time, source scan, axiom audit.
+  Started by hand. NOT RUN before this version: the Lean check is pending and its result will be recorded in a follow-up version.
+- Metadata: README.md, CITATION.cff, .zenodo.json, LICENSE.md. The version DOI is added after the release.

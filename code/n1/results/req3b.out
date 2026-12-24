@@ -1,0 +1,51 @@
+== check N1-3 Part B: 19->17 rule ==
+rule check: R=[8, 32, 36, 40, 72, 180, 192, 240] reph(12,24,48,60,96,108,120 -> (1+d)/2; 16,64,80 -> -d; 216 -> -2d) add(3,9,27 -> (1+d)/4; 15,45,135 -> (3+d)/4); admissible: gcd(b,30)=1, 240b <= 2(M-1)
+[all] M=121 |B|=1 B=[1] n=118 arcs=14055 | A: points=181 intervals=0 | on-grid pts=181 off-grid=0 nonunit=0 f!=1/M:0 | PB1(delta-cover, no f>1/M) true PB2(grid) true PB3(A nonempty) true |2phi=220 
+     time 0.0s
+[B={1}] M=121 |B|=1 B=[1] n=118 arcs=14055 | A: points=181 intervals=0 | on-grid pts=181 off-grid=0 nonunit=0 f!=1/M:0 | PB1(delta-cover, no f>1/M) true PB2(grid) true PB3(A nonempty) true |2phi=220 
+     time 0.0s
+[all] M=241 |B|=1 B=[1] n=238 arcs=57495 | A: points=441 intervals=0 | on-grid pts=441 off-grid=0 nonunit=0 f!=1/M:0 | PB1(delta-cover, no f>1/M) true PB2(grid) true PB3(A nonempty) true |2phi=480 
+     time 0.0s
+[B={1}] M=241 |B|=1 B=[1] n=238 arcs=57495 | A: points=441 intervals=0 | on-grid pts=441 off-grid=0 nonunit=0 f!=1/M:0 | PB1(delta-cover, no f>1/M) true PB2(grid) true PB3(A nonempty) true |2phi=480 
+     time 0.0s
+[all] M=500 |B|=1 B=[1] n=497 arcs=249414 | A: points=394 intervals=0 | on-grid pts=394 off-grid=0 nonunit=0 f!=1/M:0 | PB1(delta-cover, no f>1/M) true PB2(grid) true PB3(A nonempty) true |2phi=400 
+     time 0.0s
+[B={1}] M=500 |B|=1 B=[1] n=497 arcs=249414 | A: points=394 intervals=0 | on-grid pts=394 off-grid=0 nonunit=0 f!=1/M:0 | PB1(delta-cover, no f>1/M) true PB2(grid) true PB3(A nonempty) true |2phi=400 
+     time 0.0s
+[all] M=1001 |B|=2 B=[1, 7] n=996 arcs=997434 | A: points=1401 intervals=0 | on-grid pts=1401 off-grid=0 nonunit=0 f!=1/M:0 | PB1(delta-cover, no f>1/M) true PB2(grid) true PB3(A nonempty) true |2phi=1440 
+     time 0.0s
+[B={1}] M=1001 |B|=1 B=[1] n=998 arcs=1001415 | A: points=1401 intervals=0 | on-grid pts=1401 off-grid=0 nonunit=0 f!=1/M:0 | PB1(delta-cover, no f>1/M) true PB2(grid) true PB3(A nonempty) true |2phi=1440 
+     time 0.0s
+[all] M=1002 |B|=2 B=[1, 7] n=997 arcs=999437 | A: points=664 intervals=0 | on-grid pts=664 off-grid=0 nonunit=0 f!=1/M:0 | PB1(delta-cover, no f>1/M) true PB2(grid) true PB3(A nonempty) true |2phi=664 
+     time 0.0s
+[B={1}] M=1002 |B|=1 B=[1] n=999 arcs=1003418 | A: points=664 intervals=0 | on-grid pts=664 off-grid=0 nonunit=0 f!=1/M:0 | PB1(delta-cover, no f>1/M) true PB2(grid) true PB3(A nonempty) true |2phi=664 
+     time 0.0s
+[all] M=2003 |B|=4 B=[1, 7, 11, 13] n=1994 arcs=3993820 | A: points=3848 intervals=0 | on-grid pts=3848 off-grid=0 nonunit=0 f!=1/M:0 | PB1(delta-cover, no f>1/M) true PB2(grid) true PB3(A nonempty) true |2phi=4004 
+     time 0.1s
+[B={1}] M=2003 |B|=1 B=[1] n=2000 arcs=4011423 | A: points=3965 intervals=0 | on-grid pts=3965 off-grid=0 nonunit=0 f!=1/M:0 | PB1(delta-cover, no f>1/M) true PB2(grid) true PB3(A nonempty) true |2phi=4004 
+     time 0.1s
+[all] M=3001 |B|=7 B=[1, 7, 11, 13, 17, 19] n=2986 arcs=8954361 | A: points=5727 intervals=0 | on-grid pts=5727 off-grid=0 nonunit=0 f!=1/M:0 | PB1(delta-cover, no f>1/M) true PB2(grid) true PB3(A nonempty) true |2phi=6000 
+     time 0.2s
+[B={1}] M=3001 |B|=1 B=[1] n=2998 arcs=9005415 | A: points=5961 intervals=0 | on-grid pts=5961 off-grid=0 nonunit=0 f!=1/M:0 | PB1(delta-cover, no f>1/M) true PB2(grid) true PB3(A nonempty) true |2phi=6000 
+     time 0.2s
+-- control: drop runner 135b --
+[ctl all] M=121 |B|=1 B=[1] n=117 arcs=13920 | A: points=181 intervals=42 | on-grid pts=181 off-grid=0 nonunit=0 f!=1/M:0 | PB1(delta-cover, no f>1/M) false PB2(grid) true PB3(A nonempty) true |2phi=220  first interval [243/26378,9/968] f(mid)=0.017477 > 1/M=0.008264
+     time 0.0s
+[ctl B={1}] M=121 |B|=1 B=[1] n=117 arcs=13920 | A: points=181 intervals=42 | on-grid pts=181 off-grid=0 nonunit=0 f!=1/M:0 | PB1(delta-cover, no f>1/M) false PB2(grid) true PB3(A nonempty) true |2phi=220  first interval [243/26378,9/968] f(mid)=0.017477 > 1/M=0.008264
+     time 0.0s
+[ctl all] M=241 |B|=1 B=[1] n=237 arcs=57360 | A: points=441 intervals=84 | on-grid pts=441 off-grid=0 nonunit=0 f!=1/M:0 | PB1(delta-cover, no f>1/M) false PB2(grid) true PB3(A nonempty) true |2phi=480  first interval [965/104594,361/39042] f(mid)=0.007438 > 1/M=0.004149
+     time 0.0s
+[ctl B={1}] M=241 |B|=1 B=[1] n=237 arcs=57360 | A: points=441 intervals=84 | on-grid pts=441 off-grid=0 nonunit=0 f!=1/M:0 | PB1(delta-cover, no f>1/M) false PB2(grid) true PB3(A nonempty) true |2phi=480  first interval [965/104594,361/39042] f(mid)=0.007438 > 1/M=0.004149
+     time 0.0s
+[ctl all] M=500 |B|=1 B=[1] n=496 arcs=249279 | A: points=394 intervals=84 | on-grid pts=394 off-grid=0 nonunit=0 f!=1/M:0 | PB1(delta-cover, no f>1/M) false PB2(grid) true PB3(A nonempty) true |2phi=400  first interval [4501/487000,1499/162000] f(mid)=0.003747 > 1/M=0.002000
+     time 0.0s
+[ctl B={1}] M=500 |B|=1 B=[1] n=496 arcs=249279 | A: points=394 intervals=84 | on-grid pts=394 off-grid=0 nonunit=0 f!=1/M:0 | PB1(delta-cover, no f>1/M) false PB2(grid) true PB3(A nonempty) true |2phi=400  first interval [4501/487000,1499/162000] f(mid)=0.003747 > 1/M=0.002000
+     time 0.0s
+[ctl all] M=1001 |B|=2 B=[1, 7] n=994 arcs=996354 | A: points=1401 intervals=336 | on-grid pts=1401 off-grid=0 nonunit=0 f!=1/M:0 | PB1(delta-cover, no f>1/M) false PB2(grid) true PB3(A nonempty) true |2phi=1440  first interval [2003/1515514,2003/1513512] f(mid)=0.002321 > 1/M=0.000999
+     time 0.0s
+[ctl B={1}] M=1001 |B|=1 B=[1] n=997 arcs=1001280 | A: points=1401 intervals=84 | on-grid pts=1401 off-grid=0 nonunit=0 f!=1/M:0 | PB1(delta-cover, no f>1/M) false PB2(grid) true PB3(A nonempty) true |2phi=1440  first interval [18019/1947946,1501/162162] f(mid)=0.001958 > 1/M=0.000999
+     time 0.0s
+[ctl all] M=2003 |B|=4 B=[1, 7, 11, 13] n=1990 arcs=3989500 | A: points=3848 intervals=1932 | on-grid pts=3848 off-grid=0 nonunit=0 f!=1/M:0 | PB1(delta-cover, no f>1/M) false PB2(grid) true PB3(A nonempty) true |2phi=4004  first interval [4007/5628430,4007/5624424] f(mid)=0.001211 > 1/M=0.000499
+     time 0.1s
+[ctl B={1}] M=2003 |B|=1 B=[1] n=1999 arcs=4011288 | A: points=3965 intervals=84 | on-grid pts=3965 off-grid=0 nonunit=0 f!=1/M:0 | PB1(delta-cover, no f>1/M) false PB2(grid) true PB3(A nonempty) true |2phi=4004  first interval [37056/4003997,1502/162243] f(mid)=0.000980 > 1/M=0.000499
+     time 0.1s

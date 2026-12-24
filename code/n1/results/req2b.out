@@ -1,0 +1,71 @@
+
+=== instance O9 : M=999 B=[1, 5, 7] moduli=[5, 7, 35] L=35 D=1998 gcd(D,L)=1 ===
+anchor |U|=995 : A_U(1/M+g) gaps 0 (empty => ML<1/M+g) ; A_U(1/M) gaps 1266 of which points 1266 ; A_U(1/M-g) gaps 1266 [0.2s]
+anchor grid points |A_U| = 1266 (= 2phi - kills of CHECK_1; 2phi = 1296)
+anchor block L*U: f at the 44310 lifted candidate points equals 1/M exactly: 0 failures
+lifted windows at theta'=1/M-g: 44310
+systems: 17343 small (R<=3) + 38 designated = 17381 ; covering: 4
+   covering system R=11 "[(0, 5), (1, 5), (2, 5), (3, 5), (4, 35), (9, 35), (14, 35), (19, 35), (24, 35), (29, 35), (34, 35)]"
+   covering system R=11 "[(0, 7), (1, 7), (2, 7), (3, 7), (4, 7), (5, 7), (6, 35), (13, 35), (20, 35), (27, 35), (34, 35)]"
+   covering system R=5 "[(0, 5), (1, 5), (2, 5), (3, 5), (4, 5)]" [needs c>=Q: degenerate]
+   covering system R=7 "[(0, 7), (1, 7), (2, 7), (3, 7), (4, 7), (5, 7), (6, 7)]" [needs c>=Q: degenerate]
+-- config Main: runner table 154 entries [0.1s]; systems with repeated/clashing speeds: 0
+   non-covering: A(1/M) nonempty 17377 / EMPTY 0 ; covering: A(1/M) nonempty 0 of 4 ; P3 (alive == lift minus classes) true 17377 false 0 ; P4 (count == |A_U| * avoided residues) true 17377 false 0
+   theta'=1/M-g windows: covering systems tested 4 with alive windows 0 ; non-covering sample tested 106 with alive windows 106
+   full-runner check system R=11 covering=true : f_V==1/M at 0 of 44310 lifted points (class rule predicts 0) ; max f_V over lifted points = 0.000000e0 (1/M=1.001001e-3) ; |V|=1006
+   full-runner check system R=11 covering=true : f_V==1/M at 0 of 44310 lifted points (class rule predicts 0) ; max f_V over lifted points = 0.000000e0 (1/M=1.001001e-3) ; |V|=1006
+   full-runner check system R=5 covering=true : f_V==1/M at 0 of 44310 lifted points (class rule predicts 0) ; max f_V over lifted points = 0.000000e0 (1/M=1.001001e-3) ; |V|=1000
+   full-runner check system R=3 covering=false : f_V==1/M at 36714 of 44310 lifted points (class rule predicts 36714) ; max f_V over lifted points = 1.001001e-3 (1/M=1.001001e-3) ; |V|=998
+   full-runner check system R=3 covering=false : f_V==1/M at 29118 of 44310 lifted points (class rule predicts 29118) ; max f_V over lifted points = 1.001001e-3 (1/M=1.001001e-3) ; |V|=998
+   full-runner check system R=3 covering=false : f_V==1/M at 40512 of 44310 lifted points (class rule predicts 40512) ; max f_V over lifted points = 1.001001e-3 (1/M=1.001001e-3) ; |V|=998
+   full-runner check system R=3 covering=false : f_V==1/M at 36714 of 44310 lifted points (class rule predicts 36714) ; max f_V over lifted points = 1.001001e-3 (1/M=1.001001e-3) ; |V|=998
+   full-runner check system R=3 covering=false : f_V==1/M at 30384 of 44310 lifted points (class rule predicts 30384) ; max f_V over lifted points = 1.001001e-3 (1/M=1.001001e-3) ; |V|=998
+   config time 16.4s
+-- config C1NoD: runner table 154 entries [0.1s]; systems with repeated/clashing speeds: 0
+   non-covering: A(1/M) nonempty 17377 / EMPTY 0 ; covering: A(1/M) nonempty 4 of 4 ; P3 (alive == lift minus classes) true 0 false 17377 ; P4 (count == |A_U| * avoided residues) true 0 false 17377
+   theta'=1/M-g windows: covering systems tested 4 with alive windows 4 ; non-covering sample tested 106 with alive windows 106
+   P3 mismatch: alive 44226 predicted 35448
+   P3 mismatch: alive 44142 predicted 26586
+   P3 mismatch: alive 44058 predicted 17724
+   P3 mismatch: alive 44058 predicted 17724
+   P3 mismatch: alive 44058 predicted 17724
+   P3 mismatch: alive 44070 predicted 22788
+   config time 13.3s
+-- config C3NonUnit: runner table 154 entries [0.0s]; systems with repeated/clashing speeds: 6382
+   non-covering: A(1/M) nonempty 17368 / EMPTY 9 ; covering: A(1/M) nonempty 0 of 4 ; P3 (alive == lift minus classes) true 813 false 16564 ; P4 (count == |A_U| * avoided residues) true 813 false 16564
+   theta'=1/M-g windows: covering systems tested 4 with alive windows 0 ; non-covering sample tested 106 with alive windows 106
+   P3 mismatch: alive 22788 predicted 26586
+   P3 mismatch: alive 22788 predicted 26586
+   P3 mismatch: alive 22788 predicted 25320
+   P3 mismatch: alive 22788 predicted 25320
+   P3 mismatch: alive 22788 predicted 25320
+   P3 mismatch: alive 22788 predicted 26586
+   config time 12.6s
+instance O9 total 42.6s
+
+=== instance E1c2 : M=1000 B=[1, 5, 7] moduli=[5, 7, 35] L=35 D=2000 gcd(D,L)=5 ===
+anchor |U|=996 : A_U(1/M+g) gaps 0 (empty => ML<1/M+g) ; A_U(1/M) gaps 792 of which points 792 ; A_U(1/M-g) gaps 792 [0.2s]
+anchor grid points |A_U| = 792 (= 2phi - kills of CHECK_1; 2phi = 800)
+anchor block L*U: f at the 27720 lifted candidate points equals 1/M exactly: 0 failures
+lifted windows at theta'=1/M-g: 27720
+systems: 17343 small (R<=3) + 38 designated = 17381 ; covering: 4
+   covering system R=11 "[(0, 5), (1, 5), (2, 5), (3, 5), (4, 35), (9, 35), (14, 35), (19, 35), (24, 35), (29, 35), (34, 35)]"
+   covering system R=11 "[(0, 7), (1, 7), (2, 7), (3, 7), (4, 7), (5, 7), (6, 35), (13, 35), (20, 35), (27, 35), (34, 35)]"
+   covering system R=5 "[(0, 5), (1, 5), (2, 5), (3, 5), (4, 5)]" [needs c>=Q: degenerate]
+   covering system R=7 "[(0, 7), (1, 7), (2, 7), (3, 7), (4, 7), (5, 7), (6, 7)]" [needs c>=Q: degenerate]
+-- config Main: runner table 154 entries [0.0s]; systems with repeated/clashing speeds: 4978
+   non-covering: A(1/M) nonempty 17374 / EMPTY 3 ; covering: A(1/M) nonempty 0 of 4 ; P3 (alive == lift minus classes) true 17377 false 0 ; P4 (count == |A_U| * avoided residues) true 391 false 16986
+   theta'=1/M-g windows: covering systems tested 4 with alive windows 0 ; non-covering sample tested 106 with alive windows 106
+   non-covering system "(long)": A(1/M) EMPTY
+   non-covering system "(long)": A(1/M) EMPTY
+   non-covering system "[(1, 5), (2, 5), (3, 5), (4, 5)]": A(1/M) EMPTY
+   full-runner check system R=11 covering=true : f_V==1/M at 0 of 27720 lifted points (class rule predicts 0) ; max f_V over lifted points = 0.000000e0 (1/M=1.000000e-3) ; |V|=1007
+   full-runner check system R=11 covering=true : f_V==1/M at 0 of 27720 lifted points (class rule predicts 0) ; max f_V over lifted points = 0.000000e0 (1/M=1.000000e-3) ; |V|=1007
+   full-runner check system R=5 covering=true : f_V==1/M at 0 of 27720 lifted points (class rule predicts 0) ; max f_V over lifted points = 0.000000e0 (1/M=1.000000e-3) ; |V|=1001
+   full-runner check system R=3 covering=false : f_V==1/M at 22770 of 27720 lifted points (class rule predicts 22770) ; max f_V over lifted points = 1.000000e-3 (1/M=1.000000e-3) ; |V|=999
+   full-runner check system R=3 covering=false : f_V==1/M at 16830 of 27720 lifted points (class rule predicts 16830) ; max f_V over lifted points = 1.000000e-3 (1/M=1.000000e-3) ; |V|=999
+   full-runner check system R=3 covering=false : f_V==1/M at 25740 of 27720 lifted points (class rule predicts 25740) ; max f_V over lifted points = 1.000000e-3 (1/M=1.000000e-3) ; |V|=999
+   full-runner check system R=3 covering=false : f_V==1/M at 22770 of 27720 lifted points (class rule predicts 22770) ; max f_V over lifted points = 1.000000e-3 (1/M=1.000000e-3) ; |V|=999
+   full-runner check system R=3 covering=false : f_V==1/M at 23760 of 27720 lifted points (class rule predicts 23760) ; max f_V over lifted points = 1.000000e-3 (1/M=1.000000e-3) ; |V|=999
+   config time 8.3s
+instance E1c2 total 8.6s

@@ -1,0 +1,4 @@
+== range test rule 9->8 (Poliakova Thm 7) M in [97,2500], B = all admissible scales ==
+M tested 2404 ; with intervals in A (f>1/M somewhere): 0 ; with off-grid or non-unit points: 0 ; f!=1/M at a point: 0 ; A empty: 0 ; (9->8 only) A != G minus kills: 0 ; per-app table mismatch: 0
+min |A|/(2phi) = 0.8750 at M=105
+time 123.1s

@@ -1,0 +1,4 @@
+== range test rule 19->17 (Table 1) M in [121,2500], B = all admissible scales ==
+M tested 2380 ; with intervals in A (f>1/M somewhere): 0 ; with off-grid or non-unit points: 0 ; f!=1/M at a point: 0 ; A empty: 0 ; (9->8 only) A != G minus kills: 0 ; per-app table mismatch: 0
+min |A|/(2phi) = 0.5000 at M=270
+time 135.8s

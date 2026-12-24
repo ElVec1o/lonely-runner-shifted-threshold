@@ -1,0 +1,418 @@
+== check N1-1 ==
+-- (a) even M, B={1} --
+[a] M=98 B=[1] var=Main n=96 arcs=9374 | points=76 intervals=0 | offgrid=0 nonunit_a=0 f!=1/M:0 | |A|(grid pts)=76
+     |G|=2phi=84 ; kills(union)=8 ; sum of raw per-app = 8 ; predicted |A| = 76 ; observed |A| = 76 ; per-app (b,raw,union) = [(1, 8, 8)]
+     CHECK P1 A finite (no interval), nonempty: PASS
+     CHECK P1 f==1/M at every point of A: PASS
+     CHECK P2 zero off-grid points, all units: PASS
+     CHECK P2 set equality A == G minus formula kill set: PASS
+     CHECK P2' direct f(a/2M)>=1/M on G == A (third route): PASS
+     CHECK P3 per-application raw kill count == Lemma K*/K0 table: PASS
+     overlaps (sum raw - union) = 0
+     applications with internal overlap raw!=union: 0
+     CHECK exact predicted kill set matches: PASS
+     CHECK predicted |A| = 76: PASS
+     independent ML via candidate-peak routine = 1/98 = 0.01020408 ; 1/M = 0.01020408
+     CHECK ML(candidate-peak) == 1/M: PASS
+     time 0.1s
+[a] M=100 B=[1] var=Main n=98 arcs=9770 | points=76 intervals=0 | offgrid=0 nonunit_a=0 f!=1/M:0 | |A|(grid pts)=76
+     |G|=2phi=80 ; kills(union)=4 ; sum of raw per-app = 4 ; predicted |A| = 76 ; observed |A| = 76 ; per-app (b,raw,union) = [(1, 4, 4)]
+     CHECK P1 A finite (no interval), nonempty: PASS
+     CHECK P1 f==1/M at every point of A: PASS
+     CHECK P2 zero off-grid points, all units: PASS
+     CHECK P2 set equality A == G minus formula kill set: PASS
+     CHECK P2' direct f(a/2M)>=1/M on G == A (third route): PASS
+     CHECK P3 per-application raw kill count == Lemma K*/K0 table: PASS
+     overlaps (sum raw - union) = 0
+     applications with internal overlap raw!=union: 0
+     CHECK exact predicted kill set matches: PASS
+     CHECK predicted |A| = 76: PASS
+     independent ML via candidate-peak routine = 1/100 = 0.01000000 ; 1/M = 0.01000000
+     CHECK ML(candidate-peak) == 1/M: PASS
+     time 0.1s
+[a] M=102 B=[1] var=Main n=100 arcs=10174 | points=64 intervals=0 | offgrid=0 nonunit_a=0 f!=1/M:0 | |A|(grid pts)=64
+     |G|=2phi=64 ; kills(union)=0 ; sum of raw per-app = 0 ; predicted |A| = 64 ; observed |A| = 64 ; per-app (b,raw,union) = [(1, 0, 0)]
+     CHECK P1 A finite (no interval), nonempty: PASS
+     CHECK P1 f==1/M at every point of A: PASS
+     CHECK P2 zero off-grid points, all units: PASS
+     CHECK P2 set equality A == G minus formula kill set: PASS
+     CHECK P2' direct f(a/2M)>=1/M on G == A (third route): PASS
+     CHECK P3 per-application raw kill count == Lemma K*/K0 table: PASS
+     overlaps (sum raw - union) = 0
+     applications with internal overlap raw!=union: 0
+     CHECK exact predicted kill set matches: PASS
+     CHECK predicted |A| = 64: PASS
+     independent ML via candidate-peak routine = 1/102 = 0.00980392 ; 1/M = 0.00980392
+     CHECK ML(candidate-peak) == 1/M: PASS
+     time 0.1s
+[a] M=104 B=[1] var=Main n=102 arcs=10586 | points=92 intervals=0 | offgrid=0 nonunit_a=0 f!=1/M:0 | |A|(grid pts)=92
+     |G|=2phi=96 ; kills(union)=4 ; sum of raw per-app = 4 ; predicted |A| = 92 ; observed |A| = 92 ; per-app (b,raw,union) = [(1, 4, 4)]
+     CHECK P1 A finite (no interval), nonempty: PASS
+     CHECK P1 f==1/M at every point of A: PASS
+     CHECK P2 zero off-grid points, all units: PASS
+     CHECK P2 set equality A == G minus formula kill set: PASS
+     CHECK P2' direct f(a/2M)>=1/M on G == A (third route): PASS
+     CHECK P3 per-application raw kill count == Lemma K*/K0 table: PASS
+     overlaps (sum raw - union) = 0
+     applications with internal overlap raw!=union: 0
+     CHECK predicted |A| = 92: PASS
+     independent ML via candidate-peak routine = 1/104 = 0.00961538 ; 1/M = 0.00961538
+     CHECK ML(candidate-peak) == 1/M: PASS
+     time 0.1s
+[a] M=106 B=[1] var=Main n=104 arcs=11006 | points=96 intervals=0 | offgrid=0 nonunit_a=0 f!=1/M:0 | |A|(grid pts)=96
+     |G|=2phi=104 ; kills(union)=8 ; sum of raw per-app = 8 ; predicted |A| = 96 ; observed |A| = 96 ; per-app (b,raw,union) = [(1, 8, 8)]
+     CHECK P1 A finite (no interval), nonempty: PASS
+     CHECK P1 f==1/M at every point of A: PASS
+     CHECK P2 zero off-grid points, all units: PASS
+     CHECK P2 set equality A == G minus formula kill set: PASS
+     CHECK P2' direct f(a/2M)>=1/M on G == A (third route): PASS
+     CHECK P3 per-application raw kill count == Lemma K*/K0 table: PASS
+     overlaps (sum raw - union) = 0
+     applications with internal overlap raw!=union: 0
+     CHECK predicted |A| = 96: PASS
+     independent ML via candidate-peak routine = 1/106 = 0.00943396 ; 1/M = 0.00943396
+     CHECK ML(candidate-peak) == 1/M: PASS
+     time 0.1s
+[a] M=108 B=[1] var=Main n=106 arcs=11434 | points=72 intervals=0 | offgrid=0 nonunit_a=0 f!=1/M:0 | |A|(grid pts)=72
+     |G|=2phi=72 ; kills(union)=0 ; sum of raw per-app = 0 ; predicted |A| = 72 ; observed |A| = 72 ; per-app (b,raw,union) = [(1, 0, 0)]
+     CHECK P1 A finite (no interval), nonempty: PASS
+     CHECK P1 f==1/M at every point of A: PASS
+     CHECK P2 zero off-grid points, all units: PASS
+     CHECK P2 set equality A == G minus formula kill set: PASS
+     CHECK P2' direct f(a/2M)>=1/M on G == A (third route): PASS
+     CHECK P3 per-application raw kill count == Lemma K*/K0 table: PASS
+     overlaps (sum raw - union) = 0
+     applications with internal overlap raw!=union: 0
+     CHECK predicted |A| = 72: PASS
+     independent ML via candidate-peak routine = 1/108 = 0.00925926 ; 1/M = 0.00925926
+     CHECK ML(candidate-peak) == 1/M: PASS
+     time 0.1s
+[a] M=110 B=[1] var=Main n=108 arcs=11870 | points=72 intervals=0 | offgrid=0 nonunit_a=0 f!=1/M:0 | |A|(grid pts)=72
+     |G|=2phi=80 ; kills(union)=8 ; sum of raw per-app = 8 ; predicted |A| = 72 ; observed |A| = 72 ; per-app (b,raw,union) = [(1, 8, 8)]
+     CHECK P1 A finite (no interval), nonempty: PASS
+     CHECK P1 f==1/M at every point of A: PASS
+     CHECK P2 zero off-grid points, all units: PASS
+     CHECK P2 set equality A == G minus formula kill set: PASS
+     CHECK P2' direct f(a/2M)>=1/M on G == A (third route): PASS
+     CHECK P3 per-application raw kill count == Lemma K*/K0 table: PASS
+     overlaps (sum raw - union) = 0
+     applications with internal overlap raw!=union: 0
+     CHECK predicted |A| = 72: PASS
+     independent ML via candidate-peak routine = 1/110 = 0.00909091 ; 1/M = 0.00909091
+     CHECK ML(candidate-peak) == 1/M: PASS
+     time 0.1s
+[a] M=112 B=[1] var=Main n=110 arcs=12314 | points=92 intervals=0 | offgrid=0 nonunit_a=0 f!=1/M:0 | |A|(grid pts)=92
+     |G|=2phi=96 ; kills(union)=4 ; sum of raw per-app = 4 ; predicted |A| = 92 ; observed |A| = 92 ; per-app (b,raw,union) = [(1, 4, 4)]
+     CHECK P1 A finite (no interval), nonempty: PASS
+     CHECK P1 f==1/M at every point of A: PASS
+     CHECK P2 zero off-grid points, all units: PASS
+     CHECK P2 set equality A == G minus formula kill set: PASS
+     CHECK P2' direct f(a/2M)>=1/M on G == A (third route): PASS
+     CHECK P3 per-application raw kill count == Lemma K*/K0 table: PASS
+     overlaps (sum raw - union) = 0
+     applications with internal overlap raw!=union: 0
+     CHECK predicted |A| = 92: PASS
+     independent ML via candidate-peak routine = 1/112 = 0.00892857 ; 1/M = 0.00892857
+     CHECK ML(candidate-peak) == 1/M: PASS
+     time 0.1s
+[a] M=114 B=[1] var=Main n=112 arcs=12766 | points=72 intervals=0 | offgrid=0 nonunit_a=0 f!=1/M:0 | |A|(grid pts)=72
+     |G|=2phi=72 ; kills(union)=0 ; sum of raw per-app = 0 ; predicted |A| = 72 ; observed |A| = 72 ; per-app (b,raw,union) = [(1, 0, 0)]
+     CHECK P1 A finite (no interval), nonempty: PASS
+     CHECK P1 f==1/M at every point of A: PASS
+     CHECK P2 zero off-grid points, all units: PASS
+     CHECK P2 set equality A == G minus formula kill set: PASS
+     CHECK P2' direct f(a/2M)>=1/M on G == A (third route): PASS
+     CHECK P3 per-application raw kill count == Lemma K*/K0 table: PASS
+     overlaps (sum raw - union) = 0
+     applications with internal overlap raw!=union: 0
+     CHECK predicted |A| = 72: PASS
+     independent ML via candidate-peak routine = 1/114 = 0.00877193 ; 1/M = 0.00877193
+     CHECK ML(candidate-peak) == 1/M: PASS
+     time 0.1s
+[a] M=116 B=[1] var=Main n=114 arcs=13226 | points=108 intervals=0 | offgrid=0 nonunit_a=0 f!=1/M:0 | |A|(grid pts)=108
+     |G|=2phi=112 ; kills(union)=4 ; sum of raw per-app = 4 ; predicted |A| = 108 ; observed |A| = 108 ; per-app (b,raw,union) = [(1, 4, 4)]
+     CHECK P1 A finite (no interval), nonempty: PASS
+     CHECK P1 f==1/M at every point of A: PASS
+     CHECK P2 zero off-grid points, all units: PASS
+     CHECK P2 set equality A == G minus formula kill set: PASS
+     CHECK P2' direct f(a/2M)>=1/M on G == A (third route): PASS
+     CHECK P3 per-application raw kill count == Lemma K*/K0 table: PASS
+     overlaps (sum raw - union) = 0
+     applications with internal overlap raw!=union: 0
+     CHECK predicted |A| = 108: PASS
+     independent ML via candidate-peak routine = 1/116 = 0.00862069 ; 1/M = 0.00862069
+     CHECK ML(candidate-peak) == 1/M: PASS
+     time 0.1s
+[a] M=118 B=[1] var=Main n=116 arcs=13694 | points=108 intervals=0 | offgrid=0 nonunit_a=0 f!=1/M:0 | |A|(grid pts)=108
+     |G|=2phi=116 ; kills(union)=8 ; sum of raw per-app = 8 ; predicted |A| = 108 ; observed |A| = 108 ; per-app (b,raw,union) = [(1, 8, 8)]
+     CHECK P1 A finite (no interval), nonempty: PASS
+     CHECK P1 f==1/M at every point of A: PASS
+     CHECK P2 zero off-grid points, all units: PASS
+     CHECK P2 set equality A == G minus formula kill set: PASS
+     CHECK P2' direct f(a/2M)>=1/M on G == A (third route): PASS
+     CHECK P3 per-application raw kill count == Lemma K*/K0 table: PASS
+     overlaps (sum raw - union) = 0
+     applications with internal overlap raw!=union: 0
+     CHECK predicted |A| = 108: PASS
+     independent ML via candidate-peak routine = 1/118 = 0.00847458 ; 1/M = 0.00847458
+     CHECK ML(candidate-peak) == 1/M: PASS
+     time 0.1s
+[a] M=120 B=[1] var=Main n=118 arcs=14170 | points=64 intervals=0 | offgrid=0 nonunit_a=0 f!=1/M:0 | |A|(grid pts)=64
+     |G|=2phi=64 ; kills(union)=0 ; sum of raw per-app = 0 ; predicted |A| = 64 ; observed |A| = 64 ; per-app (b,raw,union) = [(1, 0, 0)]
+     CHECK P1 A finite (no interval), nonempty: PASS
+     CHECK P1 f==1/M at every point of A: PASS
+     CHECK P2 zero off-grid points, all units: PASS
+     CHECK P2 set equality A == G minus formula kill set: PASS
+     CHECK P2' direct f(a/2M)>=1/M on G == A (third route): PASS
+     CHECK P3 per-application raw kill count == Lemma K*/K0 table: PASS
+     overlaps (sum raw - union) = 0
+     applications with internal overlap raw!=union: 0
+     CHECK predicted |A| = 64: PASS
+     independent ML via candidate-peak routine = 1/120 = 0.00833333 ; 1/M = 0.00833333
+     CHECK ML(candidate-peak) == 1/M: PASS
+     time 0.1s
+-- (b) shared-factor scales (Lemma K0) --
+[b] M=1000 B=[5] var=Main n=998 arcs=998890 | points=800 intervals=0 | offgrid=0 nonunit_a=0 f!=1/M:0 | |A|(grid pts)=800
+     |G|=2phi=800 ; kills(union)=0 ; sum of raw per-app = 0 ; predicted |A| = 800 ; observed |A| = 800 ; per-app (b,raw,union) = [(5, 0, 0)]
+     CHECK P1 A finite (no interval), nonempty: PASS
+     CHECK P1 f==1/M at every point of A: PASS
+     CHECK P2 zero off-grid points, all units: PASS
+     CHECK P2 set equality A == G minus formula kill set: PASS
+     CHECK P2' direct f(a/2M)>=1/M on G == A (third route): PASS
+     CHECK P3 per-application raw kill count == Lemma K*/K0 table: PASS
+     overlaps (sum raw - union) = 0
+     applications with internal overlap raw!=union: 0
+     CHECK predicted |A| = 800: PASS
+     time 0.0s
+[b] M=1005 B=[5] var=Main n=1003 arcs=1008915 | points=1056 intervals=0 | offgrid=0 nonunit_a=0 f!=1/M:0 | |A|(grid pts)=1056
+     |G|=2phi=1056 ; kills(union)=0 ; sum of raw per-app = 0 ; predicted |A| = 1056 ; observed |A| = 1056 ; per-app (b,raw,union) = [(5, 0, 0)]
+     CHECK P1 A finite (no interval), nonempty: PASS
+     CHECK P1 f==1/M at every point of A: PASS
+     CHECK P2 zero off-grid points, all units: PASS
+     CHECK P2 set equality A == G minus formula kill set: PASS
+     CHECK P2' direct f(a/2M)>=1/M on G == A (third route): PASS
+     CHECK P3 per-application raw kill count == Lemma K*/K0 table: PASS
+     overlaps (sum raw - union) = 0
+     applications with internal overlap raw!=union: 0
+     CHECK predicted |A| = 1056: PASS
+     time 0.0s
+[b] M=1001 B=[7] var=Main n=999 arcs=1000451 | points=1440 intervals=0 | offgrid=0 nonunit_a=0 f!=1/M:0 | |A|(grid pts)=1440
+     |G|=2phi=1440 ; kills(union)=0 ; sum of raw per-app = 0 ; predicted |A| = 1440 ; observed |A| = 1440 ; per-app (b,raw,union) = [(7, 0, 0)]
+     CHECK P1 A finite (no interval), nonempty: PASS
+     CHECK P1 f==1/M at every point of A: PASS
+     CHECK P2 zero off-grid points, all units: PASS
+     CHECK P2 set equality A == G minus formula kill set: PASS
+     CHECK P2' direct f(a/2M)>=1/M on G == A (third route): PASS
+     CHECK P3 per-application raw kill count == Lemma K*/K0 table: PASS
+     overlaps (sum raw - union) = 0
+     applications with internal overlap raw!=union: 0
+     CHECK predicted |A| = 1440: PASS
+     time 0.0s
+[b] M=2005 B=[5] var=Main n=2003 arcs=4018915 | points=3200 intervals=0 | offgrid=0 nonunit_a=0 f!=1/M:0 | |A|(grid pts)=3200
+     |G|=2phi=3200 ; kills(union)=0 ; sum of raw per-app = 0 ; predicted |A| = 3200 ; observed |A| = 3200 ; per-app (b,raw,union) = [(5, 0, 0)]
+     CHECK P1 A finite (no interval), nonempty: PASS
+     CHECK P1 f==1/M at every point of A: PASS
+     CHECK P2 zero off-grid points, all units: PASS
+     CHECK P2 set equality A == G minus formula kill set: PASS
+     CHECK P2' direct f(a/2M)>=1/M on G == A (third route): PASS
+     CHECK P3 per-application raw kill count == Lemma K*/K0 table: PASS
+     overlaps (sum raw - union) = 0
+     applications with internal overlap raw!=union: 0
+     CHECK predicted |A| = 3200: PASS
+     time 0.1s
+-- (c) mixed --
+[c] M=1000 B=[1, 5, 7] var=Main n=996 arcs=997112 | points=792 intervals=0 | offgrid=0 nonunit_a=0 f!=1/M:0 | |A|(grid pts)=792
+     |G|=2phi=800 ; kills(union)=8 ; sum of raw per-app = 8 ; predicted |A| = 792 ; observed |A| = 792 ; per-app (b,raw,union) = [(1, 4, 4), (5, 0, 0), (7, 4, 4)]
+     CHECK P1 A finite (no interval), nonempty: PASS
+     CHECK P1 f==1/M at every point of A: PASS
+     CHECK P2 zero off-grid points, all units: PASS
+     CHECK P2 set equality A == G minus formula kill set: PASS
+     CHECK P2' direct f(a/2M)>=1/M on G == A (third route): PASS
+     CHECK P3 per-application raw kill count == Lemma K*/K0 table: PASS
+     overlaps (sum raw - union) = 0
+     applications with internal overlap raw!=union: 0
+     CHECK predicted |A| = 792: PASS
+     time 0.0s
+[c] M=1002 B=[1, 5, 7] var=Main n=998 arcs=1001116 | points=664 intervals=0 | offgrid=0 nonunit_a=0 f!=1/M:0 | |A|(grid pts)=664
+     |G|=2phi=664 ; kills(union)=0 ; sum of raw per-app = 0 ; predicted |A| = 664 ; observed |A| = 664 ; per-app (b,raw,union) = [(1, 0, 0), (5, 0, 0), (7, 0, 0)]
+     CHECK P1 A finite (no interval), nonempty: PASS
+     CHECK P1 f==1/M at every point of A: PASS
+     CHECK P2 zero off-grid points, all units: PASS
+     CHECK P2 set equality A == G minus formula kill set: PASS
+     CHECK P2' direct f(a/2M)>=1/M on G == A (third route): PASS
+     CHECK P3 per-application raw kill count == Lemma K*/K0 table: PASS
+     overlaps (sum raw - union) = 0
+     applications with internal overlap raw!=union: 0
+     CHECK predicted |A| = 664: PASS
+     time 0.0s
+[c] M=1006 B=[1, 5, 7] var=Main n=1002 arcs=1009148 | points=980 intervals=0 | offgrid=0 nonunit_a=0 f!=1/M:0 | |A|(grid pts)=980
+     |G|=2phi=1004 ; kills(union)=24 ; sum of raw per-app = 24 ; predicted |A| = 980 ; observed |A| = 980 ; per-app (b,raw,union) = [(1, 8, 8), (5, 8, 8), (7, 8, 8)]
+     CHECK P1 A finite (no interval), nonempty: PASS
+     CHECK P1 f==1/M at every point of A: PASS
+     CHECK P2 zero off-grid points, all units: PASS
+     CHECK P2 set equality A == G minus formula kill set: PASS
+     CHECK P2' direct f(a/2M)>=1/M on G == A (third route): PASS
+     CHECK P3 per-application raw kill count == Lemma K*/K0 table: PASS
+     overlaps (sum raw - union) = 0
+     applications with internal overlap raw!=union: 0
+     CHECK predicted |A| = 980: PASS
+     time 0.0s
+[c] M=1024 B=[1, 5, 7] var=Main n=1020 arcs=1045688 | points=1012 intervals=0 | offgrid=0 nonunit_a=0 f!=1/M:0 | |A|(grid pts)=1012
+     |G|=2phi=1024 ; kills(union)=12 ; sum of raw per-app = 12 ; predicted |A| = 1012 ; observed |A| = 1012 ; per-app (b,raw,union) = [(1, 4, 4), (5, 4, 4), (7, 4, 4)]
+     CHECK P1 A finite (no interval), nonempty: PASS
+     CHECK P1 f==1/M at every point of A: PASS
+     CHECK P2 zero off-grid points, all units: PASS
+     CHECK P2 set equality A == G minus formula kill set: PASS
+     CHECK P2' direct f(a/2M)>=1/M on G == A (third route): PASS
+     CHECK P3 per-application raw kill count == Lemma K*/K0 table: PASS
+     overlaps (sum raw - union) = 0
+     applications with internal overlap raw!=union: 0
+     CHECK predicted |A| = 1012: PASS
+     time 0.0s
+[c] M=999 B=[1, 5, 7] var=Main n=995 arcs=995113 | points=1266 intervals=0 | offgrid=0 nonunit_a=0 f!=1/M:0 | |A|(grid pts)=1266
+     |G|=2phi=1296 ; kills(union)=30 ; sum of raw per-app = 30 ; predicted |A| = 1266 ; observed |A| = 1266 ; per-app (b,raw,union) = [(1, 10, 10), (5, 10, 10), (7, 10, 10)]
+     CHECK P1 A finite (no interval), nonempty: PASS
+     CHECK P1 f==1/M at every point of A: PASS
+     CHECK P2 zero off-grid points, all units: PASS
+     CHECK P2 set equality A == G minus formula kill set: PASS
+     CHECK P2' direct f(a/2M)>=1/M on G == A (third route): PASS
+     CHECK P3 per-application raw kill count == Lemma K*/K0 table: PASS
+     overlaps (sum raw - union) = 0
+     applications with internal overlap raw!=union: 0
+     CHECK predicted |A| = 1266: PASS
+     time 0.0s
+[c] M=2005 B=[1, 5, 7, 11, 13, 17, 19] var=Main n=1997 arcs=4003901 | points=3080 intervals=0 | offgrid=0 nonunit_a=0 f!=1/M:0 | |A|(grid pts)=3080
+     |G|=2phi=3200 ; kills(union)=120 ; sum of raw per-app = 120 ; predicted |A| = 3080 ; observed |A| = 3080 ; per-app (b,raw,union) = [(1, 20, 20), (5, 0, 0), (7, 20, 20), (11, 20, 20), (13, 20, 20), (17, 20, 20), (19, 20, 20)]
+     CHECK P1 A finite (no interval), nonempty: PASS
+     CHECK P1 f==1/M at every point of A: PASS
+     CHECK P2 zero off-grid points, all units: PASS
+     CHECK P2 set equality A == G minus formula kill set: PASS
+     CHECK P2' direct f(a/2M)>=1/M on G == A (third route): PASS
+     CHECK P3 per-application raw kill count == Lemma K*/K0 table: PASS
+     overlaps (sum raw - union) = 0
+     applications with internal overlap raw!=union: 0
+     CHECK predicted |A| = 3080: PASS
+     time 0.1s
+-- (d) full family --
+[d] M=2048 B=[1, 5, 7, 11, 13, 17, 19] var=Main n=2040 arcs=4178180 | points=2020 intervals=0 | offgrid=0 nonunit_a=0 f!=1/M:0 | |A|(grid pts)=2020
+     |G|=2phi=2048 ; kills(union)=28 ; sum of raw per-app = 28 ; predicted |A| = 2020 ; observed |A| = 2020 ; per-app (b,raw,union) = [(1, 4, 4), (5, 4, 4), (7, 4, 4), (11, 4, 4), (13, 4, 4), (17, 4, 4), (19, 4, 4)]
+     CHECK P1 A finite (no interval), nonempty: PASS
+     CHECK P1 f==1/M at every point of A: PASS
+     CHECK P2 zero off-grid points, all units: PASS
+     CHECK P2 set equality A == G minus formula kill set: PASS
+     CHECK P2' direct f(a/2M)>=1/M on G == A (third route): PASS
+     CHECK P3 per-application raw kill count == Lemma K*/K0 table: PASS
+     overlaps (sum raw - union) = 0
+     applications with internal overlap raw!=union: 0
+     time 0.1s
+[d] M=2310 B=[1, 5, 7, 11, 13, 17, 19, 23] var=Main n=2301 arcs=5314907 | points=960 intervals=0 | offgrid=0 nonunit_a=0 f!=1/M:0 | |A|(grid pts)=960
+     |G|=2phi=960 ; kills(union)=0 ; sum of raw per-app = 0 ; predicted |A| = 960 ; observed |A| = 960 ; per-app (b,raw,union) = [(1, 0, 0), (5, 0, 0), (7, 0, 0), (11, 0, 0), (13, 0, 0), (17, 0, 0), (19, 0, 0), (23, 0, 0)]
+     CHECK P1 A finite (no interval), nonempty: PASS
+     CHECK P1 f==1/M at every point of A: PASS
+     CHECK P2 zero off-grid points, all units: PASS
+     CHECK P2 set equality A == G minus formula kill set: PASS
+     CHECK P2' direct f(a/2M)>=1/M on G == A (third route): PASS
+     CHECK P3 per-application raw kill count == Lemma K*/K0 table: PASS
+     overlaps (sum raw - union) = 0
+     applications with internal overlap raw!=union: 0
+     time 0.1s
+[d] M=3000 B=[1, 5, 7, 11, 13, 17, 19, 23, 25, 29, 31] var=Main n=2988 arcs=8960080 | points=1600 intervals=0 | offgrid=0 nonunit_a=0 f!=1/M:0 | |A|(grid pts)=1600
+     |G|=2phi=1600 ; kills(union)=0 ; sum of raw per-app = 0 ; predicted |A| = 1600 ; observed |A| = 1600 ; per-app (b,raw,union) = [(1, 0, 0), (5, 0, 0), (7, 0, 0), (11, 0, 0), (13, 0, 0), (17, 0, 0), (19, 0, 0), (23, 0, 0), (25, 0, 0), (29, 0, 0), (31, 0, 0)]
+     CHECK P1 A finite (no interval), nonempty: PASS
+     CHECK P1 f==1/M at every point of A: PASS
+     CHECK P2 zero off-grid points, all units: PASS
+     CHECK P2 set equality A == G minus formula kill set: PASS
+     CHECK P2' direct f(a/2M)>=1/M on G == A (third route): PASS
+     CHECK P3 per-application raw kill count == Lemma K*/K0 table: PASS
+     overlaps (sum raw - union) = 0
+     applications with internal overlap raw!=union: 0
+     time 0.2s
+[d] M=3002 B=[1, 5, 7, 11, 13, 17, 19, 23, 25, 29, 31] var=Main n=2990 arcs=8972084 | points=2728 intervals=0 | offgrid=0 nonunit_a=0 f!=1/M:0 | |A|(grid pts)=2728
+     |G|=2phi=2808 ; kills(union)=80 ; sum of raw per-app = 80 ; predicted |A| = 2728 ; observed |A| = 2728 ; per-app (b,raw,union) = [(1, 8, 8), (5, 8, 8), (7, 8, 8), (11, 8, 8), (13, 8, 8), (17, 8, 8), (19, 0, 0), (23, 8, 8), (25, 8, 8), (29, 8, 8), (31, 8, 8)]
+     CHECK P1 A finite (no interval), nonempty: PASS
+     CHECK P1 f==1/M at every point of A: PASS
+     CHECK P2 zero off-grid points, all units: PASS
+     CHECK P2 set equality A == G minus formula kill set: PASS
+     CHECK P2' direct f(a/2M)>=1/M on G == A (third route): PASS
+     CHECK P3 per-application raw kill count == Lemma K*/K0 table: PASS
+     overlaps (sum raw - union) = 0
+     applications with internal overlap raw!=union: 0
+     time 0.2s
+[d] M=3004 B=[1, 5, 7, 11, 13, 17, 19, 23, 25, 29, 31] var=Main n=2992 arcs=8984096 | points=2956 intervals=0 | offgrid=0 nonunit_a=0 f!=1/M:0 | |A|(grid pts)=2956
+     |G|=2phi=3000 ; kills(union)=44 ; sum of raw per-app = 44 ; predicted |A| = 2956 ; observed |A| = 2956 ; per-app (b,raw,union) = [(1, 4, 4), (5, 4, 4), (7, 4, 4), (11, 4, 4), (13, 4, 4), (17, 4, 4), (19, 4, 4), (23, 4, 4), (25, 4, 4), (29, 4, 4), (31, 4, 4)]
+     CHECK P1 A finite (no interval), nonempty: PASS
+     CHECK P1 f==1/M at every point of A: PASS
+     CHECK P2 zero off-grid points, all units: PASS
+     CHECK P2 set equality A == G minus formula kill set: PASS
+     CHECK P2' direct f(a/2M)>=1/M on G == A (third route): PASS
+     CHECK P3 per-application raw kill count == Lemma K*/K0 table: PASS
+     overlaps (sum raw - union) = 0
+     applications with internal overlap raw!=union: 0
+     time 0.3s
+[d] M=3003 B=[1, 5, 7, 11, 13, 17, 19, 23, 25, 29, 31] var=Main n=2991 arcs=8978089 | points=2784 intervals=0 | offgrid=0 nonunit_a=0 f!=1/M:0 | |A|(grid pts)=2784
+     |G|=2phi=2880 ; kills(union)=96 ; sum of raw per-app = 96 ; predicted |A| = 2784 ; observed |A| = 2784 ; per-app (b,raw,union) = [(1, 12, 12), (5, 12, 12), (7, 0, 0), (11, 0, 0), (13, 0, 0), (17, 12, 12), (19, 12, 12), (23, 12, 12), (25, 12, 12), (29, 12, 12), (31, 12, 12)]
+     CHECK P1 A finite (no interval), nonempty: PASS
+     CHECK P1 f==1/M at every point of A: PASS
+     CHECK P2 zero off-grid points, all units: PASS
+     CHECK P2 set equality A == G minus formula kill set: PASS
+     CHECK P2' direct f(a/2M)>=1/M on G == A (third route): PASS
+     CHECK P3 per-application raw kill count == Lemma K*/K0 table: PASS
+     overlaps (sum raw - union) = 0
+     applications with internal overlap raw!=union: 0
+     time 0.2s
+-- controls --
+[C1 swap] M=100 B=[1] var=Swap n=98 arcs=9770 | points=76 intervals=208 | offgrid=0 nonunit_a=0 f!=1/M:0 | |A|(grid pts)=76
+     first interval [101/19400,99/19000] f(mid)=0.010412 vs 1/M=0.010000
+     |G|=2phi=80 ; kills(union)=4 ; sum of raw per-app = 4 ; predicted |A| = 76 ; observed |A| = 76 ; per-app (b,raw,union) = [(1, 4, 4)]
+     CONTROL: P1 FAILS (expected) ; P2 holds
+     independent ML via candidate-peak routine = 397/10900 = 0.03642202 ; 1/M = 0.01000000
+     time 0.0s
+[C1 swap] M=1006 B=[1] var=Swap n=1004 arcs=1011806 | points=1000 intervals=272 | offgrid=0 nonunit_a=0 f!=1/M:0 | |A|(grid pts)=1000
+     first interval [10061/1933532,2011/386304] f(mid)=0.001438 vs 1/M=0.000994
+     |G|=2phi=1004 ; kills(union)=4 ; sum of raw per-app = 4 ; predicted |A| = 1000 ; observed |A| = 1000 ; per-app (b,raw,union) = [(1, 4, 4)]
+     CONTROL: P1 FAILS (expected) ; P2 holds
+     time 0.0s
+[C2 drop9] M=1024 B=[1] var=Drop9 n=1021 arcs=1048337 | points=1022 intervals=4 | offgrid=0 nonunit_a=0 f!=1/M:0 | |A|(grid pts)=1022
+     first interval [174081/2091008,3071/36864] f(mid)=0.001949 vs 1/M=0.000977
+     |G|=2phi=1024 ; kills(union)=2 ; sum of raw per-app = 2 ; predicted |A| = 1022 ; observed |A| = 1022 ; per-app (b,raw,union) = [(1, 2, 2)]
+     CONTROL: P1 FAILS (expected) ; P2 holds
+     time 0.0s
+[C3 base] M=100 B=[] var=Main n=99 arcs=9999 | points=80 intervals=0 | offgrid=0 nonunit_a=0 f!=1/M:0 | |A|(grid pts)=80
+     |G|=2phi=80 ; kills(union)=0 ; sum of raw per-app = 0 ; predicted |A| = 80 ; observed |A| = 80 ; per-app (b,raw,union) = []
+     CHECK P1 A finite (no interval), nonempty: PASS
+     CHECK P1 f==1/M at every point of A: PASS
+     CHECK P2 zero off-grid points, all units: PASS
+     CHECK P2 set equality A == G minus formula kill set: PASS
+     CHECK P2' direct f(a/2M)>=1/M on G == A (third route): PASS
+     CHECK P3 per-application raw kill count == Lemma K*/K0 table: PASS
+     overlaps (sum raw - union) = 0
+     applications with internal overlap raw!=union: 0
+     CHECK predicted |A| = 80: PASS
+     independent ML via candidate-peak routine = 1/100 = 0.01000000 ; 1/M = 0.01000000
+     CHECK ML(candidate-peak) == 1/M: PASS
+     time 0.1s
+[C3 base] M=1000 B=[] var=Main n=999 arcs=999999 | points=800 intervals=0 | offgrid=0 nonunit_a=0 f!=1/M:0 | |A|(grid pts)=800
+     |G|=2phi=800 ; kills(union)=0 ; sum of raw per-app = 0 ; predicted |A| = 800 ; observed |A| = 800 ; per-app (b,raw,union) = []
+     CHECK P1 A finite (no interval), nonempty: PASS
+     CHECK P1 f==1/M at every point of A: PASS
+     CHECK P2 zero off-grid points, all units: PASS
+     CHECK P2 set equality A == G minus formula kill set: PASS
+     CHECK P2' direct f(a/2M)>=1/M on G == A (third route): PASS
+     CHECK P3 per-application raw kill count == Lemma K*/K0 table: PASS
+     overlaps (sum raw - union) = 0
+     applications with internal overlap raw!=union: 0
+     CHECK predicted |A| = 800: PASS
+     time 0.0s
+[C3 base] M=1024 B=[] var=Main n=1023 arcs=1048575 | points=1024 intervals=0 | offgrid=0 nonunit_a=0 f!=1/M:0 | |A|(grid pts)=1024
+     |G|=2phi=1024 ; kills(union)=0 ; sum of raw per-app = 0 ; predicted |A| = 1024 ; observed |A| = 1024 ; per-app (b,raw,union) = []
+     CHECK P1 A finite (no interval), nonempty: PASS
+     CHECK P1 f==1/M at every point of A: PASS
+     CHECK P2 zero off-grid points, all units: PASS
+     CHECK P2 set equality A == G minus formula kill set: PASS
+     CHECK P2' direct f(a/2M)>=1/M on G == A (third route): PASS
+     CHECK P3 per-application raw kill count == Lemma K*/K0 table: PASS
+     overlaps (sum raw - union) = 0
+     applications with internal overlap raw!=union: 0
+     CHECK predicted |A| = 1024: PASS
+     time 0.0s
+== SUMMARY: 227 checks, 0 FAIL ==

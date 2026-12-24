@@ -1,0 +1,6 @@
+candidates evaluated: 684
+max over candidates f = 1/10
+distinct maximisers mod 1: 12
+[(1, 30), (7, 100), (11, 80), (1, 5), (7, 20), (47, 100), (8, 15), (57, 100), (51, 80), (7, 10), (17, 20), (97, 100)]
+closed arcs of radius 1/10 cover the circle: true (arcs=77, den=16800)
+1/ML = 10  excess 1/ML - 1 - n = 1

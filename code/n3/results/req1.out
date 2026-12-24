@@ -1,0 +1,24 @@
+P1 control: ML(V; s=k/94) = 15/94 = 0.159574468 (expected 15/94 = 0.159574468) -> PASS
+   ML(V; 0) = 1/6 (clock, expected 1/6)
+Lambda_line = max_y ML(V; y k) = 38/87 = 0.436781609  [0.0s]
+   maximiser (t,y) = (40/87, 5/87) 
+   maximiser (t,y) = (47/87, 82/87) 
+   check: ML(V; y k) at y=5/87 by ml_core = 38/87 (must equal Lambda_line)
+   P6: maximiser y includes 1/94 (BCS point): false ; includes y=0: false ; number of distinct maximiser points listed: 2
+Lambda'_line = max_(y,t) min(||y||, min_i ||v_i t + k_i y||) = 32/87 = 0.367816092  [0.1s]
+   maximiser (t,y) = (52/87, 50/87)
+   maximiser (t,y) = (35/87, 37/87)
+
+  X | ML(W_X) | ML(W'_X) | P2 15/94-36/X | P3 Lam-36/X <= ML <= Lam | P3' (weaker, 72/X) | P4 1/5-72/X | P5 1/6-72/X,1/7 (W') | upper ML(W')<=Lam'
+    940 | 237/545=0.434862385 | 233/637=0.365777080 | pass | up pass low36 pass low72 pass | - | pass | pass pass | up pass low pass
+        speeds W_X = [940, 1926, 2858, 3807, 4772]
+   9400 | 16437/37655=0.436515735 | 13841/37655=0.367574027 | pass | up pass low36 pass low72 pass | - | pass | pass pass | up pass low pass
+        speeds W_X = [9400, 18846, 28238, 37647, 47072]
+  94000 | 143720/329059=0.436760581 | 138314/376055=0.367802582 | pass | up pass low36 pass low72 pass | - | pass | pass pass | up pass low pass
+        speeds W_X = [94000, 188046, 282038, 376047, 470072]
+ 940000 | 126332/289235=0.436779781 | 21277/57847=0.367815098 | pass | up pass low36 pass low72 pass | - | pass | pass pass | up pass low pass
+        speeds W_X = [940000, 1880046, 2820038, 3760047, 4700072]
+P4 direct: Lambda_line >= 1/5 : true   P5 direct: Lambda'_line >= 1/6 : true
+ALL PREDICTIONS P2-P5 (all X): PASS
+EXTRA half-phase: ML(V;s)=3/22 (reported 3/22), ML(V;0)=1/5 (reported 1/5), Lambda_line=1/4 = 0.250000 (Prop 2(a) predicts >= 1/6 = 0.166667)
+total 0.5s

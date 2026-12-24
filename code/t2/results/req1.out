@@ -1,0 +1,93 @@
+== CHECK_1 ==
+-- positive control C3 (base only, B empty) --
+[C3 base] M=101 B=[] n=100 arcs=10200 | points=200 intervals=0 | offgrid=0 nonunit_a=0 f!=1/M:0 | t=0 in A:false t=1 in A:false
+     kills(closed formula)=0 (per application 0.00) ; 2phi(M)=200 ; predicted |A|=2phi-kills=200 ; observed |A|=200 ; set equality A == grid\killed: true ; M prime:true
+     independent ML via candidate-peak routine (ml_core) = 1/101 = 0.00990099 ; 1/M=0.00990099
+     time 0.1s
+[C3 base] M=131 B=[] n=130 arcs=17160 | points=260 intervals=0 | offgrid=0 nonunit_a=0 f!=1/M:0 | t=0 in A:false t=1 in A:false
+     kills(closed formula)=0 (per application 0.00) ; 2phi(M)=260 ; predicted |A|=2phi-kills=260 ; observed |A|=260 ; set equality A == grid\killed: true ; M prime:true
+     independent ML via candidate-peak routine (ml_core) = 1/131 = 0.00763359 ; 1/M=0.00763359
+     time 0.4s
+[C3 base] M=201 B=[] n=200 arcs=40400 | points=264 intervals=0 | offgrid=0 nonunit_a=0 f!=1/M:0 | t=0 in A:false t=1 in A:false
+     kills(closed formula)=0 (per application 0.00) ; 2phi(M)=264 ; predicted |A|=2phi-kills=264 ; observed |A|=264 ; set equality A == grid\killed: true ; M prime:false
+     independent ML via candidate-peak routine (ml_core) = 1/201 = 0.00497512 ; 1/M=0.00497512
+     time 2.0s
+[C3 base] M=1009 B=[] n=1008 arcs=1018080 | points=2016 intervals=0 | offgrid=0 nonunit_a=0 f!=1/M:0 | t=0 in A:false t=1 in A:false
+     kills(closed formula)=0 (per application 0.00) ; 2phi(M)=2016 ; predicted |A|=2phi-kills=2016 ; observed |A|=2016 ; set equality A == grid\killed: true ; M prime:true
+     time 0.1s
+[C3 base] M=2003 B=[] n=2002 arcs=4012008 | points=4004 intervals=0 | offgrid=0 nonunit_a=0 f!=1/M:0 | t=0 in A:false t=1 in A:false
+     kills(closed formula)=0 (per application 0.00) ; 2phi(M)=4004 ; predicted |A|=2phi-kills=4004 ; observed |A|=4004 ; set equality A == grid\killed: true ; M prime:true
+     time 0.2s
+[C3 base] M=3001 B=[] n=3000 arcs=9006000 | points=6000 intervals=0 | offgrid=0 nonunit_a=0 f!=1/M:0 | t=0 in A:false t=1 in A:false
+     kills(closed formula)=0 (per application 0.00) ; 2phi(M)=6000 ; predicted |A|=2phi-kills=6000 ; observed |A|=6000 ; set equality A == grid\killed: true ; M prime:true
+     time 0.8s
+-- main cases (non-swap, full rule) --
+[MAIN] M=101 B=[1] n=99 arcs=9971 | points=180 intervals=0 | offgrid=0 nonunit_a=0 f!=1/M:0 | t=0 in A:false t=1 in A:false
+     kills(closed formula)=20 (per application 20.00) ; 2phi(M)=200 ; predicted |A|=2phi-kills=180 ; observed |A|=180 ; set equality A == grid\killed: true ; M prime:true
+     independent ML via candidate-peak routine (ml_core) = 1/101 = 0.00990099 ; 1/M=0.00990099
+     time 0.2s
+[MAIN] M=131 B=[1] n=129 arcs=16931 | points=240 intervals=0 | offgrid=0 nonunit_a=0 f!=1/M:0 | t=0 in A:false t=1 in A:false
+     kills(closed formula)=20 (per application 20.00) ; 2phi(M)=260 ; predicted |A|=2phi-kills=240 ; observed |A|=240 ; set equality A == grid\killed: true ; M prime:true
+     independent ML via candidate-peak routine (ml_core) = 1/131 = 0.00763359 ; 1/M=0.00763359
+     time 0.3s
+[MAIN] M=201 B=[1] n=199 arcs=40171 | points=252 intervals=0 | offgrid=0 nonunit_a=0 f!=1/M:0 | t=0 in A:false t=1 in A:false
+     kills(closed formula)=12 (per application 12.00) ; 2phi(M)=264 ; predicted |A|=2phi-kills=252 ; observed |A|=252 ; set equality A == grid\killed: true ; M prime:false
+     independent ML via candidate-peak routine (ml_core) = 1/201 = 0.00497512 ; 1/M=0.00497512
+     time 2.0s
+[MAIN all] M=1009 B=[1, 5, 7] n=1005 arcs=1015193 | points=1956 intervals=0 | offgrid=0 nonunit_a=0 f!=1/M:0 | t=0 in A:false t=1 in A:false
+     kills(closed formula)=60 (per application 20.00) ; 2phi(M)=2016 ; predicted |A|=2phi-kills=1956 ; observed |A|=1956 ; set equality A == grid\killed: true ; M prime:true
+     time 0.0s
+[MAIN B={1}] M=1009 B=[1] n=1007 arcs=1017851 | points=1996 intervals=0 | offgrid=0 nonunit_a=0 f!=1/M:0 | t=0 in A:false t=1 in A:false
+     kills(closed formula)=20 (per application 20.00) ; 2phi(M)=2016 ; predicted |A|=2phi-kills=1996 ; observed |A|=1996 ; set equality A == grid\killed: true ; M prime:true
+     time 0.0s
+[MAIN first2] M=1009 B=[1, 5] n=1006 arcs=1016742 | points=1976 intervals=0 | offgrid=0 nonunit_a=0 f!=1/M:0 | t=0 in A:false t=1 in A:false
+     kills(closed formula)=40 (per application 20.00) ; 2phi(M)=2016 ; predicted |A|=2phi-kills=1976 ; observed |A|=1976 ; set equality A == grid\killed: true ; M prime:true
+     time 0.0s
+[MAIN all] M=2003 B=[1, 5, 7, 11, 13, 17, 19] n=1995 arcs=3995885 | points=3864 intervals=0 | offgrid=0 nonunit_a=0 f!=1/M:0 | t=0 in A:false t=1 in A:false
+     kills(closed formula)=140 (per application 20.00) ; 2phi(M)=4004 ; predicted |A|=2phi-kills=3864 ; observed |A|=3864 ; set equality A == grid\killed: true ; M prime:true
+     time 0.2s
+[MAIN B={1}] M=2003 B=[1] n=2001 arcs=4011779 | points=3984 intervals=0 | offgrid=0 nonunit_a=0 f!=1/M:0 | t=0 in A:false t=1 in A:false
+     kills(closed formula)=20 (per application 20.00) ; 2phi(M)=4004 ; predicted |A|=2phi-kills=3984 ; observed |A|=3984 ; set equality A == grid\killed: true ; M prime:true
+     time 0.3s
+[MAIN first2] M=2003 B=[1, 5] n=2000 arcs=4010670 | points=3964 intervals=0 | offgrid=0 nonunit_a=0 f!=1/M:0 | t=0 in A:false t=1 in A:false
+     kills(closed formula)=40 (per application 20.00) ; 2phi(M)=4004 ; predicted |A|=2phi-kills=3964 ; observed |A|=3964 ; set equality A == grid\killed: true ; M prime:true
+     time 0.2s
+[MAIN all] M=3001 B=[1, 5, 7, 11, 13, 17, 19, 23, 25, 29, 31] n=2989 arcs=8966081 | points=5780 intervals=0 | offgrid=0 nonunit_a=0 f!=1/M:0 | t=0 in A:false t=1 in A:false
+     kills(closed formula)=220 (per application 20.00) ; 2phi(M)=6000 ; predicted |A|=2phi-kills=5780 ; observed |A|=5780 ; set equality A == grid\killed: true ; M prime:true
+     time 0.4s
+[MAIN B={1}] M=3001 B=[1] n=2999 arcs=9005771 | points=5980 intervals=0 | offgrid=0 nonunit_a=0 f!=1/M:0 | t=0 in A:false t=1 in A:false
+     kills(closed formula)=20 (per application 20.00) ; 2phi(M)=6000 ; predicted |A|=2phi-kills=5980 ; observed |A|=5980 ; set equality A == grid\killed: true ; M prime:true
+     time 0.4s
+[MAIN first2] M=3001 B=[1, 5] n=2998 arcs=9004662 | points=5960 intervals=0 | offgrid=0 nonunit_a=0 f!=1/M:0 | t=0 in A:false t=1 in A:false
+     kills(closed formula)=40 (per application 20.00) ; 2phi(M)=6000 ; predicted |A|=2phi-kills=5960 ; observed |A|=5960 ; set equality A == grid\killed: true ; M prime:true
+     time 0.5s
+-- control C1 (swap shifts of the two rephase groups) --
+[C1 swap] M=101 B=[1] n=99 arcs=9971 | points=160 intervals=208 | offgrid=0 nonunit_a=0 f!=1/M:0 | t=0 in A:false t=1 in A:false | first interval [51/9797,10/1919] f(mid)=158156304/15190757944=0.010411 vs 1/M=0.009901
+     independent ML via candidate-peak routine (ml_core) = 400/11009 = 0.03633391 ; 1/M=0.00990099
+     time 0.0s
+[C1 swap] M=131 B=[1] n=129 arcs=16931 | points=220 intervals=208 | offgrid=0 nonunit_a=0 f!=1/M:0 | t=0 in A:false t=1 in A:false | first interval [66/12707,13/2489] f(mid)=344318304/33145853704=0.010388 vs 1/M=0.007634
+     independent ML via candidate-peak routine (ml_core) = 520/18209 = 0.02855731 ; 1/M=0.00763359
+     time 0.1s
+[C1 swap] M=201 B=[1] n=199 arcs=40171 | points=240 intervals=272 | offgrid=0 nonunit_a=0 f!=1/M:0 | t=0 in A:false t=1 in A:false | first interval [403/77586,401/77184] f(mid)=50017084416/9629343700992=0.005194 vs 1/M=0.004975
+     independent ML via candidate-peak routine (ml_core) = 800/42009 = 0.01904354 ; 1/M=0.00497512
+     time 0.5s
+[C1 swap] M=1009 B=[1] n=1007 arcs=1017851 | points=1976 intervals=272 | offgrid=0 nonunit_a=0 f!=1/M:0 | t=0 in A:false t=1 in A:false | first interval [10091/1939298,2017/387456] f(mid)=8716467446784/6065241437607936=0.001437 vs 1/M=0.000991
+     time 0.0s
+-- control C2 (drop added runner 9b) --
+[C2 drop9] M=101 B=[1] n=98 arcs=9962 | points=182 intervals=4 | offgrid=0 nonunit_a=0 f!=1/M:0 | t=0 in A:false t=1 in A:false | first interval [1617/19594,151/1818] f(mid)=561136608/28782488736=0.019496 vs 1/M=0.009901
+     independent ML via candidate-peak routine (ml_core) = 3/113 = 0.02654867 ; 1/M=0.00990099
+     time 0.0s
+[C2 drop9] M=131 B=[1] n=128 arcs=16922 | points=242 intervals=4 | offgrid=0 nonunit_a=0 f!=1/M:0 | t=0 in A:false t=1 in A:false | first interval [1376/16637,98/1179] f(mid)=310133592/20556544104=0.015087 vs 1/M=0.007634
+     independent ML via candidate-peak routine (ml_core) = 3/143 = 0.02097902 ; 1/M=0.00763359
+     time 0.1s
+[C2 drop9] M=201 B=[1] n=198 arcs=40162 | points=256 intervals=4 | offgrid=0 nonunit_a=0 f!=1/M:0 | t=0 in A:false t=1 in A:false | first interval [3317/39999,301/3618] f(mid)=2280555648/232703942256=0.009800 vs 1/M=0.004975
+     independent ML via candidate-peak routine (ml_core) = 3/215 = 0.01395349 ; 1/M=0.00497512
+     time 0.8s
+[C2 drop9] M=1009 B=[1] n=1006 arcs=1017842 | points=1998 intervals=4 | offgrid=0 nonunit_a=0 f!=1/M:0 | t=0 in A:false t=1 in A:false | first interval [84/1009,1513/18162] f(mid)=293207328/147923096976=0.001982 vs 1/M=0.000991
+     time 0.0s
+-- extra: C1/C2 with all admissible scales at M=1009 --
+[C1 swap all] M=1009 B=[1, 5, 7] n=1005 arcs=1015193 | points=1896 intervals=2608 | offgrid=0 nonunit_a=0 f!=1/M:0 | t=0 in A:false t=1 in A:false | first interval [505/679057,504/677039] f(mid)=5519709396080/3711086438984056=0.001487 vs 1/M=0.000991
+     time 0.0s
+[C2 drop9 all] M=1009 B=[1, 5, 7] n=1002 arcs=1015076 | points=1962 intervals=44 | offgrid=0 nonunit_a=0 f!=1/M:0 | t=0 in A:false t=1 in A:false | first interval [12/1009,1513/127134] f(mid)=2052451296/1035461678832=0.001982 vs 1/M=0.000991
+     time 0.0s
+== done ==
