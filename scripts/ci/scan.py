@@ -37,8 +37,8 @@ def strip_comments(s):
 
 bad = re.compile(r"\bsorry\b|\bsorryAx\b|\bnative_decide\b|\bofReduceBool\b|skipKernelTC|^\s*(?:private\s+|protected\s+)?axiom\s", re.M)
 files = sorted(glob.glob(os.path.join(ROOT, "lean", "LRSpectrumFull", "**", "*.lean"), recursive=True)) + [os.path.join(ROOT, "lean", "LRSpectrumFull.lean")]
-if len(files) != 13:
-    print("FAIL: expected 13 Lean source files (12 modules and the root module), found %d" % len(files)); sys.exit(1)
+if len(files) != 75:
+    print("FAIL: expected 75 Lean source files (74 modules and the root module), found %d" % len(files)); sys.exit(1)
 hits = [(os.path.relpath(f, ROOT), m[0].strip()) for f in files for m in bad.finditer(strip_comments(open(f, encoding="utf-8").read()))]
 if hits:
     print("FAIL: forbidden tokens:", hits); sys.exit(1)

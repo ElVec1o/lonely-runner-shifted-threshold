@@ -5,22 +5,26 @@ abstract: >-
   For positive integers v_1,...,v_n and rational starting positions s_1,...,s_n put ML(V;s) = max_t min_i ||v_i t + s_i||, where
   ||.|| is the distance to the nearest integer. The shifted Lonely Runner Conjecture asserts ML(V;s) >= 1/(n+1); it is false in
   general. We show that, with v_i and s_i given in binary, deciding whether ML(V;s) >= 1/(n+1) is NP-complete, and that it is already
-  NP-hard to distinguish the value exactly 1/(n+1) from values below 1/(n+1) - 1/(4(n+1)^2); hard instances exist for every n beyond a
+  NP-hard to distinguish the value exactly 1/(n+1) from values below 1/(n+1) - 1/(4(n+1)^2). Moving three starting positions of the anchor by
+  1/(8(n+1)^2) gives a two-sided gap, the value exactly 1/(n+1) + 1/(8(n+1)^2) against values below 1/(n+1) - 1/(8(n+1)^2), so that the
+  strict inequality ML(V;s) > 1/(n+1) is NP-complete as well. Hard instances exist for every n beyond a
   polynomial in the size of the formula, while for each fixed n the problem is polynomial. The hardness is weak (speeds of size
   exp(O(n^(1/3))) with polynomial bit length). The proof combines an anchor configuration of Poliakova with residue-class gadgets whose
   speeds carry a common factor D. The same method gives hardness at the thresholds c/(n+1) for every rational c in (255/256, 1]. We also
   prove that approximating the covering radius of lonely-runner zonotopes and approximating the l_infinity covering radius of lattices
-  are equivalent up to a factor 1+epsilon. Nothing is claimed about the unshifted conjecture. The reduction-correctness part of the main
-  theorem has been formalised in Lean 4; a clean continuous-integration build of the Lean files passed (GitHub Actions run 51660475137,
-  2026-12-24; standard axioms only). Not peer reviewed; no human expert has read the paper.
+  are equivalent up to a factor 1+epsilon. Nothing is claimed about the unshifted conjecture. The reduction correctness of the main
+  theorems, membership of the problem in NP and the NP-hardness of 3-SAT (for Mathlib's multi-stack machines) have been formalised in
+  Lean 4; polynomial-time computability of the reduction map has not. A clean continuous-integration build of the Lean files of versions
+  1.0.x passed (GitHub Actions run 51660475137, 2026-12-24; standard axioms only). Lean check of the added files: CI build pending.
+  Not peer reviewed; no human expert has read the paper.
 authors:
   - family-names: Bonfioli
     given-names: Vico
     alias: ElVec1o
 license: CC-BY-4.0
-version: 1.0.2
-doi: 10.5281/zenodo.25640596
-date-released: 2026-12-26
+version: 1.1.0
+doi: 10.5281/zenodo.25613689   # concept DOI (all versions); the version DOI of 1.1.0 is added after the release
+date-released: 2026-12-25
 repository-code: "https://github.com/ElVec1o/lonely-runner-shifted-threshold"
 references:
   - type: software
@@ -55,4 +59,4 @@ references:
     version: 4.0.0
     doi: 10.5281/zenodo.25305946
     repository-code: "https://github.com/silverdavi/lonely-runner"
-    notes: "Theorem 8.1 (tag v4.0.0, 2026-12-24, 11:08 UTC) proves NP-completeness of the shifted problem at the threshold 1/N by a different reduction, before the first version of this paper. The DOI given is the concept DOI as written in his CITATION.cff; the version DOI was not checked."
+    notes: "Theorem 8.1 (tag v4.0.0, 2026-12-24, 11:08 UTC) proves NP-completeness of the shifted problem at the threshold 1/N, in the non-strict and the strict form with a two-sided gap, by a different reduction; the tag is before version 1.0.0 of this paper (2026-12-24, 20:23 UTC). Not refereed by us. The DOI given is the concept DOI as written in his CITATION.cff; the version DOI was not checked."

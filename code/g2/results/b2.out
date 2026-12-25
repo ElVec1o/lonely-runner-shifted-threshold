@@ -1,0 +1,31 @@
+== B2a eps=0, yes level 1/M+eps (must fail: every non-covering has no alive point)
+M=1009 B=[1, 5, 7] with_D=true mode=none rounded=false : level yes = 1/M+2 units (1/M=16144 units, eps=2 units) : |anchor alive set at yes-level|=0 points (non-isolated gaps 0) ; anchor windows at 1/M-eta (eta=2 units)=3912 [0.3s]
+   classes in pool 17 ; distinct kill masks at points 0 ; windows 58680 (with some partially hit class: 0) [0.5s]
+   systems 55295 : covering 685 (alive point at yes-level: 0 ; alive window at 1/M-eta: 0)  non-covering 54610 (NO alive point at yes-level: 54610)  [0.7s]  => dichotomy FAILS
+== B2a' eps=0, yes level 1/M (Route R baseline)
+M=1009 B=[1, 5, 7] with_D=true mode=none rounded=false : level yes = 1/M+0 units (1/M=16144 units, eps=2 units) : |anchor alive set at yes-level|=1956 points (non-isolated gaps 0) ; anchor windows at 1/M-eta (eta=2 units)=3912 [0.2s]
+   classes in pool 17 ; distinct kill masks at points 15 ; windows 58680 (with some partially hit class: 0) [0.4s]
+   systems 55295 : covering 685 (alive point at yes-level: 0 ; alive window at 1/M-eta: 0)  non-covering 54610 (NO alive point at yes-level: 0)  [0.7s]  => dichotomy HOLDS
+== B2a'' lifted anchor but yes level 1/M+eps+1 unit (must fail)
+M=1009 B=[1, 5, 7] with_D=true mode=full rounded=false : level yes = 1/M+3 units (1/M=16144 units, eps=2 units) : |anchor alive set at yes-level|=0 points (non-isolated gaps 0) ; anchor windows at 1/M-eta (eta=2 units)=3910 [0.3s]
+   classes in pool 17 ; distinct kill masks at points 0 ; windows 58650 (with some partially hit class: 0) [0.4s]
+   systems 55295 : covering 685 (alive point at yes-level: 0 ; alive window at 1/M-eta: 0)  non-covering 54610 (NO alive point at yes-level: 54610)  [0.8s]  => dichotomy FAILS
+== B2b D dropped, lifted
+M=1009 B=[1, 5, 7] with_D=false mode=full rounded=false : level yes = 1/M+2 units (1/M=16144 units, eps=2 units) : |anchor alive set at yes-level|=2 points (non-isolated gaps 0) ; anchor windows at 1/M-eta (eta=2 units)=3910 [0.2s]
+   classes in pool 17 ; distinct kill masks at points 21 ; windows 58650 (with some partially hit class: 0) [0.2s]
+   systems 55295 : covering 685 (alive point at yes-level: 685 ; alive window at 1/M-eta: 685)  non-covering 54610 (NO alive point at yes-level: 0)  [0.3s]  => dichotomy FAILS
+M=1024 B=[1, 5, 7] with_D=false mode=full rounded=false : level yes = 1/M+2 units (1/M=16384 units, eps=2 units) : |anchor alive set at yes-level|=2 points (non-isolated gaps 0) ; anchor windows at 1/M-eta (eta=2 units)=2022 [0.3s]
+   classes in pool 17 ; distinct kill masks at points 21 ; windows 30330 (with some partially hit class: 0) [0.4s]
+   systems 55295 : covering 685 (alive point at yes-level: 685 ; alive window at 1/M-eta: 685)  non-covering 54610 (NO alive point at yes-level: 0)  [0.5s]  => dichotomy FAILS
+== B2c M=1000 gcd(M,15)=5
+M=1000 B=[1, 5, 7] with_D=true mode=full rounded=false : level yes = 1/M+2 units (1/M=16000 units, eps=2 units) : |anchor alive set at yes-level|=2 points (non-isolated gaps 0) ; anchor windows at 1/M-eta (eta=2 units)=1582 [0.3s]
+   classes in pool 17 ; distinct kill masks at points 3 ; windows 23730 (with some partially hit class: 0) [0.4s]
+   systems 55295 : covering 685 (alive point at yes-level: 0 ; alive window at 1/M-eta: 0)  non-covering 54610 (NO alive point at yes-level: 20819)  [0.6s]  => dichotomy FAILS
+== M=1023 gcd 3
+M=1023 B=[1, 5, 7] with_D=true mode=full rounded=false : level yes = 1/M+2 units (1/M=16368 units, eps=2 units) : |anchor alive set at yes-level|=2 points (non-isolated gaps 0) ; anchor windows at 1/M-eta (eta=2 units)=2326 [0.3s]
+   classes in pool 17 ; distinct kill masks at points 5 ; windows 34890 (with some partially hit class: 0) [0.3s]
+   systems 55295 : covering 685 (alive point at yes-level: 0 ; alive window at 1/M-eta: 0)  non-covering 54610 (NO alive point at yes-level: 19475)  [0.4s]  => dichotomy FAILS
+== M=2048
+M=2048 B=[1, 5, 7] with_D=true mode=full rounded=false : level yes = 1/M+2 units (1/M=32768 units, eps=2 units) : |anchor alive set at yes-level|=2 points (non-isolated gaps 0) ; anchor windows at 1/M-eta (eta=2 units)=4070 [2.7s]
+   classes in pool 17 ; distinct kill masks at points 15 ; windows 61050 (with some partially hit class: 0) [2.9s]
+   systems 55295 : covering 685 (alive point at yes-level: 0 ; alive window at 1/M-eta: 0)  non-covering 54610 (NO alive point at yes-level: 0)  [3.5s]  => dichotomy HOLDS

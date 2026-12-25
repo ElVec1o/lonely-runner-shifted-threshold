@@ -1,4 +1,4 @@
-# Exact checks for "NP-hardness of the shifted lonely runner problem at the threshold 1/(n+1)" (version 1.0.1)
+# Exact checks for "NP-hardness of the shifted lonely runner problem at the threshold 1/(n+1)" (version 1.1.0)
 
 Plain Rust, standard library only, exact integer / `i128` arithmetic in every decision (floating point appears only in printed ratios).
 Each folder is self-contained; programs that need `common.rs` declare it as a module. Build each program on its own, for example
@@ -17,6 +17,7 @@ Memory: every program was run with a ceiling between 300 MB and 1.5 GB; observed
 | `refw/` | `req4.rs` | end-to-end slot test of the whole reduction on three genuine formula instances (nu = 3: one unsatisfiable formula with 8 clauses, two satisfiable ones): system of Lemma 5, multipliers, M, B, anchor, gadgets, n = M-1 speeds, `f_V` evaluated exactly at every slot | Sec. 8 |
 | `refw/` | `n8.rs` | the eight-speed example with excess 1: the maximum over all $684$ candidate times of Prop. 3 is exactly 1/10 (twelve maximisers), and the $77$ closed forbidden arcs cover the circle (exact sweep) | Sec. 8 |
 | `stage0r/` | `stage0r.rs` | Route R: `r01 M B` (the time 1/(2M) is lonely at 1/M; pinning of the set `{f >= 1/M - eta}`, eta = 1/(4M^2), to the grid; exact cover), `r1scan` (the condition 96b+3 <= M is exactly the witness condition), `r2eta M B eta_units` (margin version of strict locality), `e2e M B D|N` (end-to-end dichotomy on 55,295 systems; `N` = control without the factor D); mutants via the environment variable `MUT=1|2` | Sec. 4, 5, 8 |
+| `g2/` | `g2.rs` | two-sided gap (Sec. 6, Sec. 9): `a M B full|none|part2` (active set at 1/(2M) and ML of the lifted anchor, exactly), `scan lo hi` (rule and ML for every M in a range, three scale sets each), `e2e M B D|N full|none exact|round woff` (end-to-end dichotomy on the 55,295 systems at the lifted level, controls, rounding of the gadget shifts, ladder of levels via the environment variable `WOFF`), `c1 M B [r]` (second-peak count and supremum outside the radius `r` units), `c2 M B` (pad variant, covering systems alive at 1/(M+1) - 1/(8M^2)) | Sec. 6, 9 |
 | `n1/` | `req1.rs` (+ `common.rs`) | Lemma 13 (kill table) and its zero-clause on even and composite M: 227 exact checks, three independent routes per case, controls | Sec. 6, 8 |
 | `n1/` | `req2.rs` (+ `common.rs`) | end-to-end anchor theorem on the even/composite anchors M = 1000, 1006, 999 (gadget margin 1/(32 M^3)); controls C1-C3 | Sec. 8 |
 | `n1/` | `req3a.rs` (+ `common.rs`), `req3b.rs`, `range.rs` | `req3a [maxM [directMax]]`: kill table and survivors for every M in [97, maxM] (69,444,448 applications for maxM = 200000); `req3b`: the 19-to-17 rule of Poliakova's Table 1; `range 98 lo hi` and `range 1917 lo hi`: exhaustive grid test for every M in a range (9-to-8 rule resp. 19-to-17 rule) | Sec. 6, 8 |
@@ -40,3 +41,11 @@ Notes.
 * `stage0r/stage0r.rs` uses the multipliers of the Route R hypotheses (c = rho mod Q for rho != 0, c = 1 for rho = 0) and enforces "equal (Q,c) implies equal rho".
 * Negative controls are part of every folder: a test that cannot fail is not a test.
 * The sweep in `common.rs` stores arcs as 32-bit numerators over 32-bit denominators; the sizes used (M <= 3001, speeds <= 6000, and the lifted instances of `refw/`) stay far from overflow, and cross-multiplications are done in `i128`.
+
+Two-sided gap (`g2/`; build with `rustc -O --edition 2021 g2.rs -o g2`; outputs in `g2/results/`):
+* `g2 a M B full` and `g2 a M B none` for M in 100, 101, 128, 131, 201, 211, 1009, 1024 and B in `1`, `all` -> `a_all.out`; `g2 a 99 1 part2`, `g2 a 99 1 full`, `g2 a 99 1 none`, `g2 a 99 all part2` -> `a3.out` (the case M = 99, where the speed 96 is also active; `part2` moves only the speeds 2 and 2M-2);
+  `g2 scan 99 700` and `g2 scan 701 1100` -> `scan.out`.
+* `g2 e2e M B D full exact 2` for (1009; 1), (1009; 1,5,7), (1024; 1), (1024; 1,5,7), (1022; 1), (1022; 1,5,7) and `... round 2` for (1009; 1,5,7), (1024; 1,5,7) -> `b1.out`;
+  the controls (`none` at the lifted level, `full exact 3`, `N` instead of `D`, M = 1000, 1023, 2048) -> `b2.out`; the ladder (`WOFF=w g2 e2e 1009 1,5,7 D full exact 2`) -> `ladder.out`, `ladder2.out`.
+* `g2 c1 M B [r]` for M in 101, 131, 201, 1009 -> `c1.out`, `c1b.out`; `g2 c2 1009 1,5,7` -> `c2.out`.
+  The outputs are those of the logged runs; `a3.out` was reproduced byte for byte from this source.

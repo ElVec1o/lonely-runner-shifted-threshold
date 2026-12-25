@@ -1,0 +1,16 @@
+LRSpectrumFull.LonelyNP
+LRSpectrumFull.LonelyNPSharp
+LRSpectrumFull.LonelyNPWindow
+LRSpectrumFull.LonelyNPRegime
+LRSpectrumFull.LonelyNPPin
+LRSpectrumFull.ShiftedHardness.ShiftPol
+LRSpectrumFull.ShiftedHardness.ShiftPolPin
+LRSpectrumFull.ShiftedHardness.ShiftPolCover
+LRSpectrumFull.ShiftedHardness.ShiftAnchorS
+LRSpectrumFull.ShiftedHardness.ShiftCNFSys
+LRSpectrumFull.ShiftedHardness.ShiftCNF
+LRSpectrumFull.ShiftedHardness.ShiftCNFParams
+LRSpectrumFull.ShiftedHardness2.ShiftLift
+LRSpectrumFull.ShiftedHardness2.ShiftA0
+LRSpectrumFull.ShiftedHardness2.ShiftSPM
+LRSpectrumFull.ShiftedHardness2.ShiftTwoSided

@@ -1,0 +1,2 @@
+scan M in [99, 700] : 1806 configs (1806 tested) : A0/rule mismatches 0 ; ML != 1/M+eps mismatches 0
+scan M in [701, 1100] : 1200 configs (1200 tested) : A0/rule mismatches 0 ; ML != 1/M+eps mismatches 0

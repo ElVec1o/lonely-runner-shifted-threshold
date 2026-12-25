@@ -1,10 +1,12 @@
 # SPDX-License-Identifier: Apache-2.0
-# Clean build of the Lean files of this repository: the five modules copied from the archive and the seven modules of the
-# paper are compiled from the shipped sources, one lake target at a time. Only Mathlib and its dependencies come from
-# `lake exe cache get`. No actions cache is used. Triggered ONLY by hand (workflow_dispatch); never on push or pull request.
-# Steps: SHA-256 check of every file; source scan (no sorry / native_decide / added axiom); toolchain and Mathlib cache;
-# the twelve builds; `#print axioms` of the twelve key theorems (the job FAILS on sorryAx or any axiom other than
-# propext, Classical.choice, Quot.sound).
+# Clean build of the Lean files of this repository, in three independent jobs, each on its own runner. Only Mathlib and its
+# dependencies come from `lake exe cache get`; no actions cache is used. Triggered ONLY by hand (workflow_dispatch); never on push
+# or pull request. Every job: SHA-256 check of every file; source scan (no sorry / native_decide / added axiom); toolchain and
+# Mathlib cache; the builds of its set one `lake build` target at a time (scripts/ci/build.sh SET); `#print axioms` of the key
+# theorems of the set (the job FAILS on sorryAx or any axiom other than propext, Classical.choice, Quot.sound).
+#   core      the 12 modules of versions 1.0.x (the earlier proof of those files stays a separate job)
+#   twosided  the 12 plus the 4 modules ShiftedHardness2.*, 16 modules
+#   np        the 12 plus the 58 modules of ShiftedNP.*, CookSAT.* and the archive chain they import, 70 modules
 name: lean-build
 on:
   workflow_dispatch:
@@ -12,7 +14,7 @@ permissions:
   contents: read
 
 jobs:
-  build:
+  core:
     runs-on: ubuntu-24.04
     timeout-minutes: 180
     steps:
@@ -23,25 +25,64 @@ jobs:
           (cd lean && sha256sum -c --quiet VENDORED.sha256)
           python3 scripts/ci/scan.py
       - run: scripts/ci/setup.sh
-      - name: build the twelve modules, one target at a time
-        run: scripts/ci/build.sh
-      - name: axioms of the key theorems
-        run: |
-          export PATH="$HOME/.elan/bin:$PATH"
-          {
-            echo "import LRSpectrumFull.ShiftedHardness.ShiftCNFParams"
-            for t in pol_wit pol_cover pol_isML pol_robust_8 poliakova_counterexample shS_yes shS_no shS_exact cnf_sat_iff cnf_shifted cnf_shifted_card cnf_shifted_exists; do
-              echo "#print axioms ShiftedHardness.$t"
-            done
-          } > out/Axioms.lean
-          cd lean
-          set -o pipefail
-          LEAN_PATH="$PWD/.lake/build/lib/lean:$(lake env printenv LEAN_PATH)" "$(lake env which lean)" ../out/Axioms.lean | tee ../out/axioms.txt
-          python3 ../scripts/ci/axioms.py ../out/axioms.txt
+      - name: build the set core, one target at a time
+        run: scripts/ci/build.sh core
+      - name: axioms of the key theorems of the set core
+        run: scripts/ci/audit.sh core
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: result
+          name: result-core
+          path: |
+            out/axioms.txt
+            out/Axioms.lean
+            out/logs
+          overwrite: true
+
+  twosided:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - name: files are the files of the release; sources are clean
+        run: |
+          sha256sum -c --quiet SHA256SUMS
+          (cd lean && sha256sum -c --quiet VENDORED.sha256)
+          python3 scripts/ci/scan.py
+      - run: scripts/ci/setup.sh
+      - name: build the set twosided, one target at a time
+        run: scripts/ci/build.sh twosided
+      - name: axioms of the key theorems of the set twosided
+        run: scripts/ci/audit.sh twosided
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: result-twosided
+          path: |
+            out/axioms.txt
+            out/Axioms.lean
+            out/logs
+          overwrite: true
+
+  np:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - name: files are the files of the release; sources are clean
+        run: |
+          sha256sum -c --quiet SHA256SUMS
+          (cd lean && sha256sum -c --quiet VENDORED.sha256)
+          python3 scripts/ci/scan.py
+      - run: scripts/ci/setup.sh
+      - name: build the set np, one target at a time
+        run: scripts/ci/build.sh np
+      - name: axioms of the key theorems of the set np
+        run: scripts/ci/audit.sh np
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: result-np
           path: |
             out/axioms.txt
             out/Axioms.lean

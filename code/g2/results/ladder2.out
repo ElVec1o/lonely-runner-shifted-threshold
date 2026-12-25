@@ -1,0 +1,10 @@
+woff=5    systems 55295 : covering 685 (alive point at yes-level: 0 ; alive window at 1/M-eta: 0)  non-covering 54610 (NO alive point at yes-level: 0)  [0.4s]  => dichotomy HOLDS
+woff=6    systems 55295 : covering 685 (alive point at yes-level: 0 ; alive window at 1/M-eta: 0)  non-covering 54610 (NO alive point at yes-level: 0)  [0.7s]  => dichotomy HOLDS
+woff=7    systems 55295 : covering 685 (alive point at yes-level: 0 ; alive window at 1/M-eta: 0)  non-covering 54610 (NO alive point at yes-level: 0)  [1.0s]  => dichotomy HOLDS
+woff=8    systems 55295 : covering 685 (alive point at yes-level: 0 ; alive window at 1/M-eta: 0)  non-covering 54610 (NO alive point at yes-level: 0)  [0.8s]  => dichotomy HOLDS
+woff=9    systems 55295 : covering 685 (alive point at yes-level: 0 ; alive window at 1/M-eta: 0)  non-covering 54610 (NO alive point at yes-level: 0)  [0.9s]  => dichotomy HOLDS
+woff=10    systems 55295 : covering 685 (alive point at yes-level: 0 ; alive window at 1/M-eta: 0)  non-covering 54610 (NO alive point at yes-level: 0)  [2.4s]  => dichotomy HOLDS
+woff=12    systems 55295 : covering 685 (alive point at yes-level: 0 ; alive window at 1/M-eta: 0)  non-covering 54610 (NO alive point at yes-level: 0)  [0.9s]  => dichotomy HOLDS
+M=1024 woff=4    systems 55295 : covering 685 (alive point at yes-level: 0 ; alive window at 1/M-eta: 0)  non-covering 54610 (NO alive point at yes-level: 0)  [0.5s]  => dichotomy HOLDS
+M=1024 woff=8    systems 55295 : covering 685 (alive point at yes-level: 0 ; alive window at 1/M-eta: 0)  non-covering 54610 (NO alive point at yes-level: 0)  [0.5s]  => dichotomy HOLDS
+M=1024 woff=12    systems 55295 : covering 685 (alive point at yes-level: 0 ; alive window at 1/M-eta: 685)  non-covering 54610 (NO alive point at yes-level: 0)  [0.3s]  => dichotomy FAILS
