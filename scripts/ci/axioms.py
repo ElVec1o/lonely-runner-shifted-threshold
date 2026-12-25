@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
-"""axioms.py SET FILE: FILE is the output of `lean` on out/Axioms.lean for the set SET (core, twosided, np). Fail unless every
+"""axioms.py SET FILE: FILE is the output of `lean` on out/Axioms.lean for the set SET (core, twosided, np, npc). Fail unless every
 required theorem of the set has an axiom line whose axioms are among propext, Classical.choice, Quot.sound (sorryAx or anything
 else fails), and no `error` appears. `python3 axioms.py --list SET` prints the theorem names, one per line (used by the workflow)."""
 import re, sys
@@ -19,10 +19,16 @@ NP = ["ShiftedNP." + r for r in
      ["LonelyCx." + r for r in
       ["exact1_iff_sat3", "ptime_exactToSat", "exact1_polyRed_sat3", "tcsp_polyRed_sat3", "sat3_npTm_hard",
        "npTm_polyRed_sat3"]]
+NPC = ["ShiftedNP." + r for r in
+       ["polyRed_sat3N_shlonely1", "polyRed_sat3_shlonely1", "ptime_red", "red_iff", "ptime_redF", "redF_correct",
+        "runsF_correct", "okB_iff", "shlonely1_npTm_hard", "shlonely1_np_complete", "shlonely1_np_complete'",
+        "shlonely1_np_complete_tm"]]
 SETS = {"core": ("LRSpectrumFull.ShiftedHardness.ShiftCNFParams", CORE),
         "twosided": ("LRSpectrumFull.ShiftedHardness2.ShiftTwoSided", TWOSIDED),
-        "np": ("LRSpectrumFull.ShiftedNP.PolyRed4", NP)}
-EXTRA_IMPORTS = {"np": ["LRSpectrumFull.ShiftedNP.Final", "LRSpectrumFull.CookSAT.Hard"]}
+        "np": ("LRSpectrumFull.ShiftedNP.PolyRed4", NP),
+        "npc": ("LRSpectrumFull.ShiftedNP.Complete", NP + NPC)}
+EXTRA_IMPORTS = {"np": ["LRSpectrumFull.ShiftedNP.Final", "LRSpectrumFull.CookSAT.Hard"],
+                 "npc": ["LRSpectrumFull.ShiftedNP.Final", "LRSpectrumFull.CookSAT.Hard"]}
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 
 if sys.argv[1] == "--list":

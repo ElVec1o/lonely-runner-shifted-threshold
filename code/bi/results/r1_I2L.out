@@ -1,0 +1,9 @@
+[I2sL] M=4612 L=15 n=4611 (M-1=4611) distinct speeds 4611 largest speed 138330 |U|=4604 extras=7 U0=2552465280 T_yes=553440 T_no=553410 two_sided=false
+  |A_U(1/M)| = 4580 (anchor pieces at T_yes 4580); predicted 2phi(M)-4|B| = 4580
+  ROUTE B (pinned anchor): alive at T_yes: points 4580 intervals 0 [6.6s]
+  ROUTE B: dead at T_yes+1: points 0 intervals 0
+  ROUTE A (direct sweep): alive at T_yes: points 4580 intervals 0 first t-num/den Some((313616, 1)) [66.2s]
+  ROUTE A: dead at T_yes+1: points 0 intervals 0 [128.5s]
+[I2uL] M=4612 L=15 n=4611 (M-1=4611) distinct speeds 4611 largest speed 138330 |U|=4603 extras=8 U0=2552465280 T_yes=553440 T_no=553410 two_sided=false
+  |A_U(1/M)| = 4576 (anchor pieces at T_yes 4576); predicted 2phi(M)-4|B| = 4576
+  ROUTE B: at T_no: points 0 intervals 0 (must be 0/0) [15.6s]

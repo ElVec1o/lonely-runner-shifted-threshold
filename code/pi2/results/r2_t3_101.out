@@ -1,0 +1,4 @@
+T3 M=101 rho=1/(2M^2) (3232 units): smallest ML found: bracket [652864 , 652865) units, i.e. ML - 1/M in [0 , 1) units ; random-trial best 2606 ; evals 2694 ; recheck alive@best true dead@best+1 true ; no value below 1/M [52s]
+T3 M=101 rho=1/M^2 (6464 units): smallest ML found: bracket [652864 , 652865) units, i.e. ML - 1/M in [0 , 1) units ; random-trial best 5253 ; evals 2742 ; recheck alive@best true dead@best+1 true ; no value below 1/M [105s]
+T3 M=101 rho=1/(4M) (163216 units): smallest ML found: bracket [652864 , 652865) units, i.e. ML - 1/M in [0 , 1) units ; random-trial best 135986 ; evals 2090 ; recheck alive@best true dead@best+1 true ; no value below 1/M [157s]
+T3 M=101 rho=1/(2M) (326432 units): smallest ML found: bracket [652864 , 652865) units, i.e. ML - 1/M in [0 , 1) units ; random-trial best 260707 ; evals 2114 ; recheck alive@best true dead@best+1 true ; no value below 1/M [210s]

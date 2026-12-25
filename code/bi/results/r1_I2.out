@@ -1,0 +1,24 @@
+[I2s] M=1828 L=15 n=1827 (M-1=1827) distinct speeds 1827 largest speed 54810 |U|=1820 extras=7 U0=400990080 T_yes=219360 T_no=219330 two_sided=false
+  |A_U(1/M)| = 1796 (anchor pieces at T_yes 1796); predicted 2phi(M)-4|B| = 1796
+  ROUTE B (pinned anchor): alive at T_yes: points 1796 intervals 0 [1.1s]
+  ROUTE B: dead at T_yes+1: points 0 intervals 0
+  ROUTE A (direct sweep): alive at T_yes: points 1796 intervals 0 first t-num/den Some((124304, 1)) [14.4s]
+  ROUTE A: dead at T_yes+1: points 0 intervals 0 [29.4s]
+[I2u] M=1828 L=15 n=1827 (M-1=1827) distinct speeds 1827 largest speed 54810 |U|=1819 extras=8 U0=400990080 T_yes=219360 T_no=219330 two_sided=false
+  |A_U(1/M)| = 1792 (anchor pieces at T_yes 1792); predicted 2phi(M)-4|B| = 1792
+  ROUTE B: at T_no: points 0 intervals 0 (must be 0/0) [2.5s]
+  ROUTE B bisection: largest alive T* = 219299 ; ML = [T*, T*+1)/U0 ; T_no - T* = 31 units of 1/U0 (1/(8M^2L)); 1/M - ML in units of 1/(4M^2) in [2.033,2.067]
+  ROUTE A: at T_no: points 0 intervals 0 (must be 0/0) [25.2s]
+  ROUTE A: alive at T* (219299): true ; alive at T*+1: false [31.7s]
+[I2s+] M=1828 L=15 n=1827 (M-1=1827) distinct speeds 1827 largest speed 54810 |U|=1820 extras=7 U0=400990080 T_yes=219375 T_no=219345 two_sided=true
+  |A_U(1/M)| = 1792 (anchor pieces at T_yes 2); predicted 2phi(M)-4|B| = 1796
+  ROUTE B (pinned anchor): alive at T_yes: points 2 intervals 0 [1.1s]
+  ROUTE B: dead at T_yes+1: points 0 intervals 0
+  ROUTE A (direct sweep): alive at T_yes: points 2 intervals 0 first t-num/den Some((93571664, 1)) [12.2s]
+  ROUTE A: dead at T_yes+1: points 0 intervals 0 [24.5s]
+[I2u+] M=1828 L=15 n=1827 (M-1=1827) distinct speeds 1827 largest speed 54810 |U|=1819 extras=8 U0=400990080 T_yes=219375 T_no=219345 two_sided=true
+  |A_U(1/M)| = 1788 (anchor pieces at T_yes 2); predicted 2phi(M)-4|B| = 1792
+  ROUTE B: at T_no: points 0 intervals 0 (must be 0/0) [1.6s]
+  ROUTE B bisection: largest alive T* = 219299 ; ML = [T*, T*+1)/U0 ; T_no - T* = 46 units of 1/U0 (1/(8M^2L)); 1/M - ML in units of 1/(4M^2) in [2.533,2.567]
+  ROUTE A: at T_no: points 0 intervals 0 (must be 0/0) [21.2s]
+  ROUTE A: alive at T* (219299): true ; alive at T*+1: false [34.5s]

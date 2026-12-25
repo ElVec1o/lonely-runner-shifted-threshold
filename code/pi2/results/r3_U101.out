@@ -1,0 +1,6 @@
+set U M=101 |V|=99 W=1212 K=3 threads=3 secs=120
+start s*: D(0.98/M) = 2.000e-3, ML(f64) = 0.009900990 vs 1/M = 0.009900990 ; exact alive@1/M (T=4K=12): true ; alive@T+1: false
+thread  basin-of-s*: starts 4 evals 182135 ; best D(0.98/M) = 2.009e-3 ; ML(f64) of that state = 0.010126654 (1/M = 0.009900990, diff +2.257e-4) ; exact: ML >= 1/M : true ; ML >= 1/M + 1 grid unit : false
+thread   structured: starts 4 evals 182668 ; best D(0.98/M) = 9.520e-3 ; ML(f64) of that state = 0.023809524 (1/M = 0.009900990, diff +1.391e-2) ; exact: ML >= 1/M : true ; ML >= 1/M + 1 grid unit : true
+thread       random: starts 11 evals 182169 ; best D(0.98/M) = 1.247e-1 ; ML(f64) of that state = 0.042775061 (1/M = 0.009900990, diff +3.287e-2) ; exact: ML >= 1/M : true ; ML >= 1/M + 1 grid unit : true
+done [120s]

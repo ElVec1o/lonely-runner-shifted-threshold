@@ -1,0 +1,142 @@
+formula notes: xorshift64 seed 20261226 (x^=x<<13; x^=x>>7; x^=x<<17), per clause: 3 distinct variables by rejection (v = next % nu), sorted, signs from bits of next(); duplicates rejected. 'seven patterns' = eight patterns minus pattern bit-vector 000 (pattern b: variable i positive iff bit i of b is 1, so the removed clause is (~x1 v ~x2 v ~x3)).
+nu1 (x1) [least] M=484 scales=Star mult=Paper | H1:PASS H2:PASS H3:PASS H4:PASS H5:PASS H6:PASS H7:PASS H8:PASS H10:PASS
+      M>=64s^4: false ; (C1) p_nu^3<=M: true ; (C2) 288R<=M+93: true ; strict c<Q: true ; c>=Q count 0 ; largest speed 2898 (12 bits)
+nu1 (x1) [pow2] M=512 scales=Star mult=Paper | H1:PASS H2:PASS H3:PASS H4:PASS H5:PASS H6:PASS H7:PASS H8:PASS H10:PASS
+      M>=64s^4: false ; (C1) p_nu^3<=M: true ; (C2) 288R<=M+93: true ; strict c<Q: true ; c>=Q count 0 ; largest speed 3066 (12 bits)
+nu1 (x1) [least] M=484 scales=Six mult=Paper | H1:PASS H2:PASS H3:PASS H4:PASS H5:PASS H6:PASS H7:PASS H8:PASS H10:PASS
+      M>=64s^4: false ; (C1) p_nu^3<=M: true ; (C2) 288R<=M+93: true ; strict c<Q: true ; c>=Q count 0 ; largest speed 2898 (12 bits)
+nu1 (x1) [pow2] M=512 scales=Six mult=Paper | H1:PASS H2:PASS H3:PASS H4:PASS H5:PASS H6:PASS H7:PASS H8:PASS H10:PASS
+      M>=64s^4: false ; (C1) p_nu^3<=M: true ; (C2) 288R<=M+93: true ; strict c<Q: true ; c>=Q count 0 ; largest speed 3066 (12 bits)
+nu1 (x1)(~x1) [least] M=676 scales=Star mult=Paper | H1:PASS H2:PASS H3:PASS H4:PASS H5:PASS H6:PASS H7:PASS H8:PASS H10:PASS
+      M>=64s^4: false ; (C1) p_nu^3<=M: true ; (C2) 288R<=M+93: false ; strict c<Q: false ; c>=Q count 1 ; largest speed 5408 (13 bits)
+nu1 (x1)(~x1) [pow2] M=1024 scales=Star mult=Paper | H1:PASS H2:PASS H3:PASS H4:PASS H5:PASS H6:PASS H7:PASS H8:PASS H10:PASS
+      M>=64s^4: false ; (C1) p_nu^3<=M: true ; (C2) 288R<=M+93: true ; strict c<Q: false ; c>=Q count 1 ; largest speed 8192 (14 bits)
+nu1 (x1)(~x1) [least] M=676 scales=Six mult=Paper | H1:PASS H2:PASS H3:PASS H4:PASS H5:PASS H6:PASS H7:PASS H8:PASS H10:PASS
+      M>=64s^4: false ; (C1) p_nu^3<=M: true ; (C2) 288R<=M+93: false ; strict c<Q: false ; c>=Q count 1 ; largest speed 5408 (13 bits)
+nu1 (x1)(~x1) [pow2] M=1024 scales=Six mult=Paper | H1:PASS H2:PASS H3:PASS H4:PASS H5:PASS H6:PASS H7:PASS H8:PASS H10:PASS
+      M>=64s^4: false ; (C1) p_nu^3<=M: true ; (C2) 288R<=M+93: true ; strict c<Q: false ; c>=Q count 1 ; largest speed 8192 (14 bits)
+nu2 three 2-clauses [least] M=1636 scales=Star mult=Paper | H1:PASS H2:PASS H3:PASS H4:PASS H5:PASS H6:PASS H7:PASS H8:PASS H10:PASS
+      M>=64s^4: false ; (C1) p_nu^3<=M: true ; (C2) 288R<=M+93: false ; strict c<Q: true ; c>=Q count 0 ; largest speed 49050 (16 bits)
+nu2 three 2-clauses [pow2] M=2048 scales=Star mult=Paper | H1:PASS H2:PASS H3:PASS H4:PASS H5:PASS H6:PASS H7:PASS H8:PASS H10:PASS
+      M>=64s^4: false ; (C1) p_nu^3<=M: true ; (C2) 288R<=M+93: true ; strict c<Q: true ; c>=Q count 0 ; largest speed 61410 (16 bits)
+nu2 three 2-clauses [least] M=1828 scales=Six mult=Paper | H1:PASS H2:PASS H3:PASS H4:PASS H5:PASS H6:PASS H7:PASS H8:PASS H10:PASS
+      M>=64s^4: false ; (C1) p_nu^3<=M: true ; (C2) 288R<=M+93: false ; strict c<Q: true ; c>=Q count 0 ; largest speed 54810 (16 bits)
+nu2 three 2-clauses [pow2] M=2048 scales=Six mult=Paper | H1:PASS H2:PASS H3:PASS H4:PASS H5:PASS H6:PASS H7:PASS H8:PASS H10:PASS
+      M>=64s^4: false ; (C1) p_nu^3<=M: true ; (C2) 288R<=M+93: true ; strict c<Q: true ; c>=Q count 0 ; largest speed 61410 (16 bits)
+nu2 three 2-clauses [least] M=4036 scales=Lean mult=Lean | H1:PASS H2:PASS H3:PASS H4:PASS H5:PASS H6:PASS H7:PASS H8:PASS H9:PASS H10:PASS
+      M>=64s^4: false ; (C1) p_nu^3<=M: true ; (C2) 288R<=M+93: true ; strict c<Q: true ; c>=Q count 0 ; largest speed 121050 (17 bits)
+nu2 three 2-clauses [pow2] M=4096 scales=Lean mult=Lean | H1:PASS H2:PASS H3:PASS H4:PASS H5:PASS H6:PASS H7:PASS H8:PASS H9:PASS H10:PASS
+      M>=64s^4: false ; (C1) p_nu^3<=M: true ; (C2) 288R<=M+93: true ; strict c<Q: true ; c>=Q count 0 ; largest speed 122850 (17 bits)
+nu2 four 2-clauses [least] M=1828 scales=Star mult=Paper | H1:PASS H2:PASS H3:PASS H4:PASS H5:PASS H6:PASS H7:PASS H8:PASS H10:PASS
+      M>=64s^4: false ; (C1) p_nu^3<=M: true ; (C2) 288R<=M+93: false ; strict c<Q: true ; c>=Q count 0 ; largest speed 54810 (16 bits)
+nu2 four 2-clauses [pow2] M=2048 scales=Star mult=Paper | H1:PASS H2:PASS H3:PASS H4:PASS H5:PASS H6:PASS H7:PASS H8:PASS H10:PASS
+      M>=64s^4: false ; (C1) p_nu^3<=M: true ; (C2) 288R<=M+93: false ; strict c<Q: true ; c>=Q count 0 ; largest speed 61410 (16 bits)
+nu2 four 2-clauses [least] M=2212 scales=Six mult=Paper | H1:PASS H2:PASS H3:PASS H4:PASS H5:PASS H6:PASS H7:PASS H8:PASS H10:PASS
+      M>=64s^4: false ; (C1) p_nu^3<=M: true ; (C2) 288R<=M+93: true ; strict c<Q: true ; c>=Q count 0 ; largest speed 66330 (17 bits)
+nu2 four 2-clauses [pow2] M=4096 scales=Six mult=Paper | H1:PASS H2:PASS H3:PASS H4:PASS H5:PASS H6:PASS H7:PASS H8:PASS H10:PASS
+      M>=64s^4: false ; (C1) p_nu^3<=M: true ; (C2) 288R<=M+93: true ; strict c<Q: true ; c>=Q count 0 ; largest speed 122850 (17 bits)
+nu2 four 2-clauses [least] M=4612 scales=Lean mult=Lean | H1:PASS H2:PASS H3:PASS H4:PASS H5:PASS H6:PASS H7:PASS H8:PASS H9:PASS H10:PASS
+      M>=64s^4: false ; (C1) p_nu^3<=M: true ; (C2) 288R<=M+93: true ; strict c<Q: true ; c>=Q count 0 ; largest speed 138330 (18 bits)
+nu2 four 2-clauses [pow2] M=8192 scales=Lean mult=Lean | H1:PASS H2:PASS H3:PASS H4:PASS H5:PASS H6:PASS H7:PASS H8:PASS H9:PASS H10:PASS
+      M>=64s^4: false ; (C1) p_nu^3<=M: true ; (C2) 288R<=M+93: true ; strict c<Q: true ; c>=Q count 0 ; largest speed 245730 (18 bits)
+nu3 one clause [least] M=2404 scales=Star mult=Paper | H1:PASS H2:PASS H3:PASS H4:PASS H5:PASS H6:PASS H7:PASS H8:PASS H10:PASS
+      M>=64s^4: false ; (C1) p_nu^3<=M: true ; (C2) 288R<=M+93: false ; strict c<Q: true ; c>=Q count 0 ; largest speed 504630 (19 bits)
+nu3 one clause [pow2] M=4096 scales=Star mult=Paper | H1:PASS H2:PASS H3:PASS H4:PASS H5:PASS H6:PASS H7:PASS H8:PASS H10:PASS
+      M>=64s^4: false ; (C1) p_nu^3<=M: true ; (C2) 288R<=M+93: true ; strict c<Q: true ; c>=Q count 0 ; largest speed 859950 (20 bits)
+nu3 one clause [least] M=2788 scales=Six mult=Paper | H1:PASS H2:PASS H3:PASS H4:PASS H5:PASS H6:PASS H7:PASS H8:PASS H10:PASS
+      M>=64s^4: false ; (C1) p_nu^3<=M: true ; (C2) 288R<=M+93: true ; strict c<Q: true ; c>=Q count 0 ; largest speed 585270 (20 bits)
+nu3 one clause [pow2] M=4096 scales=Six mult=Paper | H1:PASS H2:PASS H3:PASS H4:PASS H5:PASS H6:PASS H7:PASS H8:PASS H10:PASS
+      M>=64s^4: false ; (C1) p_nu^3<=M: true ; (C2) 288R<=M+93: true ; strict c<Q: true ; c>=Q count 0 ; largest speed 859950 (20 bits)
+nu3 one clause [least] M=5764 scales=Lean mult=Lean | H1:PASS H2:PASS H3:PASS H4:PASS H5:PASS H6:PASS H7:PASS H8:PASS H9:PASS H10:PASS
+      M>=64s^4: false ; (C1) p_nu^3<=M: true ; (C2) 288R<=M+93: true ; strict c<Q: true ; c>=Q count 0 ; largest speed 1210230 (21 bits)
+nu3 one clause [pow2] M=8192 scales=Lean mult=Lean | H1:PASS H2:PASS H3:PASS H4:PASS H5:PASS H6:PASS H7:PASS H8:PASS H9:PASS H10:PASS
+      M>=64s^4: false ; (C1) p_nu^3<=M: true ; (C2) 288R<=M+93: true ; strict c<Q: true ; c>=Q count 0 ; largest speed 1720110 (21 bits)
+nu3 seven patterns [least] M=4132 scales=Star mult=Paper | H1:PASS H2:PASS H3:PASS H4:PASS H5:PASS H6:PASS H7:PASS H8:PASS H10:PASS
+      M>=64s^4: false ; (C1) p_nu^3<=M: true ; (C2) 288R<=M+93: false ; strict c<Q: true ; c>=Q count 0 ; largest speed 867510 (20 bits)
+nu3 seven patterns [pow2] M=8192 scales=Star mult=Paper | H1:PASS H2:PASS H3:PASS H4:PASS H5:PASS H6:PASS H7:PASS H8:PASS H10:PASS
+      M>=64s^4: false ; (C1) p_nu^3<=M: true ; (C2) 288R<=M+93: true ; strict c<Q: true ; c>=Q count 0 ; largest speed 1720110 (21 bits)
+nu3 seven patterns [least] M=4516 scales=Six mult=Paper | H1:PASS H2:PASS H3:PASS H4:PASS H5:PASS H6:PASS H7:PASS H8:PASS H10:PASS
+      M>=64s^4: false ; (C1) p_nu^3<=M: true ; (C2) 288R<=M+93: true ; strict c<Q: true ; c>=Q count 0 ; largest speed 948150 (20 bits)
+nu3 seven patterns [pow2] M=8192 scales=Six mult=Paper | H1:PASS H2:PASS H3:PASS H4:PASS H5:PASS H6:PASS H7:PASS H8:PASS H10:PASS
+      M>=64s^4: false ; (C1) p_nu^3<=M: true ; (C2) 288R<=M+93: true ; strict c<Q: true ; c>=Q count 0 ; largest speed 1720110 (21 bits)
+nu3 seven patterns [least] M=9221 scales=Lean mult=Lean | H1:PASS H2:PASS H3:PASS H4:PASS H5:PASS H6:PASS H7:PASS H8:PASS H9:PASS H10:PASS
+      M>=64s^4: false ; (C1) p_nu^3<=M: true ; (C2) 288R<=M+93: true ; strict c<Q: true ; c>=Q count 0 ; largest speed 1936200 (21 bits)
+nu3 seven patterns [pow2] M=16384 scales=Lean mult=Lean | H1:PASS H2:PASS H3:PASS H4:PASS H5:PASS H6:PASS H7:PASS H8:PASS H9:PASS H10:PASS
+      M>=64s^4: false ; (C1) p_nu^3<=M: true ; (C2) 288R<=M+93: true ; strict c<Q: true ; c>=Q count 0 ; largest speed 3440430 (22 bits)
+nu3 eight patterns [least] M=4324 scales=Star mult=Paper | H1:PASS H2:PASS H3:PASS H4:PASS H5:PASS H6:PASS H7:PASS H8:PASS H10:PASS
+      M>=64s^4: false ; (C1) p_nu^3<=M: true ; (C2) 288R<=M+93: false ; strict c<Q: true ; c>=Q count 0 ; largest speed 907830 (20 bits)
+nu3 eight patterns [pow2] M=8192 scales=Star mult=Paper | H1:PASS H2:PASS H3:PASS H4:PASS H5:PASS H6:PASS H7:PASS H8:PASS H10:PASS
+      M>=64s^4: false ; (C1) p_nu^3<=M: true ; (C2) 288R<=M+93: true ; strict c<Q: true ; c>=Q count 0 ; largest speed 1720110 (21 bits)
+nu3 eight patterns [least] M=4708 scales=Six mult=Paper | H1:PASS H2:PASS H3:PASS H4:PASS H5:PASS H6:PASS H7:PASS H8:PASS H10:PASS
+      M>=64s^4: false ; (C1) p_nu^3<=M: true ; (C2) 288R<=M+93: false ; strict c<Q: true ; c>=Q count 0 ; largest speed 988470 (20 bits)
+nu3 eight patterns [pow2] M=8192 scales=Six mult=Paper | H1:PASS H2:PASS H3:PASS H4:PASS H5:PASS H6:PASS H7:PASS H8:PASS H10:PASS
+      M>=64s^4: false ; (C1) p_nu^3<=M: true ; (C2) 288R<=M+93: true ; strict c<Q: true ; c>=Q count 0 ; largest speed 1720110 (21 bits)
+nu3 eight patterns [least] M=9796 scales=Lean mult=Lean | H1:PASS H2:PASS H3:PASS H4:PASS H5:PASS H6:PASS H7:PASS H8:PASS H9:PASS H10:PASS
+      M>=64s^4: false ; (C1) p_nu^3<=M: true ; (C2) 288R<=M+93: true ; strict c<Q: true ; c>=Q count 0 ; largest speed 2056950 (21 bits)
+nu3 eight patterns [pow2] M=16384 scales=Lean mult=Lean | H1:PASS H2:PASS H3:PASS H4:PASS H5:PASS H6:PASS H7:PASS H8:PASS H9:PASS H10:PASS
+      M>=64s^4: false ; (C1) p_nu^3<=M: true ; (C2) 288R<=M+93: true ; strict c<Q: true ; c>=Q count 0 ; largest speed 3440430 (22 bits)
+nu5 mu21 random [least] M=12581 scales=Star mult=Paper | H1:PASS H2:PASS H3:PASS H4:PASS H5:PASS H6:PASS H7:PASS H8:PASS H10:PASS
+      M>=64s^4: false ; (C1) p_nu^3<=M: true ; (C2) 288R<=M+93: false ; strict c<Q: true ; c>=Q count 0 ; largest speed 377777400 (29 bits)
+nu5 mu21 random [pow2] M=16384 scales=Star mult=Paper | H1:PASS H2:PASS H3:PASS H4:PASS H5:PASS H6:PASS H7:PASS H8:PASS H10:PASS
+      M>=64s^4: false ; (C1) p_nu^3<=M: true ; (C2) 288R<=M+93: true ; strict c<Q: true ; c>=Q count 0 ; largest speed 491981490 (29 bits)
+nu5 mu21 random [least] M=14309 scales=Six mult=Paper | H1:PASS H2:PASS H3:PASS H4:PASS H5:PASS H6:PASS H7:PASS H8:PASS H10:PASS
+      M>=64s^4: false ; (C1) p_nu^3<=M: true ; (C2) 288R<=M+93: true ; strict c<Q: true ; c>=Q count 0 ; largest speed 429669240 (29 bits)
+nu5 mu21 random [pow2] M=16384 scales=Six mult=Paper | H1:PASS H2:PASS H3:PASS H4:PASS H5:PASS H6:PASS H7:PASS H8:PASS H10:PASS
+      M>=64s^4: false ; (C1) p_nu^3<=M: true ; (C2) 288R<=M+93: true ; strict c<Q: true ; c>=Q count 0 ; largest speed 491981490 (29 bits)
+nu5 mu21 random [least] M=28804 scales=Lean mult=Lean | H1:PASS H2:PASS H3:PASS H4:PASS H5:PASS H6:PASS H7:PASS H8:PASS H9:PASS H10:PASS
+      M>=64s^4: false ; (C1) p_nu^3<=M: true ; (C2) 288R<=M+93: true ; strict c<Q: true ; c>=Q count 0 ; largest speed 864954090 (30 bits)
+nu5 mu21 random [pow2] M=32768 scales=Lean mult=Lean | H1:PASS H2:PASS H3:PASS H4:PASS H5:PASS H6:PASS H7:PASS H8:PASS H9:PASS H10:PASS
+      M>=64s^4: false ; (C1) p_nu^3<=M: true ; (C2) 288R<=M+93: true ; strict c<Q: true ; c>=Q count 0 ; largest speed 983993010 (30 bits)
+nu5 random+eight [least] M=14501 scales=Star mult=Paper | H1:PASS H2:PASS H3:PASS H4:PASS H5:PASS H6:PASS H7:PASS H8:PASS H10:PASS
+      M>=64s^4: false ; (C1) p_nu^3<=M: true ; (C2) 288R<=M+93: false ; strict c<Q: true ; c>=Q count 0 ; largest speed 435435000 (29 bits)
+nu5 random+eight [pow2] M=16384 scales=Star mult=Paper | H1:PASS H2:PASS H3:PASS H4:PASS H5:PASS H6:PASS H7:PASS H8:PASS H10:PASS
+      M>=64s^4: false ; (C1) p_nu^3<=M: true ; (C2) 288R<=M+93: true ; strict c<Q: true ; c>=Q count 0 ; largest speed 491981490 (29 bits)
+nu5 random+eight [least] M=16228 scales=Six mult=Paper | H1:PASS H2:PASS H3:PASS H4:PASS H5:PASS H6:PASS H7:PASS H8:PASS H10:PASS
+      M>=64s^4: false ; (C1) p_nu^3<=M: true ; (C2) 288R<=M+93: false ; strict c<Q: true ; c>=Q count 0 ; largest speed 487296810 (29 bits)
+nu5 random+eight [pow2] M=16384 scales=Six mult=Paper | H1:PASS H2:PASS H3:PASS H4:PASS H5:PASS H6:PASS H7:PASS H8:PASS H10:PASS
+      M>=64s^4: false ; (C1) p_nu^3<=M: true ; (C2) 288R<=M+93: true ; strict c<Q: true ; c>=Q count 0 ; largest speed 491981490 (29 bits)
+nu5 random+eight [least] M=32836 scales=Lean mult=Lean | H1:PASS H2:PASS H3:PASS H4:PASS H5:PASS H6:PASS H7:PASS H8:PASS H9:PASS H10:PASS
+      M>=64s^4: false ; (C1) p_nu^3<=M: true ; (C2) 288R<=M+93: true ; strict c<Q: true ; c>=Q count 0 ; largest speed 986035050 (30 bits)
+nu5 random+eight [pow2] M=65536 scales=Lean mult=Lean | H1:PASS H2:PASS H3:PASS H4:PASS H5:PASS H6:PASS H7:PASS H8:PASS H9:PASS H10:PASS
+      M>=64s^4: false ; (C1) p_nu^3<=M: true ; (C2) 288R<=M+93: true ; strict c<Q: true ; c>=Q count 0 ; largest speed 1968016050 (31 bits)
+nu10 mu42 random [least] M=45988 scales=Star mult=Paper | H1:PASS H2:PASS H3:PASS H4:PASS H5:PASS H6:PASS H7:PASS H8:PASS H10:PASS
+      M>=64s^4: false ; (C1) p_nu^3<=M: true ; (C2) 288R<=M+93: false ; strict c<Q: true ; c>=Q count 0 ; largest speed 9223175259608310 (54 bits)
+nu10 mu42 random [pow2] M=65536 scales=Star mult=Paper | H1:PASS H2:PASS H3:PASS H4:PASS H5:PASS H6:PASS H7:PASS H8:PASS H10:PASS
+      M>=64s^4: false ; (C1) p_nu^3<=M: true ; (C2) 288R<=M+93: true ; strict c<Q: true ; c>=Q count 0 ; largest speed 13143731720669550 (54 bits)
+nu10 mu42 random [least] M=51749 scales=Six mult=Paper | H1:PASS H2:PASS H3:PASS H4:PASS H5:PASS H6:PASS H7:PASS H8:PASS H10:PASS
+      M>=64s^4: false ; (C1) p_nu^3<=M: true ; (C2) 288R<=M+93: true ; strict c<Q: true ; c>=Q count 0 ; largest speed 10378604243247240 (54 bits)
+nu10 mu42 random [pow2] M=65536 scales=Six mult=Paper | H1:PASS H2:PASS H3:PASS H4:PASS H5:PASS H6:PASS H7:PASS H8:PASS H10:PASS
+      M>=64s^4: false ; (C1) p_nu^3<=M: true ; (C2) 288R<=M+93: true ; strict c<Q: true ; c>=Q count 0 ; largest speed 13143731720669550 (54 bits)
+nu10 mu42 random [least] M=103687 scales=Lean mult=Lean | H1:PASS H2:PASS H3:PASS H4:PASS H5:PASS H6:PASS H7:PASS H8:PASS H9:PASS H10:PASS
+      M>=64s^4: false ; (C1) p_nu^3<=M: true ; (C2) 288R<=M+93: true ; strict c<Q: true ; c>=Q count 0 ; largest speed 20795314979619180 (55 bits)
+nu10 mu42 random [pow2] M=131072 scales=Lean mult=Lean | H1:PASS H2:PASS H3:PASS H4:PASS H5:PASS H6:PASS H7:PASS H8:PASS H9:PASS H10:PASS
+      M>=64s^4: false ; (C1) p_nu^3<=M: true ; (C2) 288R<=M+93: true ; strict c<Q: true ; c>=Q count 0 ; largest speed 26287664001829230 (55 bits)
+nu10 random+eight [least] M=47911 scales=Star mult=Paper | H1:PASS H2:PASS H3:PASS H4:PASS H5:PASS H6:PASS H7:PASS H8:PASS H10:PASS
+      M>=64s^4: false ; (C1) p_nu^3<=M: true ; (C2) 288R<=M+93: false ; strict c<Q: true ; c>=Q count 0 ; largest speed 9608853082128300 (54 bits)
+nu10 random+eight [pow2] M=65536 scales=Star mult=Paper | H1:PASS H2:PASS H3:PASS H4:PASS H5:PASS H6:PASS H7:PASS H8:PASS H10:PASS
+      M>=64s^4: false ; (C1) p_nu^3<=M: true ; (C2) 288R<=M+93: true ; strict c<Q: true ; c>=Q count 0 ; largest speed 13143731720669550 (54 bits)
+nu10 random+eight [least] M=54052 scales=Six mult=Paper | H1:PASS H2:PASS H3:PASS H4:PASS H5:PASS H6:PASS H7:PASS H8:PASS H10:PASS
+      M>=64s^4: false ; (C1) p_nu^3<=M: true ; (C2) 288R<=M+93: true ; strict c<Q: true ; c>=Q count 0 ; largest speed 10840495052016630 (54 bits)
+nu10 random+eight [pow2] M=65536 scales=Six mult=Paper | H1:PASS H2:PASS H3:PASS H4:PASS H5:PASS H6:PASS H7:PASS H8:PASS H10:PASS
+      M>=64s^4: false ; (C1) p_nu^3<=M: true ; (C2) 288R<=M+93: true ; strict c<Q: true ; c>=Q count 0 ; largest speed 13143731720669550 (54 bits)
+nu10 random+eight [least] M=108292 scales=Lean mult=Lean | H1:PASS H2:PASS H3:PASS H4:PASS H5:PASS H6:PASS H7:PASS H8:PASS H9:PASS H10:PASS
+      M>=64s^4: false ; (C1) p_nu^3<=M: true ; (C2) 288R<=M+93: true ; strict c<Q: true ; c>=Q count 0 ; largest speed 21718896036667830 (55 bits)
+nu10 random+eight [pow2] M=131072 scales=Lean mult=Lean | H1:PASS H2:PASS H3:PASS H4:PASS H5:PASS H6:PASS H7:PASS H8:PASS H9:PASS H10:PASS
+      M>=64s^4: false ; (C1) p_nu^3<=M: true ; (C2) 288R<=M+93: true ; strict c<Q: true ; c>=Q count 0 ; largest speed 26287664001829230 (55 bits)
+
+== NEGATIVE CONTROLS (each must print FAIL at the named item)
+  CTRL nu3 mu1 M=15015 scales coprime to 6 M=15015 scales=Six mult=Paper H1 PASS 
+  CTRL nu3 mu1 M=15015 scales coprime to 6 M=15015 scales=Six mult=Paper H2 PASS 
+  CTRL nu3 mu1 M=15015 scales coprime to 6 M=15015 scales=Six mult=Paper H3 PASS 
+  CTRL nu3 mu1 M=15015 scales coprime to 6 M=15015 scales=Six mult=Paper H4 FAIL 96b+3>M;192b>2M-2;
+  CTRL nu3 mu1 M=15015 scales coprime to 6 M=15015 scales=Six mult=Paper H5 FAIL removed speed absent;removed speed absent;|U|!=M-1-R;
+  CTRL nu3 mu1 M=15015 scales coprime to 6 M=15015 scales=Six mult=Paper H6 FAIL n!=M-1, repeated/non-positive speed, or shift denominator not | 4ML
+  CTRL nu3 mu1 M=15015 scales coprime to 6 M=15015 scales=Six mult=Paper H7 PASS 
+  CTRL nu3 mu1 M=15015 scales coprime to 6 M=15015 scales=Six mult=Paper H8 PASS 
+  CTRL nu3 mu1 M=15015 scales coprime to 6 M=15015 scales=Six mult=Paper H10 PASS M>=64s^4: false ; (C1) p_nu^3<=M: true ; (C2) 288R<=M+93: false ; strict c<Q: true ; c>=Q count 0 ; largest speed 223078012 (28 bits)
+  CTRL scales contain 3 and 9 M=5000 scales=Six mult=Paper H4 FAIL ratio 3;ratio 3;not coprime to 6;96b+3>M;192b>2M-2;C*b overlap;C*b overlap;C*b overlap;C*b overlap;C*b overlap;C*b overlap;C*b overlap;C*b overlap;C*b overlap;C*b overlap;|B|!=R;
+  CTRL system prime 3 divides M=1830, primes forced (3,5) M=1830 scales=Six mult=Paper H1 FAIL prime not odd/distinct/coprime to M or gcd(2M,L)!=1
+  CTRL (x1)(~x1) with multipliers restricted to c<Q M=676 scales=Star mult=Strict H2 FAIL no multiplier c<bound exists for some class
+
+cases 62 ; FAIL list (0):
+flagged c>=Q cases: ["nu1 (x1)(~x1) [least] M=676 scales=Star mult=Paper", "nu1 (x1)(~x1) [pow2] M=1024 scales=Star mult=Paper", "nu1 (x1)(~x1) [least] M=676 scales=Six mult=Paper", "nu1 (x1)(~x1) [pow2] M=1024 scales=Six mult=Paper"]

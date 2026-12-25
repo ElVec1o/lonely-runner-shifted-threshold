@@ -1,0 +1,4 @@
+== PART B: Lemma B for 3<=nu<=100000, all k with Theta_k <= 1e60
+pairs checked 3599928 ; (N1) violations 0 ; (N2) violations 0 ; (P-a) violations 0 ; (P-b) violations 0  [1.3s]
+sup of max(q^3,288(S+1))/(nu+1)^4 over pairs with Theta_k < that max: 60.7500 at (nu,k)=(3, 5) (pre-registered 60.75 at (3,5)); over ALL pairs (no Theta filter): 18193.2148
+(P-c) violations k=6..40: 0 ; (P-d) violations: 0

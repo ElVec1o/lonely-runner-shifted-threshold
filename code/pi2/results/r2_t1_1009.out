@@ -1,0 +1,1 @@
+T1 M=1009 (prime: true) B=[1] : a with gcd(a,M)=1: 2016 ; clean: 1976 ; unclean: 40 (bound 76|B| = 76) ; a with a and -a both clean: 1972 (bound 2(M-1)-152|B| = 1864) ; prediction (i) at every clean a (f = 1/M exactly, exactly runners 2j+,2j- at distance 1/M, others >= 5/(4M)): checked 1976 , all hold: true []

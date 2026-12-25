@@ -1,0 +1,13 @@
+M=1009 anchor=two |U|=1005 alive level T=8073 dead level T'=8071 mode=rand3 dropD=false
+alive anchor points at T: 2 ; dead-level windows at T': 3910 [0.4s]
+sweep sizes per row type [12, 12, 20, 20, 20, 20]
+P1 (kills <= 1 class at theta in {1/M+eps,1/M,1/M-eta}): sweeps tested 312 ; violations 0 ; max kills 1
+lifted (x,ml) pairs 30 -> distinct signatures 15 ; lift-vs-K1 consistency: 3120 checked, 0 mismatches [0.4s]
+window x ml entries 58650 ; with some partially hit class 0 [1.3s]
+admissible S_0 (<=6 classes): 16230
+== RESULTS M=1009 anchor=two mode=rand3 dropD=false ==
+|F| | cases | adv-loses | adv-wins | vectors swept | P2 mismatches (lose but some vector dead) | P3pt checked / alive-at-witness | P3 window checked / alive (exact) / alive (rounded) | P4: win cases with some alive vector / alive vectors
+3 | 1707 | 1300 | 407 | 8070080 | 0 | 1425 / 0 | 2850 / 0 / 0 | 407 / 1720549
+P5a (formula (u|x)&(!u|!x)): alive at EVERY swept free phase: true ; dead phases: [] ; witness-window results: ["rho=0 window-alive=true", "rho=1 window-alive=true", "rho=2 window-alive=true"]
+P5b (formula (u|x)&(u|!x)): alive at EVERY swept free phase: false ; dead phases: ["32578592/48867888"] ; witness-window results: ["rho=0 window-alive=true", "rho=1 window-alive=true", "rho=2 window-alive=false"]
+done [2.1s]

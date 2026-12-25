@@ -1,17 +1,18 @@
 # Modules copied from the archive repository
 
-Fifty-one modules are copied **byte for byte** from the public repository `lonely-runner-np-complete`
+Sixty-two modules are copied **byte for byte** from the public repository `lonely-runner-np-complete`
 (https://github.com/ElVec1o/lonely-runner-np-complete, tag `v1.4.3`, directory `lean/LRSpectrumFull/`; archive version 1.4.3,
 version DOI 10.5281/zenodo.25602685, concept DOI 10.5281/zenodo.25525017). They are licensed under Apache-2.0 as in the
 archive (see `../LICENSE.md`). They keep their module names and sit at the same path as in the archive, because `lake` resolves
 `import LRSpectrumFull.LonelyNP` through the library `LRSpectrumFull`; the modules of this repository are in the subfolders
 `LRSpectrumFull/ShiftedHardness/` (seven, version 1.0.x), `LRSpectrumFull/ShiftedHardness2/` (four, two-sided gap),
-`LRSpectrumFull/ShiftedNP/` (nine) and `LRSpectrumFull/CookSAT/` (three).
+`LRSpectrumFull/ShiftedNP/` (twenty-one: nine of version 1.1.0, `PolyRed5` to `PolyRed15` and `Complete` of version 1.2.0) and `LRSpectrumFull/CookSAT/` (three).
 
 Version 1.0.x of this repository copied the first five modules of the table (6708 lines). Version 1.1.0 copies 46 more, which
 are the transitive imports of `ShiftedNP.*` and `CookSAT.*` (the polynomial-time function algebra `PT`, its compilation to
-stack machines and to Mathlib's `Turing.TM2`, the complexity classes `NPtm` and `PolyRed`, and the Karp chain). Together the 51
-modules have 20264 lines. They were verified identical to the tag `v1.4.3` of the archive and to the author's development tree
+stack machines and to Mathlib's `Turing.TM2`, the complexity classes `NPtm` and `PolyRed`, and the Karp chain). Version 1.2.0 copies 11 more (`CxGap*`, `LonelyNPGap*`, `LonelyNPWide`), the transitive imports of `ShiftedNP/PolyRed5` to
+`PolyRed15` (6184 lines). Together the 62
+modules have 26448 lines. They were verified identical to the tag `v1.4.3` of the archive (the eleven added in 1.2.0 by SHA-256 of the file in the tag) and to the author's development tree
 at the time of copying. The file `VENDORED.sha256` lists the hashes in `sha256sum` format; the continuous-integration workflow
 checks them.
 
@@ -68,10 +69,21 @@ checks them.
 | `LRSpectrumFull/TM2U.lean` | 116 | `dab7218126f222bb701db9979e14a3aaee060725a05ffa8f517e458ccad22ee7` |
 | `LRSpectrumFull/TM2V.lean` | 42 | `ea90096d329332656186ca90c0b89ba315ffa6acaee48ead51515b457a678935` |
 | `LRSpectrumFull/TM2W.lean` | 116 | `cfb645efe055706dfa6f05d4c15f0327939d60ca991b45cd93cea314c16dd621` |
+| `LRSpectrumFull/CxGap.lean` | 703 | `5c2061806778974ed335a6cf157ede614919691c111d215a4ed0f21fa81f00a7` |
+| `LRSpectrumFull/CxGap2.lean` | 308 | `9004c6c9ae6dab285f84e26893babd2031607cbafd4a470c9e791d564a041adc` |
+| `LRSpectrumFull/CxGap3.lean` | 615 | `fcd2e793f172c56827b428470707146e2bcaa7e817b917c547aa9c06ebeb4f4f` |
+| `LRSpectrumFull/CxGap4.lean` | 388 | `629a820cfdec70c58a21cebd720745aed6dcc17c62f9bac86f2af3d62b1a96e0` |
+| `LRSpectrumFull/CxGap5.lean` | 279 | `2abf6ce3bb506ffd52fba79b06123d0b2f2e18dcabc5aa74f2e1d7b5e1cec690` |
+| `LRSpectrumFull/CxGap5b.lean` | 297 | `461a9db4e67f75990e4a30997771b68ea41d8b9e5946c8a3de66b44cdc9d9b21` |
+| `LRSpectrumFull/CxGap5c.lean` | 208 | `67aea80a81bc2b5c9a73476585cba539bbb29c983a170ef43ae817ced03aa4f2` |
+| `LRSpectrumFull/CxGap5d.lean` | 434 | `b3bedfd670fd325a8c83c8a6365c19f50682917b109c7495100ee096df73a0f3` |
+| `LRSpectrumFull/LonelyNPGap.lean` | 1295 | `85ca84d73fb8f73c317fb20051e3e04f9334f5cbe4bbc96916a9a0ac9533e829` |
+| `LRSpectrumFull/LonelyNPGap2.lean` | 1016 | `2c873072f421e5b3eab68730ce7318a078059c1f4cd0594f4a28bed571870aca` |
+| `LRSpectrumFull/LonelyNPWide.lean` | 641 | `cc55d2a599bd5be2df01da6394623be85ae259a3ea50fcbc51231a5b51b364c4` |
 
 Why these modules: the closure of the imports of the 16 modules of `ShiftedHardness2/`, `ShiftedNP/` and `CookSAT/` and of the
 seven modules of `ShiftedHardness/`, computed by following the `import` lines transitively. Nothing else of the archive is needed;
-the archive has 88 modules in all and this repository builds 74 (51 copied and 23 of its own).
+the archive has 88 modules in all and this repository builds 97 (62 copied and 35 of its own).
 
 Why copied and not required as a package: the archive is a Lake package of 88 modules named `LRSpectrumFull`, the same library
 name under which the files of this repository import their dependencies (`LRSpectrumFull.ShiftedHardness.*` and so on); two

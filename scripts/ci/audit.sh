@@ -4,7 +4,7 @@
 # usage: scripts/ci/audit.sh SET      (from the repository root, after scripts/ci/build.sh SET)
 set -eo pipefail
 export PATH="$HOME/.elan/bin:$PATH"
-SET="${1:?usage: audit.sh core|twosided|np}"
+SET="${1:?usage: audit.sh core|twosided|np|npc}"
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 mkdir -p "$ROOT/out"
 python3 "$ROOT/scripts/ci/axioms.py" --list "$SET" > "$ROOT/out/Axioms.lean"

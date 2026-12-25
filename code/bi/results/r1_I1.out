@@ -1,0 +1,24 @@
+[I1s] M=676 L=3 n=675 (M-1=675) distinct speeds 675 largest speed 4050 |U|=673 extras=2 U0=10967424 T_yes=16224 T_no=16218 two_sided=false
+  |A_U(1/M)| = 616 (anchor pieces at T_yes 616); predicted 2phi(M)-4|B| = 616
+  ROUTE B (pinned anchor): alive at T_yes: points 616 intervals 0 [0.1s]
+  ROUTE B: dead at T_yes+1: points 0 intervals 0
+  ROUTE A (direct sweep): alive at T_yes: points 616 intervals 0 first t-num/den Some((13520, 1)) [0.5s]
+  ROUTE A: dead at T_yes+1: points 0 intervals 0 [0.9s]
+[I1u] M=676 L=3 n=675 (M-1=675) distinct speeds 675 largest speed 5408 |U|=672 extras=3 U0=10967424 T_yes=16224 T_no=16218 two_sided=false
+  |A_U(1/M)| = 612 (anchor pieces at T_yes 612); predicted 2phi(M)-4|B| = 612
+  ROUTE B: at T_no: points 0 intervals 0 (must be 0/0) [0.3s]
+  ROUTE B bisection: largest alive T* = 16211 ; ML = [T*, T*+1)/U0 ; T_no - T* = 7 units of 1/U0 (1/(8M^2L)); 1/M - ML in units of 1/(4M^2) in [2.167,2.333]
+  ROUTE A: at T_no: points 0 intervals 0 (must be 0/0) [3.3s]
+  ROUTE A: alive at T* (16211): true ; alive at T*+1: false [3.6s]
+[I1s+] M=676 L=3 n=675 (M-1=675) distinct speeds 675 largest speed 4050 |U|=673 extras=2 U0=10967424 T_yes=16227 T_no=16221 two_sided=true
+  |A_U(1/M)| = 612 (anchor pieces at T_yes 2); predicted 2phi(M)-4|B| = 616
+  ROUTE B (pinned anchor): alive at T_yes: points 2 intervals 0 [0.2s]
+  ROUTE B: dead at T_yes+1: points 0 intervals 0
+  ROUTE A (direct sweep): alive at T_yes: points 2 intervals 0 first t-num/den Some((1830608, 1)) [0.7s]
+  ROUTE A: dead at T_yes+1: points 0 intervals 0 [1.1s]
+[I1u+] M=676 L=3 n=675 (M-1=675) distinct speeds 675 largest speed 5408 |U|=672 extras=3 U0=10967424 T_yes=16227 T_no=16221 two_sided=true
+  |A_U(1/M)| = 608 (anchor pieces at T_yes 2); predicted 2phi(M)-4|B| = 612
+  ROUTE B: at T_no: points 0 intervals 0 (must be 0/0) [0.3s]
+  ROUTE B bisection: largest alive T* = 16211 ; ML = [T*, T*+1)/U0 ; T_no - T* = 10 units of 1/U0 (1/(8M^2L)); 1/M - ML in units of 1/(4M^2) in [2.667,2.833]
+  ROUTE A: at T_no: points 0 intervals 0 (must be 0/0) [2.2s]
+  ROUTE A: alive at T* (16211): true ; alive at T*+1: false [2.6s]

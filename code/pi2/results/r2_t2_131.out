@@ -1,0 +1,4 @@
+T2 M=131 B=[1]: random perturbations (uniform integer grid, |e|<=1/(4M^2)): trials 20000 violations (ML<1/M): 0 [0.2s]
+T2 A1 (all base runners -1/(4M^2)): ML - 1/M in [2064 , 2065) units of 1/(64M^3) (1/(4M^2) = 2096 units) ; prediction 'exactly 0' NOT confirmed (ML strictly above 1/M, see report)
+T2 A2 (contact pair e_+=-eps0,e_-=+eps0): pairs tested 108 ; no good point within 1/(4M^2) of tau_a: 108 ; good point within 1/(8M^2) of tau_-a: 108 ; min over first 25 pairs of (ML-1/M) lower bracket: 2096 units [0.4s]
+T2 A3 (greedy coordinate descent from A1, 3 passes, 775 evals, coords from {-eps0,0,eps0}): final ML - 1/M in [1936 , 1937) units ; floor 1/M predicted: respected

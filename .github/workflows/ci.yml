@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-# Clean build of the Lean files of this repository, in three independent jobs, each on its own runner. Only Mathlib and its
+# Clean build of the Lean files of this repository, in four independent jobs, each on its own runner. Only Mathlib and its
 # dependencies come from `lake exe cache get`; no actions cache is used. Triggered ONLY by hand (workflow_dispatch); never on push
 # or pull request. Every job: SHA-256 check of every file; source scan (no sorry / native_decide / added axiom); toolchain and
 # Mathlib cache; the builds of its set one `lake build` target at a time (scripts/ci/build.sh SET); `#print axioms` of the key
@@ -7,6 +7,8 @@
 #   core      the 12 modules of versions 1.0.x (the earlier proof of those files stays a separate job)
 #   twosided  the 12 plus the 4 modules ShiftedHardness2.*, 16 modules
 #   np        the 12 plus the 58 modules of ShiftedNP.*, CookSAT.* and the archive chain they import, 70 modules
+#   npc       the 70 of np plus the 23 modules added in version 1.2.0 (ShiftedNP.PolyRed5 to PolyRed15, Complete, and the archive modules
+#             they import), 93 modules
 name: lean-build
 on:
   workflow_dispatch:
@@ -83,6 +85,31 @@ jobs:
         if: always()
         with:
           name: result-np
+          path: |
+            out/axioms.txt
+            out/Axioms.lean
+            out/logs
+          overwrite: true
+
+  npc:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - name: files are the files of the release; sources are clean
+        run: |
+          sha256sum -c --quiet SHA256SUMS
+          (cd lean && sha256sum -c --quiet VENDORED.sha256)
+          python3 scripts/ci/scan.py
+      - run: scripts/ci/setup.sh
+      - name: build the set npc, one target at a time
+        run: scripts/ci/build.sh npc
+      - name: axioms of the key theorems of the set npc
+        run: scripts/ci/audit.sh npc
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: result-npc
           path: |
             out/axioms.txt
             out/Axioms.lean

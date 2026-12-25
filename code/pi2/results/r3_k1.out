@@ -1,0 +1,2 @@
+K1 search: starts 460 evals 1840460 best ML (f64) 0.159574468 = 15.000 * (1/94) ; target 15/94 = 0.159574468 ; best phases (units 1/376) [0, 154, 164, 108, 364] ; exact check at 15/94 (T=60/376 ... ) : alive@60/376 = true ; alive@61/376 = false
+  (15/94 = 60/376 exactly; 'alive@60' means ML >= 15/94 ; 'alive@61' false means ML < 61/376)

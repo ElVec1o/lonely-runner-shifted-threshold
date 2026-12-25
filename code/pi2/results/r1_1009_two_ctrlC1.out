@@ -1,0 +1,2 @@
+M=1009 anchor=two |U|=1005 alive level T=8073 dead level T'=8071 mode=ctrlC1 dropD=false
+C1: Q=505 at theta=1/M+eps : max residues killed by one free runner over the sweep = 5 (example c=100, sigma numerator 81446480/4113047240) -> P1 FAILS as predicted

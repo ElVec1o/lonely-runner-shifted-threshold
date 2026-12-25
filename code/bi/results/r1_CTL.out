@@ -1,0 +1,12 @@
+[C1_noD_I1u] M=676 L=3 n=675 (M-1=675) distinct speeds 675 largest speed 4050 |U|=672 extras=3 U0=10967424 T_yes=16224 T_no=16218 two_sided=false
+  C1 I1u: alive at T_no: ROUTE B points 0 intervals 3636 ; ROUTE A points 0 intervals 3636  (prediction: alive)
+[C1_noD_I2u] M=1828 L=15 n=1827 (M-1=1827) distinct speeds 1827 largest speed 54810 |U|=1819 extras=8 U0=400990080 T_yes=219360 T_no=219330 two_sided=false
+  C1 I2u: alive at T_no: ROUTE B points 0 intervals 53320 ; ROUTE A points 0 intervals 53320  (prediction: alive)
+[C2_M1830_I2s] M=1830 L=15 n=1829 (M-1=1829) distinct speeds 1822 largest speed 54870 |U|=1822 extras=7 U0=401868000 T_yes=219600 T_no=219570 two_sided=false
+  C2: |A_U|=960 ; points with a=2 mod 15: 0 -> predicted alive points 15*0 = 0 ; ROUTE B alive 1800 ; ROUTE A alive 1800 (sat control at M=1830: prediction in the plan was 'loses points or dies'; here the tested prediction is count != |A_U|=960)
+  C3 swap M=676: anchor alive at 1/M+1 unit: points 0 intervals 1104 (prediction: positive-length intervals exist)
+  C3' drop 9b M=676: anchor alive at 1/M+1 unit: points 0 intervals 20
+  C3 swap M=1828: anchor alive at 1/M+1 unit: points 0 intervals 13048 (prediction: positive-length intervals exist)
+  C3' drop 9b M=1828: anchor alive at 1/M+1 unit: points 0 intervals 232
+[C4_I2u_minus_class] M=1828 L=15 n=1827 (M-1=1827) distinct speeds 1827 largest speed 200440200 |U|=1819 extras=8 U0=400990080 T_yes=219360 T_no=219330 two_sided=false
+  C4: alive at 1/M: ROUTE B points 1792 ; ROUTE A points 1792 (prediction: alive, = |A_U(B of 8 scales)| = 1824-4*8 = 1792)

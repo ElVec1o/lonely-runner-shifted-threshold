@@ -1,6 +1,6 @@
 # Lean 4 files
 
-Twenty-three modules of this repository formalise, in Lean 4 with Mathlib, parts of the paper, and 51 modules are copied unchanged from
+Thirty-five modules of this repository formalise, in Lean 4 with Mathlib, parts of the paper, and 62 modules are copied unchanged from
 the archive repository (`VENDORED.md`). The configuration and its case analysis are Poliakova's (arXiv 2609.23952); the formalisation is ours.
 Nothing here concerns the unshifted Lonely Runner Conjecture.
 
@@ -12,6 +12,8 @@ the author's development tree these were compiled module by module (single-modul
 removing comments the code is identical to the built version). The workflow runs the clean build of all of them. Written and checked with
 AI assistance; not human-reviewed.
 
+**Version 1.2.0 (new files).** Added: `ShiftedNP/PolyRed5` to `PolyRed15` and `ShiftedNP/Complete` (12 files of ours) and 11 archive modules (`CxGap*`, `LonelyNPGap*`, `LonelyNPWide`); 23 files in all. Lean check of the files added in 1.2.0: **CI build pending** (the workflow job `npc`, 93 modules). In the development tree they were compiled module by module, `#print axioms` shows only `propext`, `Classical.choice`, `Quot.sound`. The headers of the new files were edited for this repository (comments only; after removing comments the code is identical to the compiled version). The 1.1.0 files are byte for byte those of the passed run 51855309056; the header of `ShiftedNP/PolyRed4` (1.1.0) says that the map from 3-SAT is not shown to be polynomial; it is superseded by `PolyRed5` to `PolyRed15`.
+
 ## Layout
 
 ```
@@ -19,15 +21,16 @@ lean/
   lakefile.toml  lean-toolchain  lake-manifest.json     (Lean v4.30.0, Mathlib v4.30.0, revision in the manifest)
   LRSpectrumFull.lean                                    (root module)
   LRSpectrumFull/
-    LonelyNP*.lean  Cx*.lean  CL*.lean  Karp*.lean  TM2*.lean  NPComplete.lean   (51 files copied from the archive, see VENDORED.md)
+    LonelyNP*.lean  Cx*.lean  CL*.lean  Karp*.lean  TM2*.lean  NPComplete.lean   (62 files copied from the archive, see VENDORED.md)
     ShiftedHardness/    ShiftPol ShiftPolPin ShiftPolCover ShiftAnchorS ShiftCNFSys ShiftCNF ShiftCNFParams          (7, version 1.0.x)
     ShiftedHardness2/   ShiftLift ShiftA0 ShiftSPM ShiftTwoSided                                                    (4, two-sided gap)
     ShiftedNP/          Endpoint Verify Member Bridge Final PolyRed1 PolyRed2 PolyRed3 PolyRed4                     (9)
+                        PolyRed5 ... PolyRed15 Complete                                                              (12, version 1.2.0)
     CookSAT/            ExactSat ExactSatPT Hard                                                                   (3)
 ```
 
-The three build sets of the workflow (`scripts/ci/modules_*.txt`, in dependency order, one `lake build` target each): `core` (12 modules),
-`twosided` (the 12 and the 4 modules of `ShiftedHardness2/`, 16), `np` (the 12, the 9 and 3 modules above and the archive modules they need, 70).
+The four build sets of the workflow (`scripts/ci/modules_*.txt`, in dependency order, one `lake build` target each): `core` (12 modules),
+`twosided` (the 12 and the 4 modules of `ShiftedHardness2/`, 16), `np` (the 12, the 9 and 3 modules above and the archive modules they need, 70), `npc` (the 70 and the 23 new modules, 93).
 
 Import order inside the repository:
 
@@ -41,6 +44,7 @@ ShiftSPM         imports  ShiftAnchorS, ShiftLift                        ShiftTw
 Endpoint -> Verify (imports CxNP) -> Member (imports NPComplete), Bridge (imports ShiftCNFParams) -> Final
 PolyRed1 (imports KarpCSP) -> PolyRed2;  PolyRed3 (imports PolyRed1, Final);  PolyRed4 (imports PolyRed2, PolyRed3)
 ExactSat (imports KarpCSP) -> ExactSatPT -> Hard (imports NPComplete)
+PolyRed5 (imports CxGap5d, PolyRed4) -> PolyRed6 (imports Bridge) -> PolyRed7 -> ... -> PolyRed15;  Complete (imports PolyRed15, Member, Hard)
 ```
 
 ## Versions
@@ -54,7 +58,7 @@ From the repository root, with `elan` installed:
 
     cd lean
     lake exe cache get          # prebuilt Mathlib; without it Mathlib is compiled from source (hours)
-    cd .. && scripts/ci/build.sh core        # or twosided, or np: one `lake build` target at a time, in dependency order
+    cd .. && scripts/ci/build.sh core        # or twosided, np, npc: one `lake build` target at a time, in dependency order
 
 `scripts/ci/build.sh SET` and `scripts/ci/modules_SET.txt` are the exact lists and order used by the workflow `.github/workflows/ci.yml`. A
 single Lean process of this project peaked at about 6 GB in the builds in the development tree, so build one target at a time and do not run
@@ -103,14 +107,23 @@ Namespace `ShiftedNP` and `LonelyCx` (membership and hardness chains):
 | `normAll_shape`, `shapeOK_to_cnf`, `sat3_to_shlonely1_setlevel` | every normalised formula is a Route R instance; for every 3-SAT formula there are nu, `D : CNFData nu` and M with `phi in SAT3 <-> shList D M in SHLONELY1` (an existence statement, not a reduction map) |
 | `exact1_iff_sat3`, `ptime_exactToSat`, `exact1_polyRed_sat3`, `tcsp_polyRed_sat3`, `sat3_npTm_hard : NPtmHard SAT3` | 3-SAT is NPtm-hard: every language in `NPtm` over a `SerPT` type reduces to 3-SAT by a `PTime` many-one reduction |
 
+Version 1.2.0 (namespace `ShiftedNP`; CI build pending):
+
+| Lean | Statement |
+|---|---|
+| `polyRed_sat3N_shlonely1 : PolyRed SAT3N SHLONELY1`, `polyRed_sat3_shlonely1 : PolyRed SAT3 SHLONELY1` | a polynomial-time many-one reduction (the archive's `PolyRed`, `PTime` = the function algebra `PT`) from (normalised) 3-SAT to the shifted problem at the threshold 1/(n+1) |
+| `ptime_red`, `red_iff`, `ptime_redF`, `redF_correct`, `runsF_correct`, `okB_iff` | the reduction `red` is `PTime`; `red phi in SHLONELY1 <-> phi in SAT3N`; correctness of the computable runner list; the shape test |
+| `shlonely1_npTm_hard : NPtmHard SHLONELY1`, `shlonely1_np_complete : NPtm SHLONELY1 /\ NPtmHard SHLONELY1`, `shlonely1_np_complete'`, `shlonely1_np_complete_tm` | composition with `sat3_npTm_hard`; the third has the shape of the archive's `lonely_np_complete`; the last is the machine form (`TM2ComputableInPolyTime`, finite stack alphabets, via `polyRed_machine`) |
+
+**Allowed statement.** The shifted Lonely Runner problem at the threshold 1/(n+1) (SHLONELY1) is NP-complete relative to NPtm, in Lean 4 (standard axioms only in the development tree; clean CI build pending for the new files). This makes the NPtm statement formal for the non-strict problem at exactly 1/(n+1), and **not** for the strict or two-sided promise versions (not formalised end to end, not attempted). Limits: NP means NPtm (Mathlib multi-stack Turing machines with finite alphabets); the source type needs the `SerPT` hypothesis; the reductions are non-uniform in the machine; `PTime` is the archive's function-algebra stand-in (machine form via `polyRed_machine`; the machine-level soundness of `PT` is the archive's separate statement); tree serialisation over four letters; no single-tape simulation. The instance sizes of this reduction are polynomial of high degree (about C^6 log^3 C runners; M is a power of two in the convention of `CnfHyp`), not the small instances of Section 12 of the paper, which are a separate paper-level construction with n_0 = 64 s^4. The configuration and its case analysis are Poliakova's; the formalisation is ours.
+
 Limits of the complexity statements (inherited from the archive's `NPComplete.lean`): NP means `NPtm`, Mathlib multi-stack machines with finite alphabets
 and a four-letter tree serialisation; the reductions are non-uniform in the machine; `SAT3` is the archive's 3-SAT (clauses of at most three literals), not
 the normalised `SAT3N`; membership of 3-SAT in `NPtm` is not claimed.
 
 ## What is NOT formalised
 
-- polynomial-time computability of the map `D, M |-> shList D M` (it uses `Classical.choose` for the CRT residues). Hence no `PolyRed` from 3-SAT to the
-  shifted problem and no NP-hardness of the shifted problem in Lean; **NP-completeness of the shifted problem is not a Lean theorem**;
+- polynomial-time computability of the map `D, M |-> shList D M` of version 1.1.0 (it uses `Classical.choose` for the CRT residues); version 1.2.0 instead gives a different, computable reduction (`PolyRed5` to `PolyRed15`) and the composition `shlonely1_np_complete` for the non-strict problem; the strict and two-sided promise versions, the map of Theorem 1 of the paper and Sections 12 and 13 of the paper are not formalised;
 - the grid phases, the thresholds c/(n+1), the few-phase count, the constants c_0 > 1/8 (Remark 17 of the paper);
 - thresholds c < 1 (Theorem 20), the extended rules of Remark 23, Theorem 24, Lemma 13 (the size bounds), the kill count (Lemma 18) and the numerical checks;
 - the scale set B* of Theorem 20 (the Lean admissibility `Adm` requires scales coprime to 6);

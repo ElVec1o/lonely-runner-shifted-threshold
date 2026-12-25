@@ -1,4 +1,4 @@
-# Exact checks for "NP-hardness of the shifted lonely runner problem at the threshold 1/(n+1)" (version 1.1.0)
+# Exact checks for "NP-hardness of the shifted lonely runner problem at the threshold 1/(n+1)" (version 1.2.0)
 
 Plain Rust, standard library only, exact integer / `i128` arithmetic in every decision (floating point appears only in printed ratios).
 Each folder is self-contained; programs that need `common.rs` declare it as a module. Build each program on its own, for example
@@ -23,6 +23,12 @@ Memory: every program was run with a ceiling between 300 MB and 1.5 GB; observed
 | `n1/` | `req3a.rs` (+ `common.rs`), `req3b.rs`, `range.rs` | `req3a [maxM [directMax]]`: kill table and survivors for every M in [97, maxM] (69,444,448 applications for maxM = 200000); `req3b`: the 19-to-17 rule of Poliakova's Table 1; `range 98 lo hi` and `range 1917 lo hi`: exhaustive grid test for every M in a range (9-to-8 rule resp. 19-to-17 rule) | Sec. 7, 9 |
 | `n3/` | `req2n3.rs` (+ `common.rs`) | exact value check of the one-dilated-block reduction of Sec. 10 on the real anchor at M = 101 and M = 211 (budget ignored), controls | Sec. 10 |
 | `n3/` | `req1n3.rs`, `pi2n3.rs` (+ `common.rs`) | two-scale lift and shift-line values on the Blanco-Criado-Santos five-speed example; exact second-peak value `pi_2` of the anchor | Sec. 10 |
+| `bi/` | `req2.rs` | Section 12: parameter table (least `M` for three scale sets, bit lengths), Lemma 13(b),(c) (nu up to 100,000, all k with Theta_k <= 1e60; consecutive M and multiples of Theta_k), least uniform thresholds, the earlier uniform bound; `req2 a|b|c|d|e` runs one part, `req2 all` every part | Sec. 12, 9 |
+| `bi/` | `req3.rs` | hypothesis checker H1..H10 of the instance theorem on 62 cases and four negative controls (exact `i128`; formulas by xorshift64, seed 20261226) | Sec. 12, 9 |
+| `bi/` | `req1.rs` | exact decision of the three pairs of Table 2 (`req1 I1`, `req1 I2`, `req1 I2L`; second argument `A` (as in `req1 I2 A`) adds the direct sweep of all runners, Route A), two-sided versions, controls (`req1 CTL`); writes the instance files into `instances/` (speeds and shifts as integers over `U0 = 8 M^2 L`) | Sec. 12, 9 |
+| `pi2/` | `r1.rs` | free-gadget dichotomy (Theorem 34) and Theorem 35 end to end: `r1 M one|two all|rand3|ctrlC1 [dropD]`; anchors M = 1009, 1024 (and 1000 as control), all systems of at most six classes among the moduli 3, 5, 15, one to three free rows | Sec. 13, 9 |
+| `pi2/` | `r2.rs` | Proposition 37: `r2 t1 M B` (clean-point count), `r2 t2 M B trials` (random and adversarial perturbations in the box of radius 1/(4M^2)), `r2 t3 M B starts` (larger radii) | Sec. 13, 9 |
+| `pi2/` | `r3.rs` | annealing probe for a phase vector below 1/M (`r3 k1 secs` is the control on five speeds, `r3 search M U|K2 secs 3 3`); heuristic, not evidence for PE | Sec. 13, 9 |
 
 Commands behind the shipped outputs (all arguments as listed in the output headers):
 
@@ -49,3 +55,8 @@ Two-sided gap (`g2/`; build with `rustc -O --edition 2021 g2.rs -o g2`; outputs 
   the controls (`none` at the lifted level, `full exact 3`, `N` instead of `D`, M = 1000, 1023, 2048) -> `b2.out`; the ladder (`WOFF=w g2 e2e 1009 1,5,7 D full exact 2`) -> `ladder.out`, `ladder2.out`.
 * `g2 c1 M B [r]` for M in 101, 131, 201, 1009 -> `c1.out`, `c1b.out`; `g2 c2 1009 1,5,7` -> `c2.out`.
   The outputs are those of the logged runs; `a3.out` was reproduced byte for byte from this source.
+
+Instances and partly free phases (`bi/`, `pi2/`; build with `rustc -O --edition 2021 FILE.rs -o NAME`):
+* `bi/results/`: `req2_a.out` (parameter table), `req2_b.out`/`req2_b2.out` (Lemma 13(b): the first file is the interrupted slower run, the second the run reported), `req2_c.out`, `req2_d.out`, `req2_e.out`, `req3.out`, and the outputs of `req1` (`r1_I1.out`, `r1_I2.out`, `r1_I2L.out`, `r1_I2Lu.out`, `r1_CTL.out`; the instance name is the first line of each). `bi/instances/` has the instance files written by `req1` (`I1s`, `I1u`, `I2s`, `I2u`, `I2sL`, `I2uL`, and the `_` files, the two-sided versions).
+* `pi2/results/`: one file per run, named `r1_M_anchor_mode.out`, `r2_t1_M.out`, `r2_t2_M.out`, `r2_t3_M.out`, `r3_*.out`; the header line of each gives the arguments. The outputs of the annealing probe depend on thread timing and are not byte reproducible; the others are (`req3`, `r2 t1 101` were re-run from these sources and matched apart from printed timings; `req1 I1` matched except for the Route A and bisection lines, which need the argument `A` resp. a longer run).
+* Only comments and the directory name for the instance files were changed relative to the working files; the word REQUEST in one printed line was replaced by `the plan`.

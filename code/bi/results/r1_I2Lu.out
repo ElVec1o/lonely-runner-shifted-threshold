@@ -1,0 +1,6 @@
+[I2uL] M=4612 L=15 n=4611 (M-1=4611) distinct speeds 4611 largest speed 138330 |U|=4603 extras=8 U0=2552465280 T_yes=553440 T_no=553410 two_sided=false
+  |A_U(1/M)| = 4576 (anchor pieces at T_yes 4576); predicted 2phi(M)-4|B| = 4576
+  ROUTE B: at T_no: points 0 intervals 0 (must be 0/0) [26.6s]
+  ROUTE B bisection: largest alive T* = 553379 ; ML = [T*, T*+1)/U0 ; T_no - T* = 31 units of 1/U0 (1/(8M^2L)); 1/M - ML in units of 1/(4M^2) in [2.000,2.033]
+  ROUTE A: at T_no: points 0 intervals 0 (must be 0/0) [170.4s]
+  ROUTE A: alive at T* (553379): true ; alive at T*+1: false [212.0s]
