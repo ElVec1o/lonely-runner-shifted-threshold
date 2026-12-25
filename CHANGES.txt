@@ -19,3 +19,5 @@ Version 1.0.1 (2026-12-25): states the passed Lean build (GitHub Actions run 516
 After the release of 1.0.1: version DOI 10.5281/zenodo.25640080 (recorded in README.md and CITATION.cff only).
 
 Version 1.0.2 (2026-12-26): priority and citation correction. The related-work paragraph of the paper (Section 1) said that a complexity statement for the shifted problem was not found; that was wrong after the fact: Silver's Theorem 8.1 (repository silverdavi/lonely-runner, tag v4.0.0, 24 December 2026, 11:08 UTC, about nine hours before version 1.0.0) proves NP-completeness of the shifted problem at the threshold 1/N by a different reduction. The paper, README, CITATION.cff and .zenodo.json now cite it and state what this paper adds. No change to any theorem, program or Lean file.
+
+After the release of 1.0.2: version DOI 10.5281/zenodo.25640596 (recorded in README.md and CITATION.cff only).
