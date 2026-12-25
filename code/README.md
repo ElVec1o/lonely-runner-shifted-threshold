@@ -1,4 +1,4 @@
-# Exact checks for "NP-hardness of the shifted lonely runner problem at the threshold 1/(n+1)" (version 1.0.0)
+# Exact checks for "NP-hardness of the shifted lonely runner problem at the threshold 1/(n+1)" (version 1.0.1)
 
 Plain Rust, standard library only, exact integer / `i128` arithmetic in every decision (floating point appears only in printed ratios).
 Each folder is self-contained; programs that need `common.rs` declare it as a module. Build each program on its own, for example
