@@ -66,7 +66,7 @@ Proved on paper (the proofs are AI-produced; the Lean files cover only the part 
   problem is a paper statement and NP-completeness is NOT claimed in Lean), the grid phases, the thresholds c/(n+1), the few-phase count,
   the constants c_0 > 1/8, thresholds c < 1, Theorem 24, the size bounds, the kill count and the numerical checks (details in `lean/README.md`).
 - The second-peak statement of Remark 17(iv) is a heuristic supported by exact data, not a theorem.
-- Silver's Theorem 8.1 is cited, not refereed by us (see below).
+- Silver's Theorem 8.1 is cited, not audited by us (see below).
 
 ## Structure
 
@@ -92,8 +92,8 @@ Proved on paper (the proofs are AI-produced; the Lean files cover only the part 
 
 The statements, proofs, programs and text were produced by Anthropic's Claude models under the direction of the author, Vico Bonfioli,
 who takes responsibility for the paper. No AI system is an author. The paper has not been peer reviewed and no human expert has read it.
-The arguments were checked by hostile AI referee passes of the same model family as the authoring assistants (eight in all, on earlier
-and on final forms, some with exact numerical tests); these are not independent of the authors' models and are not a substitute for human
+The arguments were checked by hostile AI referee passes of the same model family as the authoring assistants (eleven in all: eight on earlier
+and on final forms, one on Section 6, one on Remark 23 and one on version 1.1.0 as a whole, some with exact numerical tests); these are not independent of the authors' models and are not a substitute for human
 review. The Lean files were written and checked with AI assistance and are not human-reviewed.
 
 ## How to rebuild

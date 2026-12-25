@@ -59,4 +59,4 @@ references:
     version: 4.0.0
     doi: 10.5281/zenodo.25305946
     repository-code: "https://github.com/silverdavi/lonely-runner"
-    notes: "Theorem 8.1 (tag v4.0.0, 2026-12-24, 11:08 UTC) proves NP-completeness of the shifted problem at the threshold 1/N, in the non-strict and the strict form with a two-sided gap, by a different reduction; the tag is before version 1.0.0 of this paper (2026-12-24, 20:23 UTC). Not refereed by us. The DOI given is the concept DOI as written in his CITATION.cff; the version DOI was not checked."
+    notes: "Theorem 8.1 (tag v4.0.0, 2026-12-24, 11:08 UTC) proves NP-completeness of the shifted problem at the threshold 1/N, in the non-strict and the strict form with a two-sided gap, by a different reduction; the tag is before version 1.0.0 of this paper (2026-12-24, 20:23 UTC). Not audited by us. The DOI given is the concept DOI as written in his CITATION.cff; the version DOI was not checked."
