@@ -43,9 +43,9 @@ if re.search(r"\berror\b", text):
 if "sorryAx" in text:
     print("FAIL: sorryAx appears"); sys.exit(1)
 found = {}
-for m in re.finditer(r"'([^']+)' depends on axioms: \[(.*?)\]", text, re.S):
+for m in re.finditer(r"^'(.+?)' depends on axioms: \[(.*?)\]", text, re.S | re.M):
     found[m.group(1)] = {a.strip() for a in m.group(2).replace("\n", " ").split(",") if a.strip()}
-for m in re.finditer(r"'([^']+)' does not depend on any axioms", text):
+for m in re.finditer(r"^'(.+?)' does not depend on any axioms", text, re.M):
     found[m.group(1)] = set()
 bad = False
 for name in required:
