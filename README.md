@@ -104,4 +104,4 @@ only (none reaches n >= 2^40), so the proofs, not the tests, carry the claims.
 
 ## Citation
 
-See `CITATION.cff` (GitHub's "Cite this repository"). Version 1.0.0: DOI 10.5281/zenodo.25613690. Concept DOI (all versions): 10.5281/zenodo.25613689. The version DOI of 1.0.1 is recorded in a follow-up commit.
+See `CITATION.cff` (GitHub's "Cite this repository"). Version 1.0.0: DOI 10.5281/zenodo.25613690. Concept DOI (all versions): 10.5281/zenodo.25613689. Version 1.0.1: DOI 10.5281/zenodo.25640080.

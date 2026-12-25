@@ -15,3 +15,5 @@ Version 1.0.0: first assembly.
 After the release of 1.0.0 (2026-12-24): the manual Lean build (GitHub Actions run 51660475137) finished with success: BUILD PASS (12 modules) and standard axioms only for the twelve key theorems. Recorded in README.md, CITATION.cff and lean/README.md (not in the archived 1.0.0 files). Version DOI 10.5281/zenodo.25613690, concept DOI 10.5281/zenodo.25613689.
 
 Version 1.0.1 (2026-12-25): states the passed Lean build (GitHub Actions run 51660475137) in the paper (Section 11, Lean paragraph), README, lean/README, CITATION.cff and .zenodo.json; date line of the paper. No change to any theorem, program or Lean file.
+
+After the release of 1.0.1: version DOI 10.5281/zenodo.25640080 (recorded in README.md and CITATION.cff only).
