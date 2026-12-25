@@ -1,13 +1,13 @@
 # NP-hardness of the shifted lonely runner problem at the threshold 1/(n+1) of the conjecture
 
-Author: Vico Bonfioli (GitHub: ElVec1o). Version 1.0.1 (2026-12-25). Not peer reviewed; no human expert has read this paper.
+Author: Vico Bonfioli (GitHub: ElVec1o). Version 1.0.2 (2026-12-26). Not peer reviewed; no human expert has read this paper.
 Licence: code Apache-2.0, paper and text CC-BY-4.0 (see `LICENSE.md`).
 
 **Lean check: passed.** A clean build of the Lean files on GitHub Actions (run 51660475137, https://github.com/ElVec1o/lonely-runner-shifted-threshold/actions/runs/51660475137, 2026-12-24, about 8 minutes) built the twelve modules (five copied archive modules and the seven modules of the paper), one target at a time, with no error, and printed `#print axioms` for the twelve key theorems: each depends only on `propext`, `Classical.choice` and `Quot.sound`. Version 1.0.0 was released while the check was pending; this version 1.0.1 states the passed check in the paper, README and metadata; the Lean, code and mathematical content are unchanged. What is and is not formalised is unchanged (see `lean/README.md`).
 
 ## What this is
 
-A paper of 13 pages, `paper/paper.pdf` (source `paper/paper.tex`), with the Rust programs and outputs of its exact tests in `code/` and
+A paper of 14 pages, `paper/paper.pdf` (source `paper/paper.tex`), with the Rust programs and outputs of its exact tests in `code/` and
 seven Lean 4 modules in `lean/`. It concerns the shifted Lonely Runner Conjecture, which is false in general; it says nothing about
 the unshifted conjecture, and nothing here bears on its truth.
 
@@ -59,7 +59,7 @@ Proved on paper (the proofs are AI-produced; the Lean files cover only the part 
 
 ## Structure
 
-- `paper/` : `paper.tex`, `paper.pdf` (13 pages). The bibliography is inside `paper.tex`.
+- `paper/` : `paper.tex`, `paper.pdf` (14 pages). The bibliography is inside `paper.tex`.
 - `code/` : Rust programs (standard library only, exact `i128` integer arithmetic), their outputs, and `code/README.md` with the commands and the table of what each program checks.
 - `lean/` : the Lean 4 project: the seven modules of the paper in `lean/LRSpectrumFull/ShiftedHardness/` and five modules copied unchanged from the archive repository (`lean/VENDORED.md`); `lean/README.md` has the statement table and what is not formalised.
 - `.github/workflows/ci.yml` : the continuous-integration build of the Lean files (started by hand), with the axiom audit; `scripts/ci/` : the scripts it calls.
@@ -73,6 +73,7 @@ Proved on paper (the proofs are AI-produced; the Lean files cover only the part 
   copied into this repository are identical in the versions 1.2.1, 1.3.0 and 1.4.3 of that archive (copied from tag v1.4.3; `lean/VENDORED.md`).
 - Covering-radius deposit used in Section 10: "Approximating the covering radius of lonely-runner zonotopes is Pi_2-complete in the weak sense",
   version 1.1.0, DOI 10.5281/zenodo.25604679 (concept DOI 10.5281/zenodo.25553523), https://github.com/ElVec1o/lonely-runner-zonotope-hardness.
+- Prior and parallel work on the same theorem: D. H. Silver, repository silverdavi/lonely-runner, tag v4.0.0 (24 December 2026, 11:08 UTC), Theorem 8.1, proves that deciding the shifted problem at the threshold 1/N is NP-complete, by a different reduction (concept DOI 10.5281/zenodo.25305946; version DOI not checked). His tag is about nine hours before our version 1.0.0 (2026-12-24, 20:23 UTC); NP-completeness of the shifted problem at exactly 1/(n+1) is his first. Added here: an explicit n_0 for every n >= n_0, thresholds c/(n+1) for c in (255/256, 1], and the Lean check of the reduction-correctness part. His version has a strict form, a two-sided gap and Pi_2-type results that are not here. We have not refereed his proof, and this paper does not use it.
 - The anchor configuration, its case analysis and the bound E_n >= floor(n/287) are Poliakova's (arXiv 2609.23952); the paper credits
   her throughout, and credits Blanco, Criado and Santos (arXiv 2603.24784) for counterexamples to the shifted conjecture for 5 <= n <= 17.
 
@@ -104,4 +105,4 @@ only (none reaches n >= 2^40), so the proofs, not the tests, carry the claims.
 
 ## Citation
 
-See `CITATION.cff` (GitHub's "Cite this repository"). Version 1.0.0: DOI 10.5281/zenodo.25613690. Concept DOI (all versions): 10.5281/zenodo.25613689. Version 1.0.1: DOI 10.5281/zenodo.25640080.
+See `CITATION.cff` (GitHub's "Cite this repository"). Version 1.0.0: DOI 10.5281/zenodo.25613690. Concept DOI (all versions): 10.5281/zenodo.25613689. Version 1.0.1: DOI 10.5281/zenodo.25640080. Version 1.0.2: see the GitHub release and the concept DOI (version DOI recorded after the release).
