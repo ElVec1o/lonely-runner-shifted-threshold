@@ -31,3 +31,5 @@ Version 1.1.0 (2026-12-25, UTC date; the earlier entries use the local date UTC+
   The files of ShiftedNP/ numbered PolyRed5 and above and any other file of the development tree are NOT included. The 12 modules of 1.0.x are unchanged.
 - scripts/ci/ and .github/workflows/ci.yml: three independent jobs (core: 12 modules, twosided: 16, np: 70); build.sh and axioms.py take the set as an argument; audit.sh new; scan.py expects 75 files. Run before the release: GitHub Actions run 51855309056 (2026-12-25): BUILD PASS core 12, twosided 16, np 70 modules; standard axioms only.
 - Metadata: README.md, CITATION.cff, .zenodo.json. No program of code/ changed.
+
+Version DOI of 1.1.0: 10.5281/zenodo.25642359 (concept 10.5281/zenodo.25613689); recorded in README.md and CITATION.cff only.
