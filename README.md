@@ -3,7 +3,7 @@
 Author: Vico Bonfioli (GitHub: ElVec1o). Version 1.1.0 (2026-12-25, UTC). Not peer reviewed; no human expert has read this paper.
 Licence: code Apache-2.0, paper and text CC-BY-4.0 (see `LICENSE.md`).
 
-**Lean check.** For the files of versions 1.0.x (the five vendored archive modules and the seven modules of Route R, twelve in all) a clean build on GitHub Actions passed (run 51660475137, https://github.com/ElVec1o/lonely-runner-shifted-threshold/actions/runs/51660475137, 2026-12-24, about 8 minutes): one target at a time, no error, and `#print axioms` of the twelve key theorems shows only `propext`, `Classical.choice`, `Quot.sound`. Lean check of the added files: CI build pending. Version 1.1.0 adds 62 modules (16 new ones of the two-sided gap, of membership in NP and of the NP-hardness of 3-SAT, and 46 further vendored archive modules that they import); they were compiled module by module in the author's development tree with standard axioms only, and the workflow `.github/workflows/ci.yml` (three jobs, started by hand) is the clean build that is still to be run. What is and is not formalised: `lean/README.md`.
+**Lean check.** For the files of versions 1.0.x (the five vendored archive modules and the seven modules of Route R, twelve in all) a clean build on GitHub Actions passed (run 51660475137, https://github.com/ElVec1o/lonely-runner-shifted-threshold/actions/runs/51660475137, 2026-12-24, about 8 minutes): one target at a time, no error, and `#print axioms` of the twelve key theorems shows only `propext`, `Classical.choice`, `Quot.sound`. Lean check of the added files: **passed**: run 51855309056 (https://github.com/ElVec1o/lonely-runner-shifted-threshold/actions/runs/51855309056, 2026-12-25) built the 16-module set `twosided` and the 70-module set `np` one target at a time with no error, in about 8 and 16 minutes, and the audited theorems (19 and 20) print only `propext`, `Classical.choice`, `Quot.sound` (or fewer). Version 1.1.0 adds 62 modules (16 new ones of the two-sided gap, of membership in NP and of the NP-hardness of 3-SAT, and 46 further vendored archive modules that they import); they were compiled module by module in the author's development tree with standard axioms only, and the workflow `.github/workflows/ci.yml` (three jobs, started by hand) is the clean build that passed in the run above. What is and is not formalised: `lean/README.md`.
 
 ## What this is
 
@@ -111,7 +111,7 @@ review. The Lean files were written and checked with AI assistance and are not h
 ## Limitations
 
 Hard instances only for n >= 2^40; weak hardness; several parts are outlines or sketches (listed above and in the paper's Section 12);
-the paper is not peer reviewed; the Lean check passed on GitHub Actions for the files of versions 1.0.x, and the check of the files added in 1.1.0 is pending (see the top of this file); the numerical programs are not formally verified and test specific sizes
+the paper is not peer reviewed; the Lean check passed on GitHub Actions for the files of versions 1.0.x, and the check of the files added in 1.1.0 also passed (see the top of this file); the numerical programs are not formally verified and test specific sizes
 only (none reaches n >= 2^40), so the proofs, not the tests, carry the claims.
 
 ## Citation

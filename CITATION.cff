@@ -15,7 +15,7 @@ abstract: >-
   are equivalent up to a factor 1+epsilon. Nothing is claimed about the unshifted conjecture. The reduction correctness of the main
   theorems, membership of the problem in NP and the NP-hardness of 3-SAT (for Mathlib's multi-stack machines) have been formalised in
   Lean 4; polynomial-time computability of the reduction map has not. A clean continuous-integration build of the Lean files of versions
-  1.0.x passed (GitHub Actions run 51660475137, 2026-12-24; standard axioms only). Lean check of the added files: CI build pending.
+  1.0.x passed (GitHub Actions run 51660475137, 2026-12-24; standard axioms only). The added files also passed a clean build (GitHub Actions run 51855309056, 2026-12-25; standard axioms only).
   Not peer reviewed; no human expert has read the paper.
 authors:
   - family-names: Bonfioli

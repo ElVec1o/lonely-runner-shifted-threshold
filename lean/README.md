@@ -5,8 +5,7 @@ the archive repository (`VENDORED.md`). The configuration and its case analysis 
 Nothing here concerns the unshifted Lonely Runner Conjecture.
 
 **Status.** Version 1.0.x: the five vendored modules and the seven modules of `ShiftedHardness/` (twelve in all) passed a clean build on
-GitHub Actions (run 51660475137, 2026-12-24, standard axioms only for twelve key theorems). **Lean check of the added files: CI build
-pending.** Version 1.1.0 adds `ShiftedHardness2/` (4 modules), `ShiftedNP/` (9) and `CookSAT/` (3) and the 46 archive modules they import. In
+GitHub Actions (run 51660475137, 2026-12-24, standard axioms only for twelve key theorems). **Lean check of the added files: passed (GitHub Actions run 51855309056, 2026-12-25).** Version 1.1.0 adds `ShiftedHardness2/` (4 modules), `ShiftedNP/` (9) and `CookSAT/` (3) and the 46 archive modules they import. In
 the author's development tree these were compiled module by module (single-module builds), `#print axioms` shows only `propext`,
 `Classical.choice`, `Quot.sound` for the theorems listed below, and the sources contain no `sorry`, no `native_decide` and no added axiom
 (text search and `scripts/ci/scan.py`). The headers of the copied new files were edited for this repository (comments only; after
