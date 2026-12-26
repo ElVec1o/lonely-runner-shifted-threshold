@@ -15,9 +15,9 @@ abstract: >-
   are equivalent up to a factor 1+epsilon. Nothing is claimed about the unshifted conjecture. The reduction correctness of the main
   theorems, membership of the problem in NP and the NP-hardness of 3-SAT (for Mathlib's multi-stack machines) have been formalised in
   Lean 4; version 1.2.0 adds a computable reduction from 3-SAT, so that the problem at the threshold 1/(n+1) is NP-complete relative to NPtm
-  in Lean 4 (non-strict problem only; standard axioms in the development tree; CI build pending for the new files). A clean continuous-integration build of the Lean files of versions
+  in Lean 4 (non-strict problem only; standard axioms in the development tree; clean CI build passed for the new files (GitHub Actions run 51865509333, 2026-12-25)). A clean continuous-integration build of the Lean files of versions
   1.0.x passed (GitHub Actions run 51660475137, 2026-12-24; standard axioms only). The files of version 1.1.0 also passed a clean build (GitHub Actions run 51855309056, 2026-12-25; standard axioms only).
-  Version 1.2.0 adds explicit instance-level size conditions with the uniform bound n_0 = 64 s^4 and exactly decided instances, Pi_2-completeness of the partial-phase problem at exactly 1/(n+1) (not the all-phase problem), and Lean files giving NP-completeness relative to NPtm of the non-strict problem at 1/(n+1) (limits in lean/README.md; CI build pending for the new files). Not peer reviewed; no human expert has read the paper.
+  Version 1.2.0 adds explicit instance-level size conditions with the uniform bound n_0 = 64 s^4 and exactly decided instances, Pi_2-completeness of the partial-phase problem at exactly 1/(n+1) (not the all-phase problem), and Lean files giving NP-completeness relative to NPtm of the non-strict problem at 1/(n+1) (limits in lean/README.md; clean CI build passed for the new files (GitHub Actions run 51865509333, 2026-12-25)). Not peer reviewed; no human expert has read the paper.
 authors:
   - family-names: Bonfioli
     given-names: Vico
@@ -26,7 +26,7 @@ license: CC-BY-4.0
 version: 1.2.0
 doi: 10.5281/zenodo.25613689
 # version DOI of 1.2.0: added after the release (concept DOI of all versions: 10.5281/zenodo.25613689; 1.1.0: 10.5281/zenodo.25642359)
-date-released: 2026-12-25
+date-released: 2026-12-26
 repository-code: "https://github.com/ElVec1o/lonely-runner-shifted-threshold"
 references:
   - type: software

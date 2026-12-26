@@ -1,13 +1,13 @@
 # NP-hardness of the shifted lonely runner problem at the threshold 1/(n+1) of the conjecture
 
-Author: Vico Bonfioli (GitHub: ElVec1o). Version 1.2.0 (2026-12-25, UTC). Not peer reviewed; no human expert has read this paper.
+Author: Vico Bonfioli (GitHub: ElVec1o). Version 1.2.0 (2026-12-26, UTC). Not peer reviewed; no human expert has read this paper.
 Licence: code Apache-2.0, paper and text CC-BY-4.0 (see `LICENSE.md`).
 
 **Lean check.** For the files of versions 1.0.x (the five vendored archive modules and the seven modules of Route R, twelve in all) a clean build on GitHub Actions passed (run 51660475137, https://github.com/ElVec1o/lonely-runner-shifted-threshold/actions/runs/51660475137, 2026-12-24, about 8 minutes): one target at a time, no error, and `#print axioms` of the twelve key theorems shows only `propext`, `Classical.choice`, `Quot.sound`. Lean check of the added files: **passed**: run 51855309056 (https://github.com/ElVec1o/lonely-runner-shifted-threshold/actions/runs/51855309056, 2026-12-25) built the 16-module set `twosided` and the 70-module set `np` one target at a time with no error, in about 8 and 16 minutes, and the audited theorems (19 and 20) print only `propext`, `Classical.choice`, `Quot.sound` (or fewer). Version 1.1.0 added 62 modules (16 new ones of the two-sided gap, of membership in NP and of the NP-hardness of 3-SAT, and 46 further vendored archive modules that they import); they were compiled module by module in the author's development tree with standard axioms only, and the workflow `.github/workflows/ci.yml` (four jobs, started by hand) is the clean build that passed in the run above. 
 
-Version 1.2.0 adds 23 Lean files (12 of ours: `ShiftedNP/PolyRed5` to `PolyRed15` and `Complete`, and 11 vendored archive modules, `CxGap*`, `LonelyNPGap*`, `LonelyNPWide`); they were compiled module by module in the development tree with standard axioms only; **CI build pending** (job `npc`, 93 modules, in the same workflow). The files of 1.1.0 are unchanged. What is and is not formalised: `lean/README.md`.
+Version 1.2.0 adds 23 Lean files (12 of ours: `ShiftedNP/PolyRed5` to `PolyRed15` and `Complete`, and 11 vendored archive modules, `CxGap*`, `LonelyNPGap*`, `LonelyNPWide`); they were compiled module by module in the development tree with standard axioms only; **clean CI build passed (GitHub Actions run 51865509333, 2026-12-25)** (job `npc`, 93 modules, in the same workflow). The files of 1.1.0 are unchanged. What is and is not formalised: `lean/README.md`.
 
-**Lean statement (1.2.0, CI build pending for the new files).** The shifted Lonely Runner problem at the threshold 1/(n+1) (SHLONELY1) is NP-complete relative to NPtm, in Lean 4 (standard axioms only in the development tree; clean CI build pending for the new files). This is formal for the non-strict problem at exactly 1/(n+1), and NOT for the strict or two-sided promise versions. Limits: NP means NPtm (Mathlib multi-stack Turing machines with finite alphabets); the source type needs the SerPT hypothesis; the reductions are non-uniform in the machine; polynomial time is the archive's function-algebra stand-in (machine form via polyRed_machine); tree serialisation over four letters; no single-tape simulation. The instance sizes of this Lean reduction are polynomial of high degree (about C^6 log^3 C runners), not the small instances of Section 12 of the paper. The configuration and its case analysis are Poliakova's; the formalisation is ours.
+**Lean statement (1.2.0, clean CI build passed for the new files (GitHub Actions run 51865509333, 2026-12-25)).** The shifted Lonely Runner problem at the threshold 1/(n+1) (SHLONELY1) is NP-complete relative to NPtm, in Lean 4 (standard axioms only in the development tree; clean clean CI build passed for the new files (GitHub Actions run 51865509333, 2026-12-25)). This is formal for the non-strict problem at exactly 1/(n+1), and NOT for the strict or two-sided promise versions. Limits: NP means NPtm (Mathlib multi-stack Turing machines with finite alphabets); the source type needs the SerPT hypothesis; the reductions are non-uniform in the machine; polynomial time is the archive's function-algebra stand-in (machine form via polyRed_machine); tree serialisation over four letters; no single-tape simulation. The instance sizes of this Lean reduction are polynomial of high degree (about C^6 log^3 C runners), not the small instances of Section 12 of the paper. The configuration and its case analysis are Poliakova's; the formalisation is ours.
 
 ## What this is
 
@@ -31,7 +31,7 @@ that approximating the covering radius of lonely-runner zonotopes and approximat
 equivalent up to a factor 1+epsilon. Nothing is claimed about the unshifted conjecture. The threshold construction needs only two size conditions per instance (n = 2403 for three variables and one clause; exactly decided
 pairs at n = 675, 1827, 4611); the uniform bound is n_0 = 64 s^4. With some starting positions prescribed and the others universally
 quantified, the problem at exactly 1/(n+1) is Pi_2-complete (the all-phase problem is not proved). The problem at the threshold 1/(n+1) is
-NP-complete relative to NPtm in Lean 4 (see the Lean statement above, with its limits; CI build pending for the newest files); the proofs were
+NP-complete relative to NPtm in Lean 4 (see the Lean statement above, with its limits; clean CI build passed for the new files (GitHub Actions run 51865509333, 2026-12-25)); the proofs were
 produced with AI assistance and have not been read by a human expert.
 
 (Plain-text rendering of the abstract of `paper/paper.tex`.)
@@ -119,7 +119,7 @@ review. The Lean files were written and checked with AI assistance and are not h
 ## Limitations
 
 Uniform hard instances only for n >= 64 s^4 (thresholds c < 1 keep n >= 2^40); instance-level conditions are weaker (Section 12); weak hardness; several parts are outlines or sketches (listed above and in the paper's Section 14);
-the paper is not peer reviewed; the Lean check passed on GitHub Actions for the files of versions 1.0.x and 1.1.0; the check of the 23 files added in 1.2.0 is CI build pending (see the top of this file); the numerical programs are not formally verified and test specific sizes
+the paper is not peer reviewed; the Lean check passed on GitHub Actions for the files of versions 1.0.x and 1.1.0; the check of the 23 files added in 1.2.0 also passed (GitHub Actions run 51865509333) (see the top of this file); the numerical programs are not formally verified and test specific sizes
 only (the exactly decided pairs have n <= 4611 and are class systems with nu <= 2), so the proofs, not the tests, carry the claims.
 
 ## Citation
