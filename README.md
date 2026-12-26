@@ -124,4 +124,4 @@ only (the exactly decided pairs have n <= 4611 and are class systems with nu <= 
 
 ## Citation
 
-See `CITATION.cff` (GitHub's "Cite this repository"). Version 1.0.0: DOI 10.5281/zenodo.25613690. Concept DOI (all versions): 10.5281/zenodo.25613689. Version 1.0.1: DOI 10.5281/zenodo.25640080. Version 1.0.2: DOI 10.5281/zenodo.25640596. Version 1.1.0: DOI 10.5281/zenodo.25642359. Version 1.2.0: DOI added after the release.
+See `CITATION.cff` (GitHub's "Cite this repository"). Version 1.0.0: DOI 10.5281/zenodo.25613690. Concept DOI (all versions): 10.5281/zenodo.25613689. Version 1.0.1: DOI 10.5281/zenodo.25640080. Version 1.0.2: DOI 10.5281/zenodo.25640596. Version 1.1.0: DOI 10.5281/zenodo.25642359. Version 1.2.0: DOI 10.5281/zenodo.25643511. Version 1.2.0: DOI added after the release.

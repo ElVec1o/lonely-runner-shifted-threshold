@@ -42,3 +42,5 @@ Version 1.2.0 (2026-12-26, UTC date; to be re-checked at the tag): buildable ins
 - Metadata: README.md, CITATION.cff, .zenodo.json.
 
 Version 1.2.0, Lean check: GitHub Actions run 51865509333 (2026-12-25): BUILD PASS core 12, twosided 16, np 70, npc 93 modules; axiom audit 12, 19, 20 and 32 theorems, only propext, Classical.choice, Quot.sound. A first run (51862539150) passed the builds and failed only in the axiom checker, which could not parse a theorem name ending in an apostrophe (shlonely1_np_complete'): fixed in scripts/ci/axioms.py (commit 16bbc7c), proofs unchanged. The headers of the 12 new .lean files, written before the run, still say 'CI build pending'; this run supersedes them.
+
+Version DOI of 1.2.0: 10.5281/zenodo.25643511 (concept 10.5281/zenodo.25613689); recorded in README.md and CITATION.cff only.
