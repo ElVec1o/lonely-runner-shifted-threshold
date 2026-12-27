@@ -133,3 +133,7 @@ the normalised `SAT3N`; membership of 3-SAT in `NPtm` is not claimed.
 - the shifts are real numbers in `ShiftedHardness`; they are rational by inspection of the definitions, which is a Lean theorem only for `shShift`
   (`isRat_shShift`), not for `shShift2`;
 - `CNFData.rC` is `Classical.choose`; the instance depends on it only through `rC mod qC`.
+
+## Version 1.3.0 additions
+
+42 modules: `GapHardness/` (15), `ShiftedGap/` (26), `UnaryLonelyInP` (1). They are byte-identical to the files built in the clean rebuild of the 134-module import closure on GitHub Actions (repository `ElVec1o/lrc-g1-s1-lean-ci`, run 51992010976, 2026-12-26; no sorry/native_decide/axiom, standard axioms only, 31 of 31 headline audits). The 97 older modules are unchanged (comment-stripped code identical to the CI versions). The root `LRSpectrumFull.lean` and `.github/workflows/ci.yml` of this repository do not include the new modules; use the external CI repository's `scripts/ci/closure.txt` for the build order. Statement fidelity: the semantic theorems (`G1_exists`, `G1_kappa`, `G1_plain`, `s1_semantic*`, `s1_gap_corollary`) are existence statements with no hardness content; hardness content is in `G1_PT`, `gap_np_hard`, `gap_np_hard_tm`, `gap_np_hard_pos` (unshifted gap problem at a/(n+1), a >= 53 at C = 2, promise NP-hardness, weak, non-uniform in the machine). Some file headers still say NOT COMPILED; they are historical.
