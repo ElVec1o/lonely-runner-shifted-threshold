@@ -24,7 +24,7 @@ authors:
     alias: ElVec1o
 license: CC-BY-4.0
 version: 1.2.0
-doi: 10.5281/zenodo.25613689   # concept DOI (version DOI of 1.3.0 added after the release); 1.2.0 was 10.5281/zenodo.25643511 (concept DOI of all versions: 10.5281/zenodo.25613689)
+doi: 10.5281/zenodo.25694142   # version DOI of 1.3.0 (concept DOI of all versions: 10.5281/zenodo.25613689; 1.2.0: 10.5281/zenodo.25643511) (concept DOI of all versions: 10.5281/zenodo.25613689)
 # version DOI of 1.2.0: added after the release (concept DOI of all versions: 10.5281/zenodo.25613689; 1.1.0: 10.5281/zenodo.25642359)
 date-released: 2026-12-28
 repository-code: "https://github.com/ElVec1o/lonely-runner-shifted-threshold"
